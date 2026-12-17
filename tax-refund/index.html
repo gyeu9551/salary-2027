@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>연말정산 환급액 간이 계산기</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+         background: #f2f4f6; color: #191f28; padding: 16px; }
+  .wrap { max-width: 560px; margin: 0 auto; }
+  h1 { font-size: 24px; margin: 8px 0 4px; }
+  .sub { color: #6b7684; font-size: 14px; margin-bottom: 16px; }
+  .notice { background: #fff8e1; border: 1px solid #ffe082; border-radius: 12px;
+            padding: 12px 14px; font-size: 13px; line-height: 1.5; margin-bottom: 16px; }
+  .card { background: #fff; border-radius: 16px; padding: 18px; margin-bottom: 14px;
+          box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+  .card h2 { font-size: 16px; margin-bottom: 12px; }
+  label { display: block; font-size: 13px; color: #4e5968; margin: 12px 0 6px; }
+  label:first-of-type { margin-top: 0; }
+  .hint { font-size: 12px; color: #8b95a1; margin-top: 4px; }
+  input { width: 100%; padding: 12px; font-size: 16px; border: 1px solid #d1d6db;
+          border-radius: 10px; outline: none; }
+  input:focus { border-color: #3182f6; }
+  button { width: 100%; padding: 16px; font-size: 17px; font-weight: 700; color: #fff;
+           background: #3182f6; border: 0; border-radius: 14px; cursor: pointer; margin: 6px 0 14px; }
+  button:active { background: #1b64da; }
+  #result { display: none; }
+  .big { text-align: center; padding: 10px 0 4px; }
+  .big .label { font-size: 14px; color: #6b7684; }
+  .big .amount { font-size: 34px; font-weight: 800; margin: 6px 0; }
+  .refund { color: #1b64da; } .pay { color: #e03131; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 12px; }
+  td { padding: 8px 2px; border-bottom: 1px solid #f2f4f6; }
+  td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.total td { font-weight: 700; border-top: 2px solid #e5e8eb; border-bottom: 0; }
+  .foot { font-size: 12px; color: #8b95a1; line-height: 1.6; padding: 4px 2px 24px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>연말정산 환급액 간이 계산기</h1>
+  <p class="sub">총급여와 주요 공제 항목만으로 예상 환급액을 계산해요.</p>
+  <div class="notice">⚠️ 이 계산기는 <b>간이 계산 예상치</b>이며, 실제 연말정산 결과와 다를 수 있습니다.
+    정확한 금액은 국세청 홈택스 연말정산 미리보기와 회사 정산 결과를 확인하세요.</div>
+
+  <div class="card">
+    <h2>기본 정보</h2>
+    <label>총급여 (연, 원)</label>
+    <input id="salary" type="number" inputmode="numeric" placeholder="예: 50000000">
+    <div class="hint">비과세 소득을 제외한 연간 총급여</div>
+    <label>기납부 소득세 (연, 원)</label>
+    <input id="prepaid" type="number" inputmode="numeric" placeholder="예: 2400000">
+    <div class="hint">월급에서 원천징수된 소득세 합계 (지방소득세 제외)</div>
+    <label>부양가족 수 (본인 제외, 명)</label>
+    <input id="dependents" type="number" inputmode="numeric" value="0" min="0">
+    <label>자녀 수 (8세 이상, 명)</label>
+    <input id="children" type="number" inputmode="numeric" value="0" min="0">
+    <label>4대보험료 납부액 (연, 원)</label>
+    <input id="insurance" type="number" inputmode="numeric" placeholder="선택 입력">
+    <div class="hint">국민연금·건강보험·고용보험 근로자 부담 합계 (소득공제 대상)</div>
+  </div>
+
+  <div class="card">
+    <h2>소비·지출 공제</h2>
+    <label>신용카드 사용액 (연, 원)</label>
+    <input id="credit" type="number" inputmode="numeric" placeholder="선택 입력">
+    <label>체크카드·현금영수증 사용액 (연, 원)</label>
+    <input id="debit" type="number" inputmode="numeric" placeholder="선택 입력">
+    <label>의료비 지출액 (연, 원)</label>
+    <input id="medical" type="number" inputmode="numeric" placeholder="선택 입력">
+    <label>교육비 지출액 (연, 원)</label>
+    <input id="education" type="number" inputmode="numeric" placeholder="선택 입력">
+    <label>기부금 (연, 원)</label>
+    <input id="donation" type="number" inputmode="numeric" placeholder="선택 입력">
+  </div>
+
+  <div class="card">
+    <h2>주택·연금 공제</h2>
+    <label>주택자금 관련 소득공제액 (원)</label>
+    <input id="housing" type="number" inputmode="numeric" placeholder="선택 입력">
+    <div class="hint">주택청약종합저축, 주택임차차입금 원리금상환액 등 공제 대상 금액</div>
+    <label>월세액 (연, 원)</label>
+    <input id="rent" type="number" inputmode="numeric" placeholder="선택 입력">
+    <div class="hint">총급여 8,000만 원 이하 무주택 세대주 등 요건 충족 시 세액공제</div>
+    <label>연금저축·IRP 납입액 (연, 원)</label>
+    <input id="pension" type="number" inputmode="numeric" placeholder="선택 입력">
+  </div>
+
+  <button onclick="calculate()">예상 환급액 계산하기</button>
+
+  <div class="card" id="result">
+    <div class="big">
+      <div class="label" id="resultLabel">예상 환급액</div>
+      <div class="amount" id="resultAmount">-</div>
+      <div class="hint">지방소득세 환급분 포함 예상치</div>
+    </div>
+    <table id="detail"></table>
+  </div>
+
+  <p class="foot">계산 방식: 근로소득공제 → 인적공제(본인·부양가족 1인당 150만 원) → 4대보험·신용카드 등 특별소득공제
+    → 과세표준에 기본세율 적용 → 근로소득·자녀·의료비·교육비·기부금·월세·연금 세액공제 차감 → 기납부세액과 비교.
+    경로우대·장애인 추가공제, 중소기업 취업자 감면 등은 반영되지 않았습니다.</p>
+</div>
+
+<script>
+const $ = id => Math.max(0, Number(document.getElementById(id).value) || 0);
+const fmt = n => Math.round(n).toLocaleString('ko-KR') + '원';
+
+function earnedIncomeDeduction(salary) {
+  const M = 10000; let d;
+  if (salary <= 500*M) d = salary * 0.70;
+  else if (salary <= 1500*M) d = 350*M + (salary - 500*M) * 0.40;
+  else if (salary <= 4500*M) d = 750*M + (salary - 1500*M) * 0.15;
+  else if (salary <= 10000*M) d = 1200*M + (salary - 4500*M) * 0.05;
+  else d = 1475*M + (salary - 10000*M) * 0.02;
+  return Math.min(d, 2000*M);
+}
+
+function basicTax(base) {
+  const M = 10000;
+  const brackets = [
+    [1400*M, .06, 0], [5000*M, .15, 126*M], [8800*M, .24, 576*M],
+    [15000*M, .35, 1544*M], [30000*M, .38, 1994*M], [50000*M, .40, 2594*M],
+    [100000*M, .42, 3594*M], [Infinity, .45, 6594*M]
+  ];
+  for (const [limit, rate, prog] of brackets)
+    if (base <= limit) return Math.max(0, base * rate - prog);
+}
+
+function calculate() {
+  const salary = $('salary'), prepaid = $('prepaid');
+  if (!salary) { alert('총급여를 입력해 주세요.'); return; }
+  const M = 10000;
+
+  const earnedDed = earnedIncomeDeduction(salary);
+  const personalDed = 150*M * (1 + $('dependents'));
+  const insuranceDed = $('insurance');
+  const threshold = salary * 0.25;
+  let remain = Math.max(0, $('credit') + $('debit') - threshold);
+  const debitPart = Math.min($('debit'), remain);
+  const creditPart = Math.max(0, remain - debitPart);
+  let cardDed = creditPart * 0.15 + debitPart * 0.30;
+  cardDed = Math.min(cardDed, salary <= 7000*M ? 300*M : 250*M);
+  const housingDed = $('housing');
+  const totalDed = earnedDed + personalDed + insuranceDed + cardDed + housingDed;
+  const taxBase = Math.max(0, salary - totalDed);
+
+  const grossTax = basicTax(taxBase);
+
+  let earnedCredit = grossTax <= 130*M ? grossTax * 0.55
+                     : 71.5*M + (grossTax - 130*M) * 0.30;
+  const earnedCap = salary <= 3300*M ? 74*M : salary <= 7000*M ? 66*M : 50*M;
+  earnedCredit = Math.min(earnedCredit, earnedCap);
+
+  const kids = $('children');
+  const childCredit = kids === 0 ? 0 : 25*M + (kids >= 2 ? 30*M : 0) + Math.max(0, kids - 2) * 40*M;
+
+  const medicalCredit = Math.max(0, $('medical') - salary * 0.03) * 0.15;
+  const educationCredit = $('education') * 0.15;
+  const donation = $('donation');
+  const donationCredit = Math.min(donation, 1000*M) * 0.15 + Math.max(0, donation - 1000*M) * 0.30;
+  const rentBase = Math.min($('rent'), 1000*M);
+  const rentCredit = salary <= 5500*M ? rentBase * 0.17
+                   : salary <= 8000*M ? rentBase * 0.15 : 0;
+  const pensionCredit = Math.min($('pension'), 900*M) * (salary <= 5500*M ? 0.15 : 0.12);
+
+  const totalCredit = earnedCredit + childCredit + medicalCredit + educationCredit
+                    + donationCredit + rentCredit + pensionCredit;
+  const finalTax = Math.max(0, grossTax - totalCredit);
+  const localTax = finalTax * 0.10;
+  const prepaidLocal = prepaid * 0.10;
+  const diff = (prepaid + prepaidLocal) - (finalTax + localTax);
+
+  const rows = [
+    ['총급여', salary],
+    ['근로소득공제', -earnedDed],
+    ['인적공제', -personalDed],
+    ['4대보험료 공제', -insuranceDed],
+    ['신용카드 등 소득공제', -cardDed],
+    ['주택자금 소득공제', -housingDed],
+    ['과세표준', taxBase],
+    ['산출세액', grossTax],
+    ['세액공제 합계', -totalCredit],
+    ['결정세액 (소득세)', finalTax],
+    ['지방소득세 (10%)', localTax],
+    ['기납부세액 (지방세 포함)', prepaid + prepaidLocal],
+  ];
+  document.getElementById('detail').innerHTML =
+    rows.map(([k, v]) => '<tr><td>' + k + '</td><td>' + fmt(v) + '</td></tr>').join('') +
+    '<tr class="total"><td>' + (diff >= 0 ? '예상 환급액' : '예상 추가납부액') + '</td><td>' + fmt(Math.abs(diff)) + '</td></tr>';
+
+  const amt = document.getElementById('resultAmount');
+  document.getElementById('resultLabel').textContent = diff >= 0 ? '예상 환급액' : '예상 추가납부액';
+  amt.textContent = fmt(Math.abs(diff));
+  amt.className = 'amount ' + (diff >= 0 ? 'refund' : 'pay');
+  const box = document.getElementById('result');
+  box.style.display = 'block';
+  box.scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
