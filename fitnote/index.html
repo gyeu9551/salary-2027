@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>영상 속 특가 상품 모아보기 | 핏노트</title>
+<meta name="description" content="핏노트 쇼츠에 소개한 겨울 가성비 패션템 6개를 번호순으로 모았습니다. 2026-12-17 확인 가격.">
+<meta name="robots" content="noindex, follow">
+<meta property="og:title" content="영상 속 특가 상품 모아보기 | 핏노트">
+<meta property="og:description" content="숏패딩부터 기모팬츠까지, 5,200원부터. 2026-12-17 확인 가격.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#111318">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23111318'/%3E%3Ctext x='50' y='72' font-size='62' text-anchor='middle' fill='%2377e0ff' font-family='sans-serif' font-weight='bold'%3EF%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0e1013;
+    --card:#171a20;
+    --card-2:#1d2129;
+    --line:#282d37;
+    --text:#f2f4f7;
+    --muted:#9aa3b2;
+    --accent:#77e0ff;
+    --accent-2:#ffd166;
+    --sale:#ff5a5f;
+    --radius:16px;
+    --max:520px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Roboto,sans-serif;
+    font-size:15px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    padding:0 0 40px;
+  }
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 14px}
+
+  /* header */
+  header{padding:22px 0 14px;text-align:center}
+  .brand{font-size:22px;font-weight:800;letter-spacing:-.02em}
+  .brand span{color:var(--accent)}
+  .tag{margin-top:6px;color:var(--muted);font-size:13px}
+  .tag b{color:var(--accent-2);font-weight:700}
+
+  /* disclosure */
+  .notice{
+    margin:0 0 20px;
+    padding:12px 14px;
+    border:1px solid #3a3320;
+    background:#211d12;
+    border-radius:12px;
+    color:#e8d8ae;
+    font-size:12.5px;
+    line-height:1.55;
+  }
+  .notice b{color:var(--accent-2)}
+
+  /* section title */
+  .sec{display:flex;align-items:baseline;justify-content:space-between;margin:0 2px 10px}
+  .sec h2{font-size:15px;margin:0;font-weight:700}
+  .sec span{font-size:12px;color:var(--muted)}
+
+  /* product card */
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    margin-bottom:14px;
+    overflow:hidden;
+  }
+  .thumb{position:relative;display:block;background:#0b0c0f}
+  .thumb img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+  .num{
+    position:absolute;top:10px;left:10px;
+    min-width:28px;height:28px;padding:0 8px;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(12,14,18,.82);
+    border:1px solid rgba(255,255,255,.16);
+    border-radius:999px;
+    font-size:13px;font-weight:800;color:var(--accent);
+    backdrop-filter:blur(4px);
+  }
+  .body{padding:14px}
+  .title{
+    margin:0 0 8px;
+    font-size:15px;
+    font-weight:600;
+    line-height:1.4;
+    letter-spacing:-.01em;
+    word-break:keep-all;
+  }
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+  .chip{
+    font-size:11.5px;font-weight:600;
+    padding:3px 8px;border-radius:6px;
+    background:var(--card-2);color:var(--muted);border:1px solid var(--line);
+  }
+  .chip.free{color:#8ef0b4;border-color:#1f3b2c;background:#122019}
+  .chip.fee{color:#ffc48a;border-color:#3d2c18;background:#211a10}
+  .chip.abroad{color:#9fc4ff;border-color:#1e2c44;background:#111a26}
+  .chip.rate{color:#ffd166;border-color:#3a3320;background:#1d1a10}
+  .price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .pct{color:var(--sale);font-size:19px;font-weight:800;letter-spacing:-.02em}
+  .now{font-size:20px;font-weight:800;letter-spacing:-.02em}
+  .now small{font-size:14px;font-weight:700;margin-left:1px}
+  .was{color:var(--muted);font-size:13px;text-decoration:line-through}
+  .desc{
+    margin:8px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5;
+  }
+  .cta{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    margin-top:12px;
+    width:100%;
+    padding:12px 14px;
+    border-radius:11px;
+    background:linear-gradient(180deg,#2b6bff,#1f57e0);
+    color:#fff;font-size:14.5px;font-weight:700;
+    text-decoration:none;
+    border:1px solid #3d78ff;
+  }
+  .cta:active{transform:translateY(1px)}
+  .cta svg{width:15px;height:15px;flex:none}
+
+  /* footer */
+  .intro{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:14px;margin-bottom:18px;font-size:13.5px;color:#cdd4de;line-height:1.65;
+  }
+  .intro b{color:var(--text)}
+  footer{
+    margin-top:22px;padding-top:18px;border-top:1px solid var(--line);
+    color:var(--muted);font-size:12px;line-height:1.7;
+  }
+  footer .fine{margin:0 0 8px}
+  footer .mark{color:#6b7585;font-size:11.5px}
+  .top-link{display:table;margin:16px auto 0;color:var(--accent);font-size:12.5px;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">핏<span>노트</span></div>
+    <div class="tag">영상 속 특가 상품 모아보기 · <b>2026-12-17 확인</b></div>
+  </header>
+
+  <p class="notice">
+    <b>이 페이지는 제휴 마케팅 활동의 일환으로, 링크를 통한 구매 시 일정액의 수수료를 제공받습니다.</b><br>
+    상품 가격·할인율은 2026-12-17 확인 기준이며, 쿠폰·판매 기간에 따라 달라질 수 있습니다.
+  </p>
+
+  <div class="sec">
+    <h2>겨울 가성비 패션템 6개</h2>
+    <span>번호순 · 5,200원부터</span>
+  </div>
+
+  <!-- 1 -->
+  <article class="card">
+    <a class="thumb" href="https://link.gmarket.co.kr/gate/curator/xWoP9h0l" target="_blank" rel="nofollow sponsored noopener" aria-label="1번 상품 보러가기">
+      <img src="img/01.jpg" alt="크롭 숏 패딩 누빔 여성 점퍼" loading="lazy" width="700" height="700">
+      <span class="num">1</span>
+    </a>
+    <div class="body">
+      <h3 class="title">크롭 숏 패딩 누빔 여성 점퍼 잠바 겨울 아우터</h3>
+      <div class="meta">
+        <span class="chip free">무료배송</span>
+        <span class="chip rate">★ 4.9 (2)</span>
+      </div>
+      <div class="price">
+        <span class="pct">25%</span>
+        <span class="now">20,520<small>원</small></span>
+        <span class="was">27,500원</span>
+      </div>
+      <p class="desc">크롭 기장에 가벼운 누빔 — 겨울 아우터 입문용으로 부담 없는 한 장.</p>
+      <a class="cta" href="https://link.gmarket.co.kr/gate/curator/xWoP9h0l" target="_blank" rel="nofollow sponsored noopener">
+        G마켓에서 보기
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </article>
+
+  <!-- 2 -->
+  <article class="card">
+    <a class="thumb" href="https://link.gmarket.co.kr/gate/curator/yWoP9h0l" target="_blank" rel="nofollow sponsored noopener" aria-label="2번 상품 보러가기">
+      <img src="img/02.jpg" alt="울 니트 머플러 롱 목도리" loading="lazy" width="700" height="700">
+      <span class="num">2</span>
+    </a>
+    <div class="body">
+      <h3 class="title">울 니트 머플러 남성 여성 가을 겨울 롱 목도리 OFDJ-SCF7</h3>
+      <div class="meta">
+        <span class="chip free">무료배송</span>
+        <span class="chip rate">★ 3.8 (4)</span>
+      </div>
+      <div class="price">
+        <span class="pct">21%</span>
+        <span class="now">6,250<small>원</small></span>
+        <span class="was">8,000원</span>
+      </div>
+      <p class="desc">남녀공용 롱 니트 머플러. 컬러 고르기 좋은 기본템.</p>
+      <a class="cta" href="https://link.gmarket.co.kr/gate/curator/yWoP9h0l" target="_blank" rel="nofollow sponsored noopener">
+        G마켓에서 보기
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </article>
+
+  <!-- 3 -->
+  <article class="card">
+    <a class="thumb" href="https://link.gmarket.co.kr/gate/curator/zWoP9h0l" target="_blank" rel="nofollow sponsored noopener" aria-label="3번 상품 보러가기">
+      <img src="img/03.jpg" alt="1+1 여성 니트 바라클라바 후드 넥워머" loading="lazy" width="700" height="700">
+      <span class="num">3</span>
+    </a>
+    <div class="body">
+      <h3 class="title">1+1 여성 니트 바라클라바 모자 겨울 후드 지퍼 넥워머</h3>
+      <div class="meta">
+        <span class="chip abroad">해외직구</span>
+        <span class="chip free">무료배송</span>
+      </div>
+      <div class="price">
+        <span class="pct">24%</span>
+        <span class="now">14,200<small>원</small></span>
+        <span class="was">18,700원</span>
+      </div>
+      <p class="desc">1+1 구성. 해외직구 상품이라 개인통관고유부호가 필요하고 배송은 7~10일 정도 걸립니다.</p>
+      <a class="cta" href="https://link.gmarket.co.kr/gate/curator/zWoP9h0l" target="_blank" rel="nofollow sponsored noopener">
+        G마켓에서 보기
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </article>
+
+  <!-- 4 -->
+  <article class="card">
+    <a class="thumb" href="https://link.gmarket.co.kr/gate/curator/cWoP9h0l" target="_blank" rel="nofollow sponsored noopener" aria-label="4번 상품 보러가기">
+      <img src="img/04.jpg" alt="곰돌이 뽀글이 머플러 후드워머" loading="lazy" width="700" height="700">
+      <span class="num">4</span>
+    </a>
+    <div class="body">
+      <h3 class="title">곰돌이 뽀글이 머플러 목도리 겨울 여성 롱 후드워머 퍼머플러 OMF-HBEAR</h3>
+      <div class="meta">
+        <span class="chip fee">배송비 3,000원</span>
+      </div>
+      <div class="price">
+        <span class="pct">21%</span>
+        <span class="now">7,110<small>원</small></span>
+        <span class="was">9,000원</span>
+      </div>
+      <p class="desc">모자까지 덮는 뽀글이 후드워머. 배송비는 별도 3,000원입니다.</p>
+      <a class="cta" href="https://link.gmarket.co.kr/gate/curator/cWoP9h0l" target="_blank" rel="nofollow sponsored noopener">
+        G마켓에서 보기
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </article>
+
+  <!-- 5 -->
+  <article class="card">
+    <a class="thumb" href="https://link.gmarket.co.kr/gate/curator/1WoP9h0l" target="_blank" rel="nofollow sponsored noopener" aria-label="5번 상품 보러가기">
+      <img src="img/05.jpg" alt="데이룸 여성 골지 니트 폴라 티셔츠" loading="lazy" width="700" height="700">
+      <span class="num">5</span>
+    </a>
+    <div class="body">
+      <h3 class="title">데이룸 여성 골지 니트 폴라 티셔츠 터틀넥 13color</h3>
+      <div class="meta">
+        <span class="chip fee">배송비 3,000원</span>
+        <span class="chip rate">★ 4.6 (82)</span>
+      </div>
+      <div class="price">
+        <span class="pct">11%</span>
+        <span class="now">5,200<small>원</small></span>
+        <span class="was">5,900원</span>
+      </div>
+      <p class="desc">13가지 컬러의 골지 폴라티. 이 페이지에서 가장 저렴한 상품이고 배송비는 별도 3,000원입니다.</p>
+      <a class="cta" href="https://link.gmarket.co.kr/gate/curator/1WoP9h0l" target="_blank" rel="nofollow sponsored noopener">
+        G마켓에서 보기
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </article>
+
+  <!-- 6 -->
+  <article class="card">
+    <a class="thumb" href="https://link.gmarket.co.kr/gate/curator/0WoP9h0l" target="_blank" rel="nofollow sponsored noopener" aria-label="6번 상품 보러가기">
+      <img src="img/06.jpg" alt="여성 겨울 융털 기모 와이드 골덴 바지" loading="lazy" width="700" height="700">
+      <span class="num">6</span>
+    </a>
+    <div class="body">
+      <h3 class="title">여성 겨울 융털 기모 와이드 골덴 코듀로이 밴딩 바지 팬츠</h3>
+      <div class="meta">
+        <span class="chip free">무료배송</span>
+        <span class="chip rate">★ 4.4 (52)</span>
+      </div>
+      <div class="price">
+        <span class="pct">24%</span>
+        <span class="now">8,230<small>원</small></span>
+        <span class="was">10,900원</span>
+      </div>
+      <p class="desc">안쪽 융털 기모 와이드 팬츠. 밴딩이라 편하게 입기 좋습니다.</p>
+      <a class="cta" href="https://link.gmarket.co.kr/gate/curator/0WoP9h0l" target="_blank" rel="nofollow sponsored noopener">
+        G마켓에서 보기
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </article>
+
+  <div class="intro">
+    <b>이 페이지는 어떻게 쓰나요?</b><br>
+    영상에 나온 순서대로 번호를 붙여 두었습니다. 영상에서 본 상품 번호를 눌러 G마켓 상품 페이지로 바로 이동하면 됩니다. 가격은 2026-12-17에 확인한 쿠폰적용가이고, 표시된 가격은 쿠폰을 받지 않으면 달라질 수 있습니다.
+  </div>
+
+  <footer>
+    <p class="fine">이 페이지는 제휴 마케팅 활동의 일환으로, 링크를 통한 구매 시 일정액의 수수료를 제공받습니다. 구매 가격에는 영향이 없습니다.</p>
+    <p class="fine">가격·할인율·배송비는 2026-12-17 확인 기준이며, 판매처의 쿠폰·기간에 따라 변동될 수 있습니다. 상품 정보와 거래 조건은 판매처(G마켓) 페이지를 기준으로 확인해 주세요.</p>
+    <p class="mark">핏노트 · 문의: gyeu01311101@gmail.com</p>
+    <a class="top-link" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">맨 위로</a>
+  </footer>
+
+</div>
+</body>
+</html>
