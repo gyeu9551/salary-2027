@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>스펙노트(@specnotekr) | 무료 계산기 · 가전 비교 · 머니/IT 팁 모음</title>
+<meta name="description" content="스펙노트(@specnotekr)가 만든 무료 계산기 2종, 토스 미니앱 4종, 티스토리 인기 글 6편, 무료 PDF 자료, 디지털 스토어를 한곳에 모았습니다.">
+<meta property="og:title" content="스펙노트(@specnotekr) | 무료 계산기·토스 미니앱·인기 글 모음">
+<meta property="og:description" content="무료 계산기, 토스 미니앱 4종, 티스토리 인기 글, 무료 PDF, 디지털 스토어까지 한곳에.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gyeu9551.github.io/salary-2027/hub/">
+<meta name="theme-color" content="#f4f5f7">
+<link rel="icon" type="image/jpeg" href="img/profile.jpg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<!--
+  스펙노트(@specnotekr) 통합 허브 — 정적 단일 HTML
+  경로: salary-2027-deploy/hub/index.html · 이미지: hub/img/profile.jpg (160×160)
+  링크 확인: 2026-12-28 KST (무료 계산기·토스 미니앱 4종·티스토리 6편·무료 PDF·스토어 전부 HTTP 200 확인)
+  필터 동작: 스티키 칩(전체/무료 계산기/토스 미니앱/인기 글/무료 자료/스토어) → .card[data-cat] 표시 전환
+-->
+<style>
+  :root{
+    --bg:#f4f5f7;--surface:#ffffff;--line:#e8eaee;--line2:#dde1e6;
+    --ink:#17191d;--sub:#555c69;--muted:#8a919d;--btn:#1b1e24;
+    --radius:14px;--max:760px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;padding:0 0 36px;background:var(--bg);color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:14px;line-height:1.45;letter-spacing:-.01em;
+    -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
+  }
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 14px}
+
+  /* 프로필 헤더 */
+  .profile{display:flex;align-items:center;gap:12px;padding:20px 2px 12px}
+  .avatar{flex:none;width:54px;height:54px;border-radius:16px;object-fit:cover;background:#fbf8f1;border:1px solid var(--line)}
+  .profile-txt{flex:1;min-width:0}
+  .handle{margin:0;font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+  .intro{margin:3px 0 0;font-size:13px;color:var(--sub);line-height:1.4;word-break:keep-all}
+
+  /* SNS 4채널 컴팩트 버튼 */
+  .sns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:0 2px}
+  .sns-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:36px;border-radius:999px;background:var(--surface);border:1px solid var(--line2);font-size:12px;font-weight:700;color:#3d4450;white-space:nowrap;letter-spacing:-.01em}
+  .sns-btn svg{flex:none;width:13px;height:13px}
+  .sns-btn .i-yt{color:#ff2d2d}
+  .sns-btn .i-ig{color:#d62976}
+  .sns-btn .i-th,.sns-btn .i-tt{color:#1b1e24}
+  .sns-btn:active{transform:translateY(1px)}
+  .sns-btn:focus-visible{outline:2px solid #3182f6;outline-offset:1px}
+
+  /* 스티키 필터 칩 */
+  .toolbar{position:sticky;top:0;z-index:40;margin:14px -14px 0;padding:7px 0;background:rgba(244,245,247,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .15s}
+  .toolbar.stuck{border-bottom-color:var(--line)}
+  .toolbar-in{max-width:var(--max);margin:0 auto}
+  .filters{display:flex;gap:6px;overflow-x:auto;padding:1px 14px 3px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .filters::-webkit-scrollbar{display:none}
+  .fchip{flex:none;display:inline-flex;align-items:center;height:33px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:var(--surface);color:#464d5a;font-size:12.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;cursor:pointer}
+  .fchip .cnt{margin-left:3px;font-weight:600;opacity:.55;font-variant-numeric:tabular-nums}
+  .fchip[aria-pressed="true"]{background:#1b1e24;border-color:#1b1e24;color:#fff}
+  .fchip[aria-pressed="true"] .cnt{opacity:.72}
+  .fchip:focus-visible{outline:2px solid #3182f6;outline-offset:1px}
+
+  .result{display:flex;align-items:center;justify-content:space-between;margin:11px 2px 0;font-size:12px;color:var(--muted)}
+  .result b{color:var(--ink);font-weight:700}
+
+  /* 섹션 */
+  .sec{margin-top:20px}
+  .sec-head{display:flex;align-items:baseline;gap:7px;padding:2px 2px 9px}
+  .sec-head h2{margin:0;font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.2}
+  .sec-cnt{font-size:12px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+  .sec-note{margin-left:auto;font-size:11px;font-weight:600;color:var(--muted);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  /* 카드 리스트 */
+  .list{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+  .card{display:flex;align-items:center;gap:11px;min-width:0;padding:11px 11px 11px 12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);transition:border-color .15s,box-shadow .15s}
+  .card:hover{border-color:#cdd3db;box-shadow:0 3px 12px rgba(23,25,29,.06)}
+  .card:active{transform:translateY(1px)}
+  .card:focus-visible{outline:2px solid #3182f6;outline-offset:1px}
+  .badge{flex:none;display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;background:var(--bc);color:#fff;font-size:11px;font-weight:800;letter-spacing:-.02em;line-height:1}
+  .badge.dark{color:#17191d}
+  .badge.sm{font-size:10px}
+  .card-txt{display:block;flex:1;min-width:0}
+  .eyebrow{display:block;font-size:10.5px;font-weight:700;letter-spacing:.005em;color:var(--ec,var(--bc));line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card-title{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:1px;font-size:14px;font-weight:700;letter-spacing:-.02em;line-height:1.35;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+  .card-desc{display:block;margin-top:2px;font-size:12px;color:var(--sub);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .arrow{flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#f1f3f5;color:#6c7480;transition:background .15s,color .15s}
+  .arrow svg{width:12px;height:12px;display:block}
+  .card:hover .arrow{background:#1b1e24;color:#fff}
+
+  footer{margin-top:26px;padding:16px 2px 0;border-top:1px solid var(--line2);color:var(--muted);font-size:11.5px;line-height:1.65}
+  footer p{margin:0 0 6px}
+  footer .how{color:#4c5360}
+  footer .mark{margin-top:10px;color:#7b8290}
+  footer .top{display:inline-flex;align-items:center;gap:3px;margin-top:6px;font-size:12px;font-weight:700;color:#434a57}
+
+  @media (min-width:620px){
+    .profile{padding-top:26px}
+    .avatar{width:58px;height:58px;border-radius:17px}
+    .handle{font-size:18px}
+    .sns{display:flex;gap:8px}
+    .sns-btn{padding:0 15px}
+    .list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .sec-head h2{font-size:18px}
+    .card-title{font-size:14.5px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+
+  <header class="profile">
+    <img class="avatar" src="img/profile.jpg" width="54" height="54" alt="스펙노트 프로필 이미지">
+    <div class="profile-txt">
+      <h1 class="handle">@specnotekr</h1>
+      <p class="intro">무료 계산기 · 가전 비교 · 머니/IT 팁 모음</p>
+    </div>
+  </header>
+
+  <nav class="sns" aria-label="스펙노트 SNS 채널">
+    <a class="sns-btn" href="https://www.youtube.com/@specnotekr" target="_blank" rel="noopener" aria-label="유튜브 @specnotekr (새 창에서 열기)">
+      <svg class="i-yt" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.8-.5-5.6c-.3-1-1-1.7-2-2C18.7 4 12 4 12 4s-6.7 0-8.5.4c-1 .3-1.7 1-2 2C1 8.2 1 12 1 12s0 3.8.5 5.6c.3 1 1 1.7 2 2 1.8.4 8.5.4 8.5.4s6.7 0 8.5-.4c1-.3 1.7-1 2-2 .5-1.8.5-5.6.5-5.6zM9.8 15.5v-7l6.2 3.5-6.2 3.5z"/></svg>유튜브
+    </a>
+    <a class="sns-btn" href="https://www.instagram.com/specnotekr/" target="_blank" rel="noopener" aria-label="인스타그램 @specnotekr (새 창에서 열기)">
+      <svg class="i-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg>인스타
+    </a>
+    <a class="sns-btn" href="https://www.threads.com/@specnotekr" target="_blank" rel="noopener" aria-label="스레드 @specnotekr (새 창에서 열기)">
+      <svg class="i-th" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg>스레드
+    </a>
+    <a class="sns-btn" href="https://www.tiktok.com/@specnotekr" target="_blank" rel="noopener" aria-label="틱톡 @specnotekr (새 창에서 열기)">
+      <svg class="i-tt" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>틱톡
+    </a>
+  </nav>
+
+  <div class="toolbar" id="toolbar">
+    <div class="toolbar-in">
+      <div class="filters" role="group" aria-label="링크 분류 필터">
+        <button type="button" class="fchip" data-filter="all" data-label="전체" aria-pressed="true">전체 <span class="cnt">(17)</span></button>
+        <button type="button" class="fchip" data-filter="calc" data-label="무료 계산기" aria-pressed="false">무료 계산기 <span class="cnt">(2)</span></button>
+        <button type="button" class="fchip" data-filter="toss" data-label="토스 미니앱" aria-pressed="false">토스 미니앱 <span class="cnt">(4)</span></button>
+        <button type="button" class="fchip" data-filter="posts" data-label="인기 글" aria-pressed="false">인기 글 <span class="cnt">(6)</span></button>
+        <button type="button" class="fchip" data-filter="free" data-label="무료 자료" aria-pressed="false">무료 자료 <span class="cnt">(1)</span></button>
+        <button type="button" class="fchip" data-filter="store" data-label="스토어" aria-pressed="false">스토어 <span class="cnt">(4)</span></button>
+      </div>
+    </div>
+  </div>
+  <noscript><style>.toolbar{display:none}</style></noscript>
+
+  <div class="result" aria-live="polite"><span id="resultText">전체 17개 링크</span></div>
+
+  <main>
+
+    <section class="sec" id="sec-calc" aria-labelledby="h-calc">
+      <div class="sec-head">
+        <h2 id="h-calc">무료 계산기</h2>
+        <span class="sec-cnt">2</span>
+        <span class="sec-note">웹에서 바로 쓰는 무료 도구</span>
+      </div>
+      <div class="list">
+        <a class="card" data-cat="calc" style="--bc:#0f766e" href="https://gyeu9551.github.io/salary-2027/" target="_blank" rel="noopener" aria-label="2027 연봉 실수령액 계산기, 무료 웹 계산기 (새 창에서 열기)">
+          <span class="badge" aria-hidden="true">연봉</span>
+          <span class="card-txt">
+            <span class="eyebrow">무료 웹 계산기</span>
+            <span class="card-title">2027 연봉 실수령액 계산기</span>
+            <span class="card-desc">4대보험·소득세 반영, 월 실수령액 계산</span>
+          </span>
+          <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+        </a>
+        <a class="card" data-cat="calc" style="--bc:#1d4ed8" href="https://gyeu9551.github.io/salary-2027/tax-refund/" target="_blank" rel="noopener" aria-label="연말정산 환급액 간이 계산기, 무료 웹 계산기 (새 창에서 열기)">
+          <span class="badge" aria-hidden="true">환급</span>
+          <span class="card-txt">
+            <span class="eyebrow">무료 웹 계산기</span>
+            <span class="card-title">연말정산 환급액 간이 계산기</span>
+            <span class="card-desc">총급여와 주요 공제로 예상 환급액 계산</span>
+          </span>
+          <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="sec" id="sec-toss" aria-labelledby="h-toss">
+      <div class="sec-head">
+        <h2 id="h-toss">토스 미니앱</h2>
+        <span class="sec-cnt">4</span>
+        <span class="sec-note">설치 없이 토스 앱에서 바로</span>
+      </div>
+      <div class="list">
+        <a class="card" data-cat="toss" style="--bc:#0f766e" href="https://tossminiapp.com/d/salary-calculator-2027" target="_blank" rel="noopener" aria-label="토스 미니앱 연봉 실수령액 계산기 (새 창에서 열기)">
+          <span class="badge" aria-hidden="true">연봉</span>
+          <span class="card-txt">
+            <span class="eyebrow">토스 미니앱</span>
+            <span class="card-title">연봉 실수령액 계산기</span>
+            <span class="card-desc">2027 최신 요율 월 실수령액 계산</span>
+          </span>
+          <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+        </a>
+        <a class="card" data-cat="toss" style="--bc:#1d4ed8" href="https://tossminiapp.com/d/year-end-tax-calculator" target="_blank" rel="noopener" aria-label="토스 미니앱 연말정산 환급액 계산기 (새 창에서 열기)">
+          <span class="badge" aria-hidden="true">환급</span>
+          <span class="card-txt">
+            <span class="eyebrow">토스 미니앱</span>
+            <span class="card-title">연말정산 환급액 계산기</span>
+            <span class="card-desc">총급여·공제로 예상 환급액 계산</span>
+          </span>
+          <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+        </a>
+        <a class="card" data-cat="toss" style="--bc:#d9532b;--ec:#b83f1c" href="https://tossminiapp.com/d/loan-interest-calc-2027" target="_blank" rel="noopener" aria-label="토스 미니앱 전세 보증금 플래너 (새 창에서 열기)">
+          <span class="badge" aria-hidden="true">전세</span>
+          <span class="card-txt">
+            <span class="eyebrow">토스 미니앱</span>
+            <span class="card-title">전세 보증금 플래너</span>
+            <span class="card-desc">전세 계약 전 월 주거비 시뮬레이션</span>
+          </span>
+          <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+        </a>
+        <a class="card" data-cat="toss" style="--bc:#6d3fd1" href="https://tossminiapp.com/d/severance-unemployment-calculator" target="_blank" rel="noopener" aria-label="토스 미니앱 퇴직금 실업급여 계산기 (새 창에서 열기)">
+          <span class="badge" aria-hidden="true">퇴직</span>
+          <span class="card-txt">
+            <span class="eyebrow">토스 미니앱</span>
+            <span class="card-title">퇴직금 실업급여 계산기</span>
+            <span class="card-desc">근속기간과 임금으로 예상 수령액 계산</span>
+          </span>
+          <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="sec" id="sec-posts" aria-labelledby="h-posts">
+      <div class="sec-head">
+        <h2 id="h-posts">인기 글</h2>
+        <span class="sec-cnt">6</span>
+        <span class="sec-note">티스토리 3곳 · 최신 2편씩</span>
+      </div>
+      <div class="list">
+        <a class="card" data-cat="posts" style="--bc:#0b7a45" href="https://rich176.tistory.com/13" target="_blank" rel="noopener" aria-label="머니스펙노트: 2027년 최저임금 10,700원 총정리 (새 창에서 열기)">
+          <span class="badge" aria-hidden="true">머니</span>
+          <span class="card-txt">
+            <span class="eyebrow">머니스펙노트</span>
+            <span class="card-title">2027년 최저임금 10,700원 총정리</span>
+            <span class="card-desc">월급 2,236,300원, 수습·알바 주휴수당까지</span>
+          </span>
+          <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+        </a>
+        <a class="card" data-cat="posts" style="--bc:#0b7a45" href="https://rich176.tistory.com/12" target="_blank" rel="noopener" aria-label="머니스펙노트: 2026년 귀속 연말정산 의료비·교육비·기부금 세액공제 총정리 (새 창에서 열기)">
+          <span class="badge" aria-hidden="true">머니</span>
+          <span class="card-txt">
+            <span class="eyebrow">머니스펙노트</span>
+            <span class="card-title">연말정산 의료비·교육비·기부금 세액공제 총정리</span>
+            <span class="card-desc">2026년 귀속 한도·공제율·달라진 점</span>
+          </span>
+          <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+        </a>
+        <a class="card" data-cat="posts" style="--bc:#b3520b" href="https://specslog.tistory.com/15" target="_blank" rel="noopener" aria-label="살림스펙노트: 공기청정기 24시간 켜면 한 달 전기요금 얼마? (새 창에서 열기)">
+          <span class="badge" aria-hidden="true">살림</span>
+          <span class="card-txt">
+            <span class="eyebrow">살림스펙노트</span>
+            <span class="card-title">공기청정기 24시간 켜면 한 달 전기요금 얼마?</span>
+            <span class="card-desc">70W·67W 소비전력으로 누진제까지 계산</span>
+          </span>
+          <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+        </a>
+        <a class="card" data-cat="posts" style="--bc:#b3520b" href="https://specslog.tistory.com/14" target="_blank" rel="noopener" aria-label="살림스펙노트: 전기매트 vs 온수매트 vs 카본매트 비교 (새 창에서 열기)">
+          <span class="badge" aria-hidden="true">살림</span>
+          <span class="card-txt">
+            <span class="eyebrow">살림스펙노트</span>
+            <span class="card-title">전기매트 vs 온수매트 vs 카본매트 비교</span>
+            <span class="card-desc">소비전력·전자파·안전·세탁 관리 기준</span>
+          </span>
+          <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+        </a>
+        <a class="card" data-cat="posts" style="--bc:#2b57c7" href="https://techspec176.tistory.com/13" target="_blank" rel="noopener" aria-label="테크스펙노트: 스마트폰 잃어버리기 전에 해둘 설정 (새 창에서 열기)">
+          <span class="badge" aria-hidden="true">테크</span>
+          <span class="card-txt">
+            <span class="eyebrow">테크스펙노트</span>
+            <span class="card-title">스마트폰 잃어버리기 전에 해둘 설정</span>
+            <span class="card-desc">아이폰 나의 찾기·갤럭시 삼성 파인드</span>
+          </span>
+          <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+        </a>
+        <a class="card" data-cat="posts" style="--bc:#2b57c7" href="https://techspec176.tistory.com/12" target="_blank" rel="noopener" aria-label="테크스펙노트: 카카오톡·아이폰·갤럭시 계정 보안 점검법 (새 창에서 열기)">
+          <span class="badge" aria-hidden="true">테크</span>
+          <span class="card-txt">
+            <span class="eyebrow">테크스펙노트</span>
+            <span class="card-title">카카오톡·아이폰·갤럭시 계정 보안 점검법</span>
+            <span class="card-desc">2단계 인증과 로그인된 기기 확인</span>
+          </span>
+          <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="sec" id="sec-free" aria-labelledby="h-free">
+      <div class="sec-head">
+        <h2 id="h-free">무료 자료</h2>
+        <span class="sec-cnt">1</span>
+        <span class="sec-note">Gumroad · $0 다운로드</span>
+      </div>
+      <div class="list">
+        <a class="card" data-cat="free" style="--bc:#15803d" href="https://gyeu.gumroad.com/l/yearend-tax-missing-deductions-2026" target="_blank" rel="noopener" aria-label="무료 PDF: 2026년 귀속 연말정산, 간소화에 안 뜨는 공제 체크리스트 (새 창에서 열기)">
+          <span class="badge" aria-hidden="true">PDF</span>
+          <span class="card-txt">
+            <span class="eyebrow">무료 PDF · $0</span>
+            <span class="card-title">연말정산, 간소화에 안 뜨는 공제 체크리스트</span>
+            <span class="card-desc">공제 9종과 회사에 낼 서류를 6쪽으로 정리</span>
+          </span>
+          <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="sec" id="sec-store" aria-labelledby="h-store">
+      <div class="sec-head">
+        <h2 id="h-store">스토어</h2>
+        <span class="sec-cnt">4</span>
+        <span class="sec-note">디지털 스토어 3곳 + 자매 채널</span>
+      </div>
+      <div class="list">
+        <a class="card" data-cat="store" style="--bc:#ff90e8;--ec:#a82373" href="https://gyeu.gumroad.com" target="_blank" rel="noopener" aria-label="Gumroad 스토어: 스펙노트 디지털 스토어 (새 창에서 열기)">
+          <span class="badge dark" aria-hidden="true">Gum</span>
+          <span class="card-txt">
+            <span class="eyebrow">GUMROAD 스토어</span>
+            <span class="card-title">스펙노트 디지털 스토어</span>
+            <span class="card-desc">2027 예산·부채상환·프리랜서 세금 등 영문 템플릿</span>
+          </span>
+          <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+        </a>
+        <a class="card" data-cat="store" style="--bc:#4f46e5" href="https://payhip.com/Gyeu" target="_blank" rel="noopener" aria-label="Payhip 스토어: 페이힙 스토어 (새 창에서 열기)">
+          <span class="badge" aria-hidden="true">Pay</span>
+          <span class="card-txt">
+            <span class="eyebrow">PAYHIP 스토어</span>
+            <span class="card-title">페이힙 스토어</span>
+            <span class="card-desc">같은 영문 디지털 상품을 페이힙에서도 구매</span>
+          </span>
+          <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+        </a>
+        <a class="card" data-cat="store" style="--bc:#e0483e;--ec:#c73a31" href="https://ko-fi.com/specnotekr" target="_blank" rel="noopener" aria-label="Ko-fi 숍 (새 창에서 열기)">
+          <span class="badge sm" aria-hidden="true">Ko-fi</span>
+          <span class="card-txt">
+            <span class="eyebrow">KO-FI 숍</span>
+            <span class="card-title">Ko-fi 숍</span>
+            <span class="card-desc">Ko-fi에서도 영문 디지털 상품을 판매</span>
+          </span>
+          <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+        </a>
+        <a class="card" data-cat="store" style="--bc:#e0343a;--ec:#c2282e" href="https://gyeu9551.github.io/salary-2027/fitnote/" target="_blank" rel="noopener" aria-label="자매 채널 핏노트: 패션 특가 모음 (새 창에서 열기)">
+          <span class="badge sm" aria-hidden="true">핏노트</span>
+          <span class="card-txt">
+            <span class="eyebrow">자매 채널 · 핏노트</span>
+            <span class="card-title">핏노트 패션 특가 모음</span>
+            <span class="card-desc">쇼츠에 소개한 영상 속 가성비 특가 · 3회차 18개</span>
+          </span>
+          <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p class="how">스펙노트가 직접 만든 무료 계산기와 토스 미니앱, 티스토리 블로그 글과 디지털 스토어를 한곳에 모았습니다. 카드를 누르면 해당 페이지가 새 창으로 열립니다.</p>
+    <p>링크는 <b>2026-12-28</b> 확인 기준이며, 앱·스토어의 구성과 가격은 바뀔 수 있습니다.</p>
+    <p class="mark">스펙노트 @specnotekr · 문의: gyeu01311101@gmail.com</p>
+    <a class="top" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ 맨 위로</a>
+  </footer>
+
+</div>
+<script>
+(function(){
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var secs = Array.prototype.slice.call(document.querySelectorAll('.sec'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.fchip'));
+  var resultText = document.getElementById('resultText');
+  var toolbar = document.getElementById('toolbar');
+  var activeFilter = 'all';
+
+  function apply(){
+    var total = 0;
+    for(var s = 0; s < secs.length; s++){
+      var sec = secs[s];
+      var secCards = sec.querySelectorAll('.card');
+      var shown = 0;
+      for(var i = 0; i < secCards.length; i++){
+        var ok = activeFilter === 'all' || secCards[i].getAttribute('data-cat') === activeFilter;
+        secCards[i].hidden = !ok;
+        if(ok){ shown++; total++; }
+      }
+      sec.hidden = shown === 0;
+    }
+    var label = '전체';
+    for(var c = 0; c < chips.length; c++){
+      var on = chips[c].getAttribute('data-filter') === activeFilter;
+      chips[c].setAttribute('aria-pressed', on ? 'true' : 'false');
+      if(on) label = chips[c].getAttribute('data-label');
+    }
+    resultText.textContent = activeFilter === 'all'
+      ? '전체 ' + total + '개 링크'
+      : label + ' · ' + total + '개 링크';
+  }
+
+  for(var k = 0; k < chips.length; k++){
+    (function(ch){
+      ch.addEventListener('click', function(){
+        activeFilter = ch.getAttribute('data-filter');
+        apply();
+      });
+    })(chips[k]);
+  }
+
+  function onScroll(){
+    var top = toolbar.getBoundingClientRect().top;
+    toolbar.classList.toggle('stuck', top <= 0.5);
+  }
+  window.addEventListener('scroll', onScroll, {passive: true});
+  onScroll();
+  apply();
+})();
+</script>
+</body>
+</html>
