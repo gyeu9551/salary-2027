@@ -50,7 +50,7 @@
   .channel svg{width:13px;height:13px;color:#ff2d2d}
 
   /* 제휴 대가성 안내 바 */
-  .disclosure{display:flex;align-items:flex-start;gap:7px;margin:0 0 10px;padding:9px 11px;border-radius:11px;background:#e9ebef;color:#5a6170;font-size:11.5px;line-height:1.55}
+  .disclosure{display:flex;align-items:flex-start;gap:7px;margin:0 0 10px;padding:9px 11px;border-radius:11px;background:#e9ebef;color:#5a6170;font-size:11px;line-height:1.5}
   .disclosure svg{flex:none;width:14px;height:14px;margin-top:1px;color:#7c8493}
   .disclosure b{color:#3a414d;font-weight:700}
 
@@ -101,7 +101,7 @@
   .thumb .badge{position:absolute;top:8px;right:8px;height:20px;padding:0 6px;font-size:10px;border-radius:5px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
   .card-body{display:flex;flex-direction:column;flex:1;min-width:0;padding:9px 10px 10px}
   .name{margin:0;font-size:13px;font-weight:600;line-height:1.35;letter-spacing:-.02em;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:2.7em}
-  .rating{margin-top:3px;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rating{margin-top:3px;min-height:16px;font-size:11px;line-height:1.45;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .price-row{display:flex;align-items:baseline;margin-top:5px;line-height:1.15}
   .price{font-size:17px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
   .price .won{font-size:12px;font-weight:700;margin-left:1px;letter-spacing:0}
@@ -163,7 +163,7 @@
 
   <p class="disclosure">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
-    <span><b>이 페이지는 제휴 마케팅 활동의 일환으로, 링크를 통한 구매 시 일정액의 수수료를 제공받습니다.</b> (알리익스프레스 어필리에이트 · G마켓 큐레이터 · 애드픽)</span>
+    <span><b>이 페이지는 제휴 마케팅 활동의 일환으로, 링크를 통한 구매 시 일정액의 수수료를 제공받습니다.</b> (알리익스프레스·G마켓·애드픽 제휴)</span>
   </p>
 
   <div class="toolbar" id="toolbar">
@@ -263,6 +263,7 @@
         </a>
         <div class="card-body">
           <h3 class="name" title="플리스 안감 두툼한 굽 앵클부츠">플리스 안감 앵클부츠</h3>
+          <div class="rating"></div>
           <div class="price-row"><span class="price">22,430<span class="won">원</span></span></div>
           <div class="chips"><span class="mini fee">배송비 8,047원</span></div>
           <a class="go" href="https://s.click.aliexpress.com/e/_c4VZfct2" target="_blank" rel="nofollow sponsored noopener" aria-label="12/28 5번 플리스 안감 앵클부츠 보러가기">보러가기</a>
@@ -406,6 +407,7 @@
         </a>
         <div class="card-body">
           <h3 class="name" title="eTV 르오트 벨벳 번아웃 타이넥 원피스-사이즈 55~88 (정상가 69000원)">벨벳 타이넥 원피스</h3>
+          <div class="rating"></div>
           <div class="price-row"><span class="price">8,160<span class="won">원</span></span></div>
           <div class="was-row"><span class="pct">20%</span><s class="was">10,200원</s></div>
           <div class="chips"><span class="mini free">무료배송</span><span class="mini coupon">쿠폰가</span></div>
@@ -420,6 +422,7 @@
         </a>
         <div class="card-body">
           <h3 class="name" title="스타일아유 램스울 뽀글이 조끼 겨울 베스트 빅사이즈 따뜻한 퍼조끼 VT0289">램스울 뽀글이 조끼</h3>
+          <div class="rating"></div>
           <div class="price-row"><span class="price">10,880<span class="won">원</span></span></div>
           <div class="was-row"><span class="pct">20%</span><s class="was">13,600원</s></div>
           <div class="chips"><span class="mini free">무료배송</span><span class="mini coupon">쿠폰가</span></div>
@@ -448,6 +451,7 @@
         </a>
         <div class="card-body">
           <h3 class="name" title="바닐라슈 밀크티 스프리트 퍼밍 털안감 숏 털부츠(4cm)">밀크티 퍼밍 털부츠</h3>
+          <div class="rating"></div>
           <div class="price-row"><span class="price">22,000<span class="won">원</span></span></div>
           <div class="was-row"><span class="pct">20%</span><s class="was">27,500원</s></div>
           <div class="chips"><span class="mini free">무료배송</span><span class="mini coupon">쿠폰가</span></div>
@@ -462,6 +466,7 @@
         </a>
         <div class="card-body">
           <h3 class="name" title="초코링샵 블랙 벨벳 리본 진주 헤어핀 1+1">벨벳 리본 진주 헤어핀 1+1</h3>
+          <div class="rating"></div>
           <div class="price-row"><span class="price">8,910<span class="won">원</span></span></div>
           <div class="was-row"><span class="pct">10%</span><s class="was">9,900원</s></div>
           <div class="chips"><span class="mini free">무료배송</span><span class="mini coupon">쿠폰가</span></div>
@@ -476,6 +481,7 @@
         </a>
         <div class="card-body">
           <h3 class="name" title="랄라닷 여성장갑 캐시미어 65% 울 니트 겨울 스마트폰 터치 장갑">캐시미어 터치 장갑</h3>
+          <div class="rating"></div>
           <div class="price-row"><span class="price">13,710<span class="won">원</span></span></div>
           <div class="was-row"><span class="pct">27%</span><s class="was">18,900원</s></div>
           <div class="chips"><span class="mini free">무료배송</span><span class="mini coupon">쿠폰가</span></div>
