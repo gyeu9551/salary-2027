@@ -3,316 +3,592 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>영상 속 특가 상품 모아보기 | 핏노트</title>
-<meta name="description" content="핏노트 쇼츠에 소개한 한파 겨울 패션 6개를 번호순으로 모았습니다. 전부 2만 원대 이하, 2026-12-28 확인 가격.">
+<title>핏노트(@fitnotekr) | 영상 속 가성비 패션 특가 모음</title>
+<meta name="description" content="핏노트 쇼츠에 소개한 영상 속 가성비 패션 특가 상품을 회차별로 모아 두었습니다. 최신 2026-12-28 회차 포함 3회차·18개 상품.">
 <meta name="robots" content="noindex, follow">
-<meta property="og:title" content="영상 속 특가 상품 모아보기 | 핏노트">
-<meta property="og:description" content="한파에도 예쁜 겨울 패션 6개, 전부 2만 원대 이하. 2026-12-28 확인 가격.">
+<meta property="og:title" content="핏노트(@fitnotekr) | 영상 속 가성비 패션 특가 모음">
+<meta property="og:description" content="쇼츠에 소개한 영상 속 패션 특가를 회차별로 모아 봤어요. 최신 12/28 회차 포함 18개 상품.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#111318">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23111318'/%3E%3Ctext x='50' y='72' font-size='62' text-anchor='middle' fill='%2377e0ff' font-family='sans-serif' font-weight='bold'%3EF%3C/text%3E%3C/svg%3E">
+<meta property="og:url" content="https://gyeu9551.github.io/salary-2027/fitnote/">
+<meta name="theme-color" content="#f4f5f7">
+<link rel="icon" type="image/jpeg" href="img/profile.jpg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<!--
+  핏노트(@fitnotekr) 프로필 링크 페이지 — 누적 빌드 (수정 금지: 데이터는 products.json)
+  데이터: salary-2027-deploy/fitnote/products.json
+  생성기: work/fitnote/build_fitnote_page.py
+  회차: 2026-12-28, 2026-12-25, 2026-12-21 · 상품 18개
+-->
 <style>
   :root{
-    --bg:#0e1013;
-    --card:#171a20;
-    --card-2:#1d2129;
-    --line:#282d37;
-    --text:#f2f4f7;
-    --muted:#9aa3b2;
-    --accent:#77e0ff;
-    --accent-2:#ffd166;
-    --sale:#ff5a5f;
-    --radius:16px;
-    --max:520px;
+    --bg:#f4f5f7;--surface:#ffffff;--line:#e8eaee;--line2:#dde1e6;
+    --ink:#17191d;--sub:#555c69;--muted:#8a919d;
+    --gmarket:#00a05b;--ali:#ff6200;--btn:#1b1e24;
+    --radius:14px;--max:980px;
   }
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;padding:0}
+  *,*::before,*::after{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
   body{
-    background:var(--bg);
-    color:var(--text);
-    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Roboto,sans-serif;
-    font-size:15px;
-    line-height:1.5;
-    -webkit-font-smoothing:antialiased;
-    padding:0 0 40px;
+    margin:0;padding:0 0 36px;background:var(--bg);color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:14px;line-height:1.45;letter-spacing:-.01em;
+    -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
   }
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit}
   .wrap{max-width:var(--max);margin:0 auto;padding:0 14px}
 
-  /* header */
-  header{padding:22px 0 14px;text-align:center}
-  .brand{font-size:22px;font-weight:800;letter-spacing:-.02em}
-  .brand span{color:var(--accent)}
-  .tag{margin-top:6px;color:var(--muted);font-size:13px}
-  .tag b{color:var(--accent-2);font-weight:700}
+  /* 프로필 헤더 */
+  .profile{display:flex;align-items:center;gap:12px;padding:20px 2px 12px}
+  .avatar{flex:none;width:54px;height:54px;border-radius:16px;object-fit:cover;background:#fbf8f1;border:1px solid var(--line)}
+  .profile-txt{flex:1;min-width:0}
+  .handle{font-size:16px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+  .intro{margin-top:2px;font-size:13px;color:var(--sub);line-height:1.4}
+  .channel{flex:none;display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 11px;border-radius:999px;background:var(--surface);border:1px solid var(--line2);font-size:12px;font-weight:700;color:#3d4450;white-space:nowrap}
+  .channel svg{width:13px;height:13px;color:#ff2d2d}
 
-  /* disclosure */
-  .notice{
-    margin:0 0 20px;
-    padding:12px 14px;
-    border:1px solid #3a3320;
-    background:#211d12;
-    border-radius:12px;
-    color:#e8d8ae;
-    font-size:12.5px;
-    line-height:1.55;
-  }
-  .notice b{color:var(--accent-2)}
+  /* 제휴 대가성 안내 바 */
+  .disclosure{display:flex;align-items:flex-start;gap:7px;margin:0 0 10px;padding:9px 11px;border-radius:11px;background:#e9ebef;color:#5a6170;font-size:11.5px;line-height:1.55}
+  .disclosure svg{flex:none;width:14px;height:14px;margin-top:1px;color:#7c8493}
+  .disclosure b{color:#3a414d;font-weight:700}
 
-  /* section title */
-  .sec{display:flex;align-items:baseline;justify-content:space-between;margin:0 2px 10px}
-  .sec h2{font-size:15px;margin:0;font-weight:700}
-  .sec span{font-size:12px;color:var(--muted)}
+  /* 스티키 검색 + 필터 칩 */
+  .toolbar{position:sticky;top:0;z-index:40;margin:0 -14px;padding:6px 0;background:rgba(244,245,247,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .15s}
+  .toolbar.stuck{border-bottom-color:var(--line)}
+  .toolbar-in{max-width:var(--max);margin:0 auto;padding:0 14px}
+  .search{position:relative;display:flex;align-items:center;height:42px;border-radius:12px;background:var(--surface);border:1px solid var(--line2);padding:0 8px 0 36px}
+  .search>.ico{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--muted);pointer-events:none}
+  .search input{flex:1;min-width:0;width:100%;height:100%;border:0;outline:0;background:transparent;font:inherit;font-size:14px;color:var(--ink);letter-spacing:-.01em}
+  .search input::placeholder{color:#99a0ac}
+  .search input::-webkit-search-cancel-button,.search input::-webkit-search-decoration{-webkit-appearance:none;display:none}
+  .search:focus-within{border-color:#b9c0ca}
+  .search-clear{display:none;flex:none;width:24px;height:24px;border:0;border-radius:50%;background:#e8eaee;color:#5b6270;align-items:center;justify-content:center;cursor:pointer;padding:0}
+  .search-clear svg{width:11px;height:11px;display:block}
+  .search.has-value .search-clear{display:inline-flex}
+  .filters{display:flex;gap:6px;overflow-x:auto;margin:7px -14px 0;padding:1px 14px 3px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .filters::-webkit-scrollbar{display:none}
+  .fchip{flex:none;display:inline-flex;align-items:center;height:32px;padding:0 11px;border-radius:999px;border:1px solid var(--line2);background:var(--surface);color:#464d5a;font-size:12.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;cursor:pointer}
+  .fchip .cnt{margin-left:3px;font-weight:600;opacity:.55;font-variant-numeric:tabular-nums}
+  .fchip[aria-pressed="true"]{background:#1b1e24;border-color:#1b1e24;color:#fff}
+  .fchip[aria-pressed="true"] .cnt{opacity:.72}
+  .fchip:focus-visible{outline:2px solid #3182f6;outline-offset:1px}
 
-  /* product card */
-  .card{
-    background:var(--card);
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    margin-bottom:14px;
-    overflow:hidden;
-  }
-  .thumb{position:relative;display:block;background:#0b0c0f}
-  .thumb img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
-  .num{
-    position:absolute;top:10px;left:10px;
-    min-width:28px;height:28px;padding:0 8px;
-    display:flex;align-items:center;justify-content:center;
-    background:rgba(12,14,18,.82);
-    border:1px solid rgba(255,255,255,.16);
-    border-radius:999px;
-    font-size:13px;font-weight:800;color:var(--accent);
-    backdrop-filter:blur(4px);
-  }
-  .body{padding:14px}
-  .title{
-    margin:0 0 8px;
-    font-size:15px;
-    font-weight:600;
-    line-height:1.4;
-    letter-spacing:-.01em;
-    word-break:keep-all;
-  }
-  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-  .chip{
-    font-size:11.5px;font-weight:600;
-    padding:3px 8px;border-radius:6px;
-    background:var(--card-2);color:var(--muted);border:1px solid var(--line);
-  }
-  .chip.free{color:#8ef0b4;border-color:#1f3b2c;background:#122019}
-  .chip.fee{color:#ffc48a;border-color:#3d2c18;background:#211a10}
-  .chip.abroad{color:#9fc4ff;border-color:#1e2c44;background:#111a26}
-  .chip.rate{color:#ffd166;border-color:#3a3320;background:#1d1a10}
-  .price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-  .pct{color:var(--sale);font-size:19px;font-weight:800;letter-spacing:-.02em}
-  .now{font-size:20px;font-weight:800;letter-spacing:-.02em}
-  .now small{font-size:14px;font-weight:700;margin-left:1px}
-  .was{color:var(--muted);font-size:13px;text-decoration:line-through}
-  .desc{
-    margin:8px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5;
-  }
-  .aff-note{
-    margin:8px 0 0;padding:8px 10px;border-radius:8px;
-    border:1px solid #3d2c18;background:#211a10;color:#ffc48a;
-    font-size:11.5px;line-height:1.5;
-  }
-  .cta{
-    display:flex;align-items:center;justify-content:center;gap:6px;
-    margin-top:12px;
-    width:100%;
-    padding:12px 14px;
-    border-radius:11px;
-    background:linear-gradient(180deg,#2b6bff,#1f57e0);
-    color:#fff;font-size:14.5px;font-weight:700;
-    text-decoration:none;
-    border:1px solid #3d78ff;
-  }
-  .cta:active{transform:translateY(1px)}
-  .cta svg{width:15px;height:15px;flex:none}
+  .result{display:flex;align-items:center;justify-content:space-between;margin:11px 2px 0;font-size:12px;color:var(--muted)}
+  .result b{color:var(--ink);font-weight:700}
 
-  /* footer */
-  .intro{
-    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-    padding:14px;margin-bottom:18px;font-size:13.5px;color:#cdd4de;line-height:1.65;
+  /* 회차 섹션 */
+  .round{margin-top:16px}
+  .round-head{padding:2px 2px 9px}
+  .round-row{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+  .round-date{font-size:19px;font-weight:800;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
+  .round-dow{font-size:12px;font-weight:600;color:var(--muted);margin-right:2px}
+  .badge{display:inline-flex;align-items:center;height:18px;padding:0 5px;border-radius:5px;font-size:10.5px;font-weight:800;color:#fff;letter-spacing:0;line-height:1;white-space:nowrap}
+  .badge.ali{background:var(--ali)}
+  .badge.gmarket{background:var(--gmarket)}
+  .badge.new{background:#e7edfb;color:#2b57c7}
+  .shorts{margin-left:auto;display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 9px;border-radius:999px;border:1px solid var(--line2);background:var(--surface);font-size:11.5px;font-weight:700;color:#434a57;white-space:nowrap}
+  .shorts svg{width:11px;height:11px;color:#ff2d2d}
+  .round-topic{margin:6px 0 0;font-size:13.5px;font-weight:600;color:#2d333d;line-height:1.4;letter-spacing:-.015em;word-break:keep-all}
+
+  /* 상품 그리드 */
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .card{display:flex;flex-direction:column;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .thumb{position:relative;display:block;aspect-ratio:1/1;background:#eff0f2;overflow:hidden}
+  .thumb img{display:block;width:100%;height:100%;object-fit:cover}
+  .num{position:absolute;top:8px;left:8px;display:inline-flex;align-items:center;justify-content:center;height:22px;min-width:26px;padding:0 6px;border-radius:6px;background:rgba(23,25,29,.84);color:#fff;font-size:11px;font-weight:800;letter-spacing:.02em;line-height:1;font-variant-numeric:tabular-nums}
+  .thumb .badge{position:absolute;top:8px;right:8px;height:20px;padding:0 6px;font-size:10px;border-radius:5px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+  .card-body{display:flex;flex-direction:column;flex:1;min-width:0;padding:9px 10px 10px}
+  .name{margin:0;font-size:13px;font-weight:600;line-height:1.35;letter-spacing:-.02em;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:2.7em}
+  .rating{margin-top:3px;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .price-row{display:flex;align-items:baseline;margin-top:5px;line-height:1.15}
+  .price{font-size:17px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .price .won{font-size:12px;font-weight:700;margin-left:1px;letter-spacing:0}
+  .was-row{display:flex;align-items:center;gap:4px;margin-top:2px;font-size:10.5px;color:var(--muted);line-height:1.2}
+  .pct{color:#e0343a;font-weight:800}
+  .was{text-decoration:line-through}
+  .chips{display:flex;flex-wrap:wrap;gap:4px;margin:7px 0 8px}
+  .mini{display:inline-flex;align-items:center;height:18px;padding:0 5px;border-radius:5px;font-size:10.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;line-height:1}
+  .mini.free{background:#e9f6ef;color:#0b7a45}
+  .mini.fee{background:#fff1e6;color:#b3520b}
+  .mini.general{background:#edf0f6;color:#3c5174}
+  .mini.coupon{background:#fdecec;color:#c22b2b}
+  .go{display:flex;align-items:center;justify-content:center;gap:3px;height:34px;margin-top:auto;border-radius:9px;background:var(--btn);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:-.01em}
+  .go:hover{background:#2c313b}
+  .go:active{transform:translateY(1px)}
+
+  .round-note{margin:10px 0 0;padding:9px 11px;border-radius:10px;background:#e9ebef;color:#5f6674;font-size:11px;line-height:1.6;letter-spacing:-.01em}
+  .round-note b{color:#3a414d;font-weight:700}
+
+  .empty{display:none;text-align:center;padding:44px 16px 36px;color:var(--muted);font-size:13px}
+  .empty.show{display:block}
+  .empty b{display:block;margin-bottom:4px;font-size:15px;color:var(--ink)}
+  .empty button{margin-top:14px;height:36px;padding:0 14px;border:1px solid var(--line2);border-radius:999px;background:#fff;color:var(--ink);font-size:12.5px;font-weight:700;cursor:pointer}
+
+  footer{margin-top:24px;padding:16px 2px 0;border-top:1px solid var(--line2);color:var(--muted);font-size:11.5px;line-height:1.65}
+  footer p{margin:0 0 6px}
+  footer .how{color:#4c5360}
+  footer .mark{margin-top:10px;color:#7b8290}
+  .top{display:inline-flex;align-items:center;gap:3px;margin-top:6px;font-size:12px;font-weight:700;color:#434a57}
+
+  @media (min-width:620px){
+    .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .round-date{font-size:21px}
+    .name{font-size:13.5px}
+    .price{font-size:18px}
+    .go{height:36px;font-size:13px}
+    .profile{padding-top:24px}
+    .avatar{width:58px;height:58px;border-radius:17px}
+    .handle{font-size:17px}
   }
-  .intro b{color:var(--text)}
-  footer{
-    margin-top:22px;padding-top:18px;border-top:1px solid var(--line);
-    color:var(--muted);font-size:12px;line-height:1.7;
+  @media (min-width:940px){
+    .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
   }
-  footer .fine{margin:0 0 8px}
-  footer .mark{color:#6b7585;font-size:11.5px}
-  .top-link{display:table;margin:16px auto 0;color:var(--accent);font-size:12.5px;text-decoration:none}
 </style>
 </head>
-<body>
+<body data-latest="2026-12-28">
 <div class="wrap">
 
-  <header>
-    <div class="brand">핏<span>노트</span></div>
-    <div class="tag">영상 속 특가 상품 모아보기 · <b>2026-12-28 확인</b></div>
+  <header class="profile">
+    <img class="avatar" src="img/profile.jpg" width="54" height="54" alt="핏노트 프로필 로고">
+    <div class="profile-txt">
+      <div class="handle">@fitnotekr</div>
+      <div class="intro">영상 속 가성비 패션 특가 모음</div>
+    </div>
+    <a class="channel" href="https://www.youtube.com/@fitnotekr" target="_blank" rel="noopener" aria-label="유튜브 채널 @fitnotekr 열기">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 12s0-3.8-.5-5.6c-.3-1-1-1.7-2-2C18.7 4 12 4 12 4s-6.7 0-8.5.4c-1 .3-1.7 1-2 2C1 8.2 1 12 1 12s0 3.8.5 5.6c.3 1 1 1.7 2 2 1.8.4 8.5.4 8.5.4s6.7 0 8.5-.4c1-.3 1.7-1 2-2 .5-1.8.5-5.6.5-5.6zM9.8 15.5v-7l6.2 3.5-6.2 3.5z"/></svg>유튜브
+    </a>
   </header>
 
-  <p class="notice">
-    <b>이 포스팅은 알리익스프레스 어필리에이트 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</b><br>
-    가격은 2026-12-28 확인 기준이며, 조회 시점 표시가(신규회원 혜택가 등)라 변동될 수 있습니다. 1·2·3·4·6번은 무료 배송으로 표시됐고, 5번 앵클부츠는 배송비 8,047원이 별도로 표시됐습니다. 옵션·쿠폰에 따라 실제 결제 금액이 달라질 수 있습니다.<br>
-    2번·4번 상품은 알리익스프레스 제휴 프로그램 대상이 아니어서 제휴 링크 없이 일반 상품 링크로 연결됩니다.
+  <p class="disclosure">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
+    <span><b>이 페이지는 제휴 마케팅 활동의 일환으로, 링크를 통한 구매 시 일정액의 수수료를 제공받습니다.</b> (알리익스프레스 어필리에이트 · G마켓 큐레이터 · 애드픽)</span>
   </p>
 
-  <div class="sec">
-    <h2>한파에도 예쁘게, 겨울 패션 6개 전부 2만 원대 이하</h2>
-    <span>번호순 · 10,927원부터</span>
+  <div class="toolbar" id="toolbar">
+    <div class="toolbar-in">
+      <div class="search" id="searchWrap" role="search">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+        <input type="search" id="searchInput" placeholder="상품명, 번호, 회차 검색" aria-label="상품명, 번호, 회차 검색" autocomplete="off" enterkeyhint="search">
+        <button type="button" class="search-clear" id="searchClear" aria-label="검색어 지우기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="filters" role="group" aria-label="상품 필터">
+        <button type="button" class="fchip" data-filter="all" data-label="전체" aria-pressed="true">전체 <span class="cnt">(18)</span></button><button type="button" class="fchip" data-filter="round:2026-12-28" data-label="최신 12/28" aria-pressed="false">최신 12/28 <span class="cnt">(6)</span></button><button type="button" class="fchip" data-filter="round:2026-12-25" data-label="12/25" aria-pressed="false">12/25 <span class="cnt">(6)</span></button><button type="button" class="fchip" data-filter="round:2026-12-21" data-label="12/21" aria-pressed="false">12/21 <span class="cnt">(6)</span></button><button type="button" class="fchip" data-filter="mall:gmarket" data-label="G마켓" aria-pressed="false">G마켓 <span class="cnt">(6)</span></button><button type="button" class="fchip" data-filter="mall:ali" data-label="알리" aria-pressed="false">알리 <span class="cnt">(12)</span></button>
+      </div>
+    </div>
   </div>
-  <!-- 1 -->
-  <article class="card">
-    <a class="thumb" href="https://s.click.aliexpress.com/e/_c43frZTa" target="_blank" rel="nofollow sponsored noopener" aria-label="1번 상품 보러가기">
-      <img src="img/01.jpg" alt="보온 레깅스" loading="lazy" width="700" height="700">
-      <span class="num">1</span>
-    </a>
-    <div class="body">
-      <h3 class="title">FSLE 가을·겨울 슬림핏 보온 레깅스</h3>
-      <div class="meta">
-        <span class="chip free">무료배송</span>
-        <span class="chip rate">★ 5.0 · 41 판매</span>
-      </div>
-      <div class="price">
-        <span class="now">14,702<small>원</small></span>
-      </div>
-      <p class="desc">고밀도 니트 보온 스판 레깅스. 다크 그레이·검정·라이트 그레이 3컬러, 하이웨이스트.</p>
-      <a class="cta" href="https://s.click.aliexpress.com/e/_c43frZTa" target="_blank" rel="nofollow sponsored noopener">
-        알리익스프레스에서 보기
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-    </div>
-  </article>
+  <noscript><style>.toolbar{display:none}</style></noscript>
 
-  <!-- 2 -->
-  <article class="card">
-    <a class="thumb" href="https://ko.aliexpress.com/item/1005009880392548.html" target="_blank" rel="nofollow noopener" aria-label="2번 상품 보러가기">
-      <img src="img/02.jpg" alt="스트라이프 니트 가디건" loading="lazy" width="700" height="700">
-      <span class="num">2</span>
-    </a>
-    <div class="body">
-      <h3 class="title">스트라이프 싱글브레스트 니트 가디건</h3>
-      <div class="meta">
-        <span class="chip free">무료배송</span>
-        <span class="chip rate">★ 5.0 · 120 판매</span>
-      </div>
-      <div class="price">
-        <span class="now">10,927<small>원</small></span>
-      </div>
-      <p class="desc">스트라이프 패턴 싱글 브레스트 니트 가디건. Color 1·2·3 3컬러, 프리사이즈(가슴 92cm·길이 49cm).</p>
-      <p class="aff-note">이 상품은 알리익스프레스 제휴 프로그램 대상이 아니어서 제휴(수수료) 링크 없이 일반 상품 링크로 연결됩니다.</p>
-      <a class="cta" href="https://ko.aliexpress.com/item/1005009880392548.html" target="_blank" rel="nofollow noopener">
-        알리익스프레스에서 보기
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-    </div>
-  </article>
+  <div class="result" aria-live="polite"><span id="resultText">전체 18개 상품</span></div>
 
-  <!-- 3 -->
-  <article class="card">
-    <a class="thumb" href="https://s.click.aliexpress.com/e/_c44Ci4V2" target="_blank" rel="nofollow sponsored noopener" aria-label="3번 상품 보러가기">
-      <img src="img/03.jpg" alt="울 겨울 머플러" loading="lazy" width="700" height="700">
-      <span class="num">3</span>
-    </a>
-    <div class="body">
-      <h3 class="title">솔리드러브 100% 울 겨울 머플러</h3>
-      <div class="meta">
-        <span class="chip free">무료배송</span>
-        <span class="chip rate">★ 4.9 · 2,000+ 판매</span>
+  <main id="rounds">
+    <section class="round" id="round-2026-12-28" data-round="2026-12-28" aria-labelledby="rh-2026-12-28">
+      <div class="round-head">
+        <div class="round-row">
+          <span class="round-date">12/28</span>
+          <span class="round-dow">월</span>
+          <span class="badge ali">알리</span>
+          <span class="badge new">최신</span>
+          <a class="shorts" href="https://youtube.com/shorts/S5Lkj4odZDo" target="_blank" rel="noopener" aria-label="12/28 회차 유튜브 쇼츠 보기">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>쇼츠 보기
+          </a>
+        </div>
+        <h2 class="round-topic" id="rh-2026-12-28">한파에도 예쁘게, 겨울 패션 6개 전부 2만 원대 이하</h2>
       </div>
-      <div class="price">
-        <span class="now">21,270<small>원</small></span>
+      <div class="grid">
+      <article class="card" data-round="2026-12-28" data-mall="ali" data-num="1" data-search="1 보온 레깅스 fsle 가을·겨울 슬림핏 보온 레깅스 고밀도 니트 보온 스판 레깅스. 다크 그레이·검정·라이트 그레이 3컬러, 하이웨이스트. ★ 5.0 · 41 판매 무료배송 알리 알리익스프레스 알리익스프레스 한파에도 예쁘게, 겨울 패션 6개 전부 2만 원대 이하 12/28 2026-12-28 12/28 12/28 12-28 12.28 1228 12월 28일 12월28일 01 1번 무료배송 무료 배송 제휴 어필리에이트">
+        <a class="thumb" href="https://s.click.aliexpress.com/e/_c43frZTa" target="_blank" rel="nofollow sponsored noopener" aria-label="12/28 1번 보온 레깅스 보러가기">
+          <img src="img/2026-12-28/01.jpg" alt="보온 레깅스 상품 사진" width="700" height="700" loading="eager" fetchpriority="high" decoding="async">
+          <span class="num">01</span>
+          <span class="badge ali">알리</span>
+        </a>
+        <div class="card-body">
+          <h3 class="name" title="FSLE 가을·겨울 슬림핏 보온 레깅스">보온 레깅스</h3>
+          <div class="rating">★ 5.0 · 41 판매</div>
+          <div class="price-row"><span class="price">14,702<span class="won">원</span></span></div>
+          <div class="chips"><span class="mini free">무료배송</span></div>
+          <a class="go" href="https://s.click.aliexpress.com/e/_c43frZTa" target="_blank" rel="nofollow sponsored noopener" aria-label="12/28 1번 보온 레깅스 보러가기">보러가기</a>
+        </div>
+      </article>
+      <article class="card" data-round="2026-12-28" data-mall="ali" data-num="2" data-search="2 스트라이프 니트 가디건 스트라이프 싱글브레스트 니트 가디건 스트라이프 패턴 싱글 브레스트 니트 가디건. color 1·2·3 3컬러, 프리사이즈(가슴 92cm·길이 49cm). ★ 5.0 · 120 판매 무료배송 알리 알리익스프레스 알리익스프레스 한파에도 예쁘게, 겨울 패션 6개 전부 2만 원대 이하 12/28 2026-12-28 12/28 12/28 12-28 12.28 1228 12월 28일 12월28일 02 2번 무료배송 무료 배송 일반 링크 일반링크">
+        <a class="thumb" href="https://ko.aliexpress.com/item/1005009880392548.html" target="_blank" rel="nofollow noopener" aria-label="12/28 2번 스트라이프 니트 가디건 보러가기">
+          <img src="img/2026-12-28/02.jpg" alt="스트라이프 니트 가디건 상품 사진" width="700" height="700" loading="eager" fetchpriority="high" decoding="async">
+          <span class="num">02</span>
+          <span class="badge ali">알리</span>
+        </a>
+        <div class="card-body">
+          <h3 class="name" title="스트라이프 싱글브레스트 니트 가디건">스트라이프 니트 가디건</h3>
+          <div class="rating">★ 5.0 · 120 판매</div>
+          <div class="price-row"><span class="price">10,927<span class="won">원</span></span></div>
+          <div class="chips"><span class="mini free">무료배송</span><span class="mini general">일반 링크</span></div>
+          <a class="go" href="https://ko.aliexpress.com/item/1005009880392548.html" target="_blank" rel="nofollow noopener" aria-label="12/28 2번 스트라이프 니트 가디건 보러가기">보러가기</a>
+        </div>
+      </article>
+      <article class="card" data-round="2026-12-28" data-mall="ali" data-num="3" data-search="3 울 겨울 머플러 솔리드러브 100% 울 겨울 머플러 100% 울 표기 대형 스카프(200×35cm). 18컬러 이상, 판초 랩으로도 착용. ★ 4.9 · 2,000+ 판매 무료배송 알리 알리익스프레스 알리익스프레스 한파에도 예쁘게, 겨울 패션 6개 전부 2만 원대 이하 12/28 2026-12-28 12/28 12/28 12-28 12.28 1228 12월 28일 12월28일 03 3번 무료배송 무료 배송 제휴 어필리에이트">
+        <a class="thumb" href="https://s.click.aliexpress.com/e/_c44Ci4V2" target="_blank" rel="nofollow sponsored noopener" aria-label="12/28 3번 울 겨울 머플러 보러가기">
+          <img src="img/2026-12-28/03.jpg" alt="울 겨울 머플러 상품 사진" width="700" height="700" loading="lazy" decoding="async">
+          <span class="num">03</span>
+          <span class="badge ali">알리</span>
+        </a>
+        <div class="card-body">
+          <h3 class="name" title="솔리드러브 100% 울 겨울 머플러">울 겨울 머플러</h3>
+          <div class="rating">★ 4.9 · 2,000+ 판매</div>
+          <div class="price-row"><span class="price">21,270<span class="won">원</span></span></div>
+          <div class="chips"><span class="mini free">무료배송</span></div>
+          <a class="go" href="https://s.click.aliexpress.com/e/_c44Ci4V2" target="_blank" rel="nofollow sponsored noopener" aria-label="12/28 3번 울 겨울 머플러 보러가기">보러가기</a>
+        </div>
+      </article>
+      <article class="card" data-round="2026-12-28" data-mall="ali" data-num="4" data-search="4 후드 니트 롱원피스 컬러블록 스트라이프 후드 니트 롱원피스 루즈 스트레이트 핏 후드 니트 롱원피스. 스커트 길이 107cm·가슴 114cm, s~l. ★ 5.0 · 1 리뷰 무료배송 알리 알리익스프레스 알리익스프레스 한파에도 예쁘게, 겨울 패션 6개 전부 2만 원대 이하 12/28 2026-12-28 12/28 12/28 12-28 12.28 1228 12월 28일 12월28일 04 4번 무료배송 무료 배송 일반 링크 일반링크">
+        <a class="thumb" href="https://ko.aliexpress.com/item/1005013754560664.html" target="_blank" rel="nofollow noopener" aria-label="12/28 4번 후드 니트 롱원피스 보러가기">
+          <img src="img/2026-12-28/04.jpg" alt="후드 니트 롱원피스 상품 사진" width="700" height="700" loading="lazy" decoding="async">
+          <span class="num">04</span>
+          <span class="badge ali">알리</span>
+        </a>
+        <div class="card-body">
+          <h3 class="name" title="컬러블록 스트라이프 후드 니트 롱원피스">후드 니트 롱원피스</h3>
+          <div class="rating">★ 5.0 · 1 리뷰</div>
+          <div class="price-row"><span class="price">24,729<span class="won">원</span></span></div>
+          <div class="chips"><span class="mini free">무료배송</span><span class="mini general">일반 링크</span></div>
+          <a class="go" href="https://ko.aliexpress.com/item/1005013754560664.html" target="_blank" rel="nofollow noopener" aria-label="12/28 4번 후드 니트 롱원피스 보러가기">보러가기</a>
+        </div>
+      </article>
+      <article class="card" data-round="2026-12-28" data-mall="ali" data-num="5" data-search="5 플리스 안감 앵클부츠 플리스 안감 두툼한 굽 앵클부츠 광택 있는 앵클부츠. 플리스 안감, 두툼한 굽, 블랙·브라운 2컬러, 225~255(35~41). 배송비 8,047원 알리 알리익스프레스 알리익스프레스 한파에도 예쁘게, 겨울 패션 6개 전부 2만 원대 이하 12/28 2026-12-28 12/28 12/28 12-28 12.28 1228 12월 28일 12월28일 05 5번 배송비 유료배송 제휴 어필리에이트">
+        <a class="thumb" href="https://s.click.aliexpress.com/e/_c4VZfct2" target="_blank" rel="nofollow sponsored noopener" aria-label="12/28 5번 플리스 안감 앵클부츠 보러가기">
+          <img src="img/2026-12-28/05.jpg" alt="플리스 안감 앵클부츠 상품 사진" width="700" height="700" loading="lazy" decoding="async">
+          <span class="num">05</span>
+          <span class="badge ali">알리</span>
+        </a>
+        <div class="card-body">
+          <h3 class="name" title="플리스 안감 두툼한 굽 앵클부츠">플리스 안감 앵클부츠</h3>
+          <div class="price-row"><span class="price">22,430<span class="won">원</span></span></div>
+          <div class="chips"><span class="mini fee">배송비 8,047원</span></div>
+          <a class="go" href="https://s.click.aliexpress.com/e/_c4VZfct2" target="_blank" rel="nofollow sponsored noopener" aria-label="12/28 5번 플리스 안감 앵클부츠 보러가기">보러가기</a>
+        </div>
+      </article>
+      <article class="card" data-round="2026-12-28" data-mall="ali" data-num="6" data-search="6 인조퍼 버킷 숄더백 인조퍼 드로스트링 버킷 숄더백 인조퍼 버킷 스타일 드로스트링 체인 숄더백. 16×22×11cm·0.4kg, 베이지·노랑·핑크 3컬러. ★ 5.0 · 9 판매 무료배송 알리 알리익스프레스 알리익스프레스 한파에도 예쁘게, 겨울 패션 6개 전부 2만 원대 이하 12/28 2026-12-28 12/28 12/28 12-28 12.28 1228 12월 28일 12월28일 06 6번 무료배송 무료 배송 제휴 어필리에이트">
+        <a class="thumb" href="https://s.click.aliexpress.com/e/_c3m4srQC" target="_blank" rel="nofollow sponsored noopener" aria-label="12/28 6번 인조퍼 버킷 숄더백 보러가기">
+          <img src="img/2026-12-28/06.jpg" alt="인조퍼 버킷 숄더백 상품 사진" width="700" height="700" loading="lazy" decoding="async">
+          <span class="num">06</span>
+          <span class="badge ali">알리</span>
+        </a>
+        <div class="card-body">
+          <h3 class="name" title="인조퍼 드로스트링 버킷 숄더백">인조퍼 버킷 숄더백</h3>
+          <div class="rating">★ 5.0 · 9 판매</div>
+          <div class="price-row"><span class="price">25,991<span class="won">원</span></span></div>
+          <div class="chips"><span class="mini free">무료배송</span></div>
+          <a class="go" href="https://s.click.aliexpress.com/e/_c3m4srQC" target="_blank" rel="nofollow sponsored noopener" aria-label="12/28 6번 인조퍼 버킷 숄더백 보러가기">보러가기</a>
+        </div>
+      </article>
       </div>
-      <p class="desc">100% 울 표기 대형 스카프(200×35cm). 18컬러 이상, 판초 랩으로도 착용.</p>
-      <a class="cta" href="https://s.click.aliexpress.com/e/_c44Ci4V2" target="_blank" rel="nofollow sponsored noopener">
-        알리익스프레스에서 보기
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-    </div>
-  </article>
+      <p class="round-note">이 포스팅은 알리익스프레스 어필리에이트 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 2번·4번 상품은 알리익스프레스 제휴 프로그램 대상이 아니어서 제휴(수수료) 링크 없이 일반 상품 링크로 연결됩니다. 가격은 <b>2026-12-28 확인 기준</b>이며, 조회 시점 표시가(신규회원 혜택가 등)라 변동될 수 있습니다. 1·2·3·4·6번은 무료 배송으로 표시됐고, 5번 앵클부츠는 배송비 8,047원이 별도로 표시됐습니다. 옵션·쿠폰에 따라 실제 결제 금액이 달라질 수 있습니다.</p>
+    </section>
+    <section class="round" id="round-2026-12-25" data-round="2026-12-25" aria-labelledby="rh-2026-12-25">
+      <div class="round-head">
+        <div class="round-row">
+          <span class="round-date">12/25</span>
+          <span class="round-dow">금</span>
+          <span class="badge ali">알리</span>
+          <a class="shorts" href="https://youtube.com/shorts/eY01_j6yQCg" target="_blank" rel="noopener" aria-label="12/25 회차 유튜브 쇼츠 보기">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>쇼츠 보기
+          </a>
+        </div>
+        <h2 class="round-topic" id="rh-2026-12-25">겨울 가성비 패션 6개, 전부 2만 원대 이하</h2>
+      </div>
+      <div class="grid">
+      <article class="card" data-round="2026-12-25" data-mall="ali" data-num="1" data-search="1 후드 플리스 집업 재킷 집업 후드 플리스 재킷 (퍼플·라이트그린) 도톰한 플리스 집업 후드 재킷. 퍼플·라이트그린 2컬러, 프리사이즈(원사이즈). ★ 4.7 · 5,000+ 판매 무료배송 알리 알리익스프레스 알리익스프레스 겨울 가성비 패션 6개, 전부 2만 원대 이하 12/25 2026-12-25 12/25 12/25 12-25 12.25 1225 12월 25일 12월25일 01 1번 무료배송 무료 배송 제휴 어필리에이트">
+        <a class="thumb" href="https://s.click.aliexpress.com/e/_c3KxjnZC" target="_blank" rel="nofollow sponsored noopener" aria-label="12/25 1번 후드 플리스 집업 재킷 보러가기">
+          <img src="img/2026-12-25/01.jpg" alt="후드 플리스 집업 재킷 상품 사진" width="700" height="700" loading="lazy" decoding="async">
+          <span class="num">01</span>
+          <span class="badge ali">알리</span>
+        </a>
+        <div class="card-body">
+          <h3 class="name" title="집업 후드 플리스 재킷 (퍼플·라이트그린)">후드 플리스 집업 재킷</h3>
+          <div class="rating">★ 4.7 · 5,000+ 판매</div>
+          <div class="price-row"><span class="price">20,050<span class="won">원</span></span></div>
+          <div class="chips"><span class="mini free">무료배송</span></div>
+          <a class="go" href="https://s.click.aliexpress.com/e/_c3KxjnZC" target="_blank" rel="nofollow sponsored noopener" aria-label="12/25 1번 후드 플리스 집업 재킷 보러가기">보러가기</a>
+        </div>
+      </article>
+      <article class="card" data-round="2026-12-25" data-mall="ali" data-num="2" data-search="2 퀼팅 패딩 조끼 니트 소매 배색 퀼팅 패딩 조끼 니트 소매가 달린 스탠드 칼라 퀼팅 조끼. 지퍼·포켓, 브라운·블랙·그레이·화이트 4컬러, m~xxl. ★ 5.0 · 62 판매 무료배송 알리 알리익스프레스 알리익스프레스 겨울 가성비 패션 6개, 전부 2만 원대 이하 12/25 2026-12-25 12/25 12/25 12-25 12.25 1225 12월 25일 12월25일 02 2번 무료배송 무료 배송 제휴 어필리에이트">
+        <a class="thumb" href="https://s.click.aliexpress.com/e/_c3rL27ny" target="_blank" rel="nofollow sponsored noopener" aria-label="12/25 2번 퀼팅 패딩 조끼 보러가기">
+          <img src="img/2026-12-25/02.jpg" alt="퀼팅 패딩 조끼 상품 사진" width="700" height="700" loading="lazy" decoding="async">
+          <span class="num">02</span>
+          <span class="badge ali">알리</span>
+        </a>
+        <div class="card-body">
+          <h3 class="name" title="니트 소매 배색 퀼팅 패딩 조끼">퀼팅 패딩 조끼</h3>
+          <div class="rating">★ 5.0 · 62 판매</div>
+          <div class="price-row"><span class="price">15,168<span class="won">원</span></span></div>
+          <div class="chips"><span class="mini free">무료배송</span></div>
+          <a class="go" href="https://s.click.aliexpress.com/e/_c3rL27ny" target="_blank" rel="nofollow sponsored noopener" aria-label="12/25 2번 퀼팅 패딩 조끼 보러가기">보러가기</a>
+        </div>
+      </article>
+      <article class="card" data-round="2026-12-25" data-mall="ali" data-num="3" data-search="3 목폴라 니트 밍크 캐시미어 터틀넥 니트 부드러운 밍크 캐시미어 혼방 터틀넥 니트. 23컬러, s~xxxl. ★ 4.9 · 1,000+ 판매 무료배송 알리 알리익스프레스 알리익스프레스 겨울 가성비 패션 6개, 전부 2만 원대 이하 12/25 2026-12-25 12/25 12/25 12-25 12.25 1225 12월 25일 12월25일 03 3번 무료배송 무료 배송 제휴 어필리에이트">
+        <a class="thumb" href="https://s.click.aliexpress.com/e/_c330Rr8O" target="_blank" rel="nofollow sponsored noopener" aria-label="12/25 3번 목폴라 니트 보러가기">
+          <img src="img/2026-12-25/03.jpg" alt="목폴라 니트 상품 사진" width="700" height="700" loading="lazy" decoding="async">
+          <span class="num">03</span>
+          <span class="badge ali">알리</span>
+        </a>
+        <div class="card-body">
+          <h3 class="name" title="밍크 캐시미어 터틀넥 니트">목폴라 니트</h3>
+          <div class="rating">★ 4.9 · 1,000+ 판매</div>
+          <div class="price-row"><span class="price">22,413<span class="won">원</span></span></div>
+          <div class="chips"><span class="mini free">무료배송</span></div>
+          <a class="go" href="https://s.click.aliexpress.com/e/_c330Rr8O" target="_blank" rel="nofollow sponsored noopener" aria-label="12/25 3번 목폴라 니트 보러가기">보러가기</a>
+        </div>
+      </article>
+      <article class="card" data-round="2026-12-25" data-mall="ali" data-num="4" data-search="4 니트 플리츠 롱스커트 프렌치 니트 플리츠 a라인 롱스커트 허리 밴딩 a라인 니트 플리츠 롱스커트. 블랙·베이지·그레이 3컬러, s~xl. ★ 5.0 · 3 리뷰 무료배송 알리 알리익스프레스 알리익스프레스 겨울 가성비 패션 6개, 전부 2만 원대 이하 12/25 2026-12-25 12/25 12/25 12-25 12.25 1225 12월 25일 12월25일 04 4번 무료배송 무료 배송 일반 링크 일반링크">
+        <a class="thumb" href="https://ko.aliexpress.com/item/1005013827160457.html" target="_blank" rel="nofollow noopener" aria-label="12/25 4번 니트 플리츠 롱스커트 보러가기">
+          <img src="img/2026-12-25/04.jpg" alt="니트 플리츠 롱스커트 상품 사진" width="700" height="700" loading="lazy" decoding="async">
+          <span class="num">04</span>
+          <span class="badge ali">알리</span>
+        </a>
+        <div class="card-body">
+          <h3 class="name" title="프렌치 니트 플리츠 A라인 롱스커트">니트 플리츠 롱스커트</h3>
+          <div class="rating">★ 5.0 · 3 리뷰</div>
+          <div class="price-row"><span class="price">19,566<span class="won">원</span></span></div>
+          <div class="chips"><span class="mini free">무료배송</span><span class="mini general">일반 링크</span></div>
+          <a class="go" href="https://ko.aliexpress.com/item/1005013827160457.html" target="_blank" rel="nofollow noopener" aria-label="12/25 4번 니트 플리츠 롱스커트 보러가기">보러가기</a>
+        </div>
+      </article>
+      <article class="card" data-round="2026-12-25" data-mall="ali" data-num="5" data-search="5 대용량 크로스백 빈티지 워시드 pu 레더 대용량 토트 크로스백 38×29×13cm 대용량 토트·크로스백. 지퍼 포켓, 120cm 스트랩, 18컬러. ★ 4.8 · 1,000+ 판매 무료배송 알리 알리익스프레스 알리익스프레스 겨울 가성비 패션 6개, 전부 2만 원대 이하 12/25 2026-12-25 12/25 12/25 12-25 12.25 1225 12월 25일 12월25일 05 5번 무료배송 무료 배송 제휴 어필리에이트">
+        <a class="thumb" href="https://s.click.aliexpress.com/e/_c4tuKRYm" target="_blank" rel="nofollow sponsored noopener" aria-label="12/25 5번 대용량 크로스백 보러가기">
+          <img src="img/2026-12-25/05.jpg" alt="대용량 크로스백 상품 사진" width="700" height="700" loading="lazy" decoding="async">
+          <span class="num">05</span>
+          <span class="badge ali">알리</span>
+        </a>
+        <div class="card-body">
+          <h3 class="name" title="빈티지 워시드 PU 레더 대용량 토트 크로스백">대용량 크로스백</h3>
+          <div class="rating">★ 4.8 · 1,000+ 판매</div>
+          <div class="price-row"><span class="price">23,489<span class="won">원</span></span></div>
+          <div class="chips"><span class="mini free">무료배송</span></div>
+          <a class="go" href="https://s.click.aliexpress.com/e/_c4tuKRYm" target="_blank" rel="nofollow sponsored noopener" aria-label="12/25 5번 대용량 크로스백 보러가기">보러가기</a>
+        </div>
+      </article>
+      <article class="card" data-round="2026-12-25" data-mall="ali" data-num="6" data-search="6 벨벳 오버핏 후드티 골드벨벳 오버핏 후드티 (0xl~5xl) 광택 있는 골드벨벳 오버핏 후드티. 블랙·그린·핑크·화이트·클라렛 5컬러, 0xl~5xl. ★ 4.6 · 258 판매 무료배송 알리 알리익스프레스 알리익스프레스 겨울 가성비 패션 6개, 전부 2만 원대 이하 12/25 2026-12-25 12/25 12/25 12-25 12.25 1225 12월 25일 12월25일 06 6번 무료배송 무료 배송 제휴 어필리에이트">
+        <a class="thumb" href="https://s.click.aliexpress.com/e/_c30rf6jo" target="_blank" rel="nofollow sponsored noopener" aria-label="12/25 6번 벨벳 오버핏 후드티 보러가기">
+          <img src="img/2026-12-25/06.jpg" alt="벨벳 오버핏 후드티 상품 사진" width="700" height="700" loading="lazy" decoding="async">
+          <span class="num">06</span>
+          <span class="badge ali">알리</span>
+        </a>
+        <div class="card-body">
+          <h3 class="name" title="골드벨벳 오버핏 후드티 (0XL~5XL)">벨벳 오버핏 후드티</h3>
+          <div class="rating">★ 4.6 · 258 판매</div>
+          <div class="price-row"><span class="price">13,600<span class="won">원</span></span></div>
+          <div class="chips"><span class="mini free">무료배송</span></div>
+          <a class="go" href="https://s.click.aliexpress.com/e/_c30rf6jo" target="_blank" rel="nofollow sponsored noopener" aria-label="12/25 6번 벨벳 오버핏 후드티 보러가기">보러가기</a>
+        </div>
+      </article>
+      </div>
+      <p class="round-note">이 포스팅은 알리익스프레스 어필리에이트 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 4번 상품은 알리익스프레스 제휴 프로그램 대상이 아니어서 제휴(수수료) 링크 없이 일반 상품 링크로 연결됩니다. 가격은 <b>2026-12-25 확인 기준</b>이며, 조회 시점 표시가(신규회원 혜택가 등)라 변동될 수 있습니다. 6개 모두 무료 배송으로 표시됐습니다. 옵션·쿠폰에 따라 실제 결제 금액이 달라질 수 있습니다.</p>
+    </section>
+    <section class="round" id="round-2026-12-21" data-round="2026-12-21" aria-labelledby="rh-2026-12-21">
+      <div class="round-head">
+        <div class="round-row">
+          <span class="round-date">12/21</span>
+          <span class="round-dow">월</span>
+          <span class="badge gmarket">G마켓</span>
+          <a class="shorts" href="https://youtube.com/shorts/FVCQQH1lb0Q" target="_blank" rel="noopener" aria-label="12/21 회차 유튜브 쇼츠 보기">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>쇼츠 보기
+          </a>
+        </div>
+        <h2 class="round-topic" id="rh-2026-12-21">연말 가성비 패션 6개, 대부분 만 원대</h2>
+      </div>
+      <div class="grid">
+      <article class="card" data-round="2026-12-21" data-mall="gmarket" data-num="1" data-search="1 벨벳 타이넥 원피스 etv 르오트 벨벳 번아웃 타이넥 원피스-사이즈 55~88 (정상가 69000원) 벨벳 번아웃 패턴에 타이넥 리본 포인트 원피스. 55~88 사이즈, 블랙·카멜·퍼플 3컬러. 무료배송 g마켓 g마켓 지마켓 연말 가성비 패션 6개, 대부분 만 원대 12/21 2026-12-21 12/21 12/21 12-21 12.21 1221 12월 21일 12월21일 01 1번 무료배송 무료 배송 제휴 어필리에이트 쿠폰가">
+        <a class="thumb" href="https://bitl.bz/OQ7Ujb" target="_blank" rel="nofollow sponsored noopener" aria-label="12/21 1번 벨벳 타이넥 원피스 보러가기">
+          <img src="img/2026-12-21/01.jpg" alt="벨벳 타이넥 원피스 상품 사진" width="700" height="700" loading="lazy" decoding="async">
+          <span class="num">01</span>
+          <span class="badge gmarket">G마켓</span>
+        </a>
+        <div class="card-body">
+          <h3 class="name" title="eTV 르오트 벨벳 번아웃 타이넥 원피스-사이즈 55~88 (정상가 69000원)">벨벳 타이넥 원피스</h3>
+          <div class="price-row"><span class="price">8,160<span class="won">원</span></span></div>
+          <div class="was-row"><span class="pct">20%</span><s class="was">10,200원</s></div>
+          <div class="chips"><span class="mini free">무료배송</span><span class="mini coupon">쿠폰가</span></div>
+          <a class="go" href="https://bitl.bz/OQ7Ujb" target="_blank" rel="nofollow sponsored noopener" aria-label="12/21 1번 벨벳 타이넥 원피스 보러가기">보러가기</a>
+        </div>
+      </article>
+      <article class="card" data-round="2026-12-21" data-mall="gmarket" data-num="2" data-search="2 램스울 뽀글이 조끼 스타일아유 램스울 뽀글이 조끼 겨울 베스트 빅사이즈 따뜻한 퍼조끼 vt0289 보송보송한 램스울 뽀글이 베스트. 브라운·코코아·베이지 3컬러, m·l 사이즈. 무료배송 g마켓 g마켓 지마켓 연말 가성비 패션 6개, 대부분 만 원대 12/21 2026-12-21 12/21 12/21 12-21 12.21 1221 12월 21일 12월21일 02 2번 무료배송 무료 배송 제휴 어필리에이트 쿠폰가">
+        <a class="thumb" href="https://bitl.bz/tYnfYf" target="_blank" rel="nofollow sponsored noopener" aria-label="12/21 2번 램스울 뽀글이 조끼 보러가기">
+          <img src="img/2026-12-21/02.jpg" alt="램스울 뽀글이 조끼 상품 사진" width="700" height="700" loading="lazy" decoding="async">
+          <span class="num">02</span>
+          <span class="badge gmarket">G마켓</span>
+        </a>
+        <div class="card-body">
+          <h3 class="name" title="스타일아유 램스울 뽀글이 조끼 겨울 베스트 빅사이즈 따뜻한 퍼조끼 VT0289">램스울 뽀글이 조끼</h3>
+          <div class="price-row"><span class="price">10,880<span class="won">원</span></span></div>
+          <div class="was-row"><span class="pct">20%</span><s class="was">13,600원</s></div>
+          <div class="chips"><span class="mini free">무료배송</span><span class="mini coupon">쿠폰가</span></div>
+          <a class="go" href="https://bitl.bz/tYnfYf" target="_blank" rel="nofollow sponsored noopener" aria-label="12/21 2번 램스울 뽀글이 조끼 보러가기">보러가기</a>
+        </div>
+      </article>
+      <article class="card" data-round="2026-12-21" data-mall="gmarket" data-num="3" data-search="3 투턱밴딩 체크 스커트 투턱벤딩체크 스커트 여성겨울 스커트/sk301 촉감부드러운 겨울스커트 투턱 밴딩으로 허리선을 잡아 주는 체크 미디 스커트. 부드러운 겨울 소재, sk301. ★ 4.0 (1) 무료배송 g마켓 g마켓 지마켓 연말 가성비 패션 6개, 대부분 만 원대 12/21 2026-12-21 12/21 12/21 12-21 12.21 1221 12월 21일 12월21일 03 3번 무료배송 무료 배송 제휴 어필리에이트">
+        <a class="thumb" href="https://link.gmarket.co.kr/gate/curator/A0tP9h0l" target="_blank" rel="nofollow sponsored noopener" aria-label="12/21 3번 투턱밴딩 체크 스커트 보러가기">
+          <img src="img/2026-12-21/03.jpg" alt="투턱밴딩 체크 스커트 상품 사진" width="700" height="700" loading="lazy" decoding="async">
+          <span class="num">03</span>
+          <span class="badge gmarket">G마켓</span>
+        </a>
+        <div class="card-body">
+          <h3 class="name" title="투턱벤딩체크 스커트 여성겨울 스커트/SK301 촉감부드러운 겨울스커트">투턱밴딩 체크 스커트</h3>
+          <div class="rating">★ 4.0 (1)</div>
+          <div class="price-row"><span class="price">19,800<span class="won">원</span></span></div>
+          <div class="chips"><span class="mini free">무료배송</span></div>
+          <a class="go" href="https://link.gmarket.co.kr/gate/curator/A0tP9h0l" target="_blank" rel="nofollow sponsored noopener" aria-label="12/21 3번 투턱밴딩 체크 스커트 보러가기">보러가기</a>
+        </div>
+      </article>
+      <article class="card" data-round="2026-12-21" data-mall="gmarket" data-num="4" data-search="4 밀크티 퍼밍 털부츠 바닐라슈 밀크티 스프리트 퍼밍 털안감 숏 털부츠(4cm) 발목까지 따뜻한 털안감 퍼밍 숏 부츠. 4cm 굽, 밀크티 컬러. 무료배송 g마켓 g마켓 지마켓 연말 가성비 패션 6개, 대부분 만 원대 12/21 2026-12-21 12/21 12/21 12-21 12.21 1221 12월 21일 12월21일 04 4번 무료배송 무료 배송 제휴 어필리에이트 쿠폰가">
+        <a class="thumb" href="https://link.gmarket.co.kr/gate/curator/B0tP9h0l" target="_blank" rel="nofollow sponsored noopener" aria-label="12/21 4번 밀크티 퍼밍 털부츠 보러가기">
+          <img src="img/2026-12-21/04.jpg" alt="밀크티 퍼밍 털부츠 상품 사진" width="700" height="700" loading="lazy" decoding="async">
+          <span class="num">04</span>
+          <span class="badge gmarket">G마켓</span>
+        </a>
+        <div class="card-body">
+          <h3 class="name" title="바닐라슈 밀크티 스프리트 퍼밍 털안감 숏 털부츠(4cm)">밀크티 퍼밍 털부츠</h3>
+          <div class="price-row"><span class="price">22,000<span class="won">원</span></span></div>
+          <div class="was-row"><span class="pct">20%</span><s class="was">27,500원</s></div>
+          <div class="chips"><span class="mini free">무료배송</span><span class="mini coupon">쿠폰가</span></div>
+          <a class="go" href="https://link.gmarket.co.kr/gate/curator/B0tP9h0l" target="_blank" rel="nofollow sponsored noopener" aria-label="12/21 4번 밀크티 퍼밍 털부츠 보러가기">보러가기</a>
+        </div>
+      </article>
+      <article class="card" data-round="2026-12-21" data-mall="gmarket" data-num="5" data-search="5 벨벳 리본 진주 헤어핀 1+1 초코링샵 블랙 벨벳 리본 진주 헤어핀 1+1 1+1 구성. 블랙 벨벳 리본에 진주 포인트를 더한 헤어핀. 무료배송 g마켓 g마켓 지마켓 연말 가성비 패션 6개, 대부분 만 원대 12/21 2026-12-21 12/21 12/21 12-21 12.21 1221 12월 21일 12월21일 05 5번 무료배송 무료 배송 제휴 어필리에이트 쿠폰가">
+        <a class="thumb" href="https://link.gmarket.co.kr/gate/curator/3ztP9h0l" target="_blank" rel="nofollow sponsored noopener" aria-label="12/21 5번 벨벳 리본 진주 헤어핀 1+1 보러가기">
+          <img src="img/2026-12-21/05.jpg" alt="벨벳 리본 진주 헤어핀 1+1 상품 사진" width="700" height="700" loading="lazy" decoding="async">
+          <span class="num">05</span>
+          <span class="badge gmarket">G마켓</span>
+        </a>
+        <div class="card-body">
+          <h3 class="name" title="초코링샵 블랙 벨벳 리본 진주 헤어핀 1+1">벨벳 리본 진주 헤어핀 1+1</h3>
+          <div class="price-row"><span class="price">8,910<span class="won">원</span></span></div>
+          <div class="was-row"><span class="pct">10%</span><s class="was">9,900원</s></div>
+          <div class="chips"><span class="mini free">무료배송</span><span class="mini coupon">쿠폰가</span></div>
+          <a class="go" href="https://link.gmarket.co.kr/gate/curator/3ztP9h0l" target="_blank" rel="nofollow sponsored noopener" aria-label="12/21 5번 벨벳 리본 진주 헤어핀 1+1 보러가기">보러가기</a>
+        </div>
+      </article>
+      <article class="card" data-round="2026-12-21" data-mall="gmarket" data-num="6" data-search="6 캐시미어 터치 장갑 랄라닷 여성장갑 캐시미어 65% 울 니트 겨울 스마트폰 터치 장갑 캐시미어 65% 혼방 니트 장갑. 장갑 낀 채로 스마트폰 터치가 됩니다. 무료배송 g마켓 g마켓 지마켓 연말 가성비 패션 6개, 대부분 만 원대 12/21 2026-12-21 12/21 12/21 12-21 12.21 1221 12월 21일 12월21일 06 6번 무료배송 무료 배송 제휴 어필리에이트 쿠폰가">
+        <a class="thumb" href="https://link.gmarket.co.kr/gate/curator/D0tP9h0l" target="_blank" rel="nofollow sponsored noopener" aria-label="12/21 6번 캐시미어 터치 장갑 보러가기">
+          <img src="img/2026-12-21/06.jpg" alt="캐시미어 터치 장갑 상품 사진" width="700" height="700" loading="lazy" decoding="async">
+          <span class="num">06</span>
+          <span class="badge gmarket">G마켓</span>
+        </a>
+        <div class="card-body">
+          <h3 class="name" title="랄라닷 여성장갑 캐시미어 65% 울 니트 겨울 스마트폰 터치 장갑">캐시미어 터치 장갑</h3>
+          <div class="price-row"><span class="price">13,710<span class="won">원</span></span></div>
+          <div class="was-row"><span class="pct">27%</span><s class="was">18,900원</s></div>
+          <div class="chips"><span class="mini free">무료배송</span><span class="mini coupon">쿠폰가</span></div>
+          <a class="go" href="https://link.gmarket.co.kr/gate/curator/D0tP9h0l" target="_blank" rel="nofollow sponsored noopener" aria-label="12/21 6번 캐시미어 터치 장갑 보러가기">보러가기</a>
+        </div>
+      </article>
+      </div>
+      <p class="round-note">이 페이지는 제휴 마케팅 활동의 일환으로, 링크를 통한 구매 시 일정액의 수수료를 제공받습니다. 1·2번은 애드픽, 3~6번은 G마켓 큐레이터 제휴 링크입니다. 상품 가격·할인율은 <b>2026-12-21 확인 기준</b>이며, 쿠폰·판매 기간에 따라 달라질 수 있습니다. 3번을 제외한 상품 가격은 쿠폰 적용가이고, 6개 상품 모두 무료배송으로 확인했습니다.</p>
+    </section>
+  </main>
 
-  <!-- 4 -->
-  <article class="card">
-    <a class="thumb" href="https://ko.aliexpress.com/item/1005013754560664.html" target="_blank" rel="nofollow noopener" aria-label="4번 상품 보러가기">
-      <img src="img/04.jpg" alt="후드 니트 롱원피스" loading="lazy" width="700" height="700">
-      <span class="num">4</span>
-    </a>
-    <div class="body">
-      <h3 class="title">컬러블록 스트라이프 후드 니트 롱원피스</h3>
-      <div class="meta">
-        <span class="chip free">무료배송</span>
-        <span class="chip rate">★ 5.0 · 1 리뷰</span>
-      </div>
-      <div class="price">
-        <span class="now">24,729<small>원</small></span>
-      </div>
-      <p class="desc">루즈 스트레이트 핏 후드 니트 롱원피스. 스커트 길이 107cm·가슴 114cm, S~L.</p>
-      <p class="aff-note">이 상품은 알리익스프레스 제휴 프로그램 대상이 아니어서 제휴(수수료) 링크 없이 일반 상품 링크로 연결됩니다.</p>
-      <a class="cta" href="https://ko.aliexpress.com/item/1005013754560664.html" target="_blank" rel="nofollow noopener">
-        알리익스프레스에서 보기
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-    </div>
-  </article>
-
-  <!-- 5 -->
-  <article class="card">
-    <a class="thumb" href="https://s.click.aliexpress.com/e/_c4VZfct2" target="_blank" rel="nofollow sponsored noopener" aria-label="5번 상품 보러가기">
-      <img src="img/05.jpg" alt="플리스 안감 앵클부츠" loading="lazy" width="700" height="700">
-      <span class="num">5</span>
-    </a>
-    <div class="body">
-      <h3 class="title">플리스 안감 두툼한 굽 앵클부츠</h3>
-      <div class="meta">
-        <span class="chip fee">배송비 ₩8,047 별도</span>
-      </div>
-      <div class="price">
-        <span class="now">22,430<small>원</small></span>
-      </div>
-      <p class="desc">광택 있는 앵클부츠. 플리스 안감, 두툼한 굽, 블랙·브라운 2컬러, 225~255(35~41).</p>
-      <a class="cta" href="https://s.click.aliexpress.com/e/_c4VZfct2" target="_blank" rel="nofollow sponsored noopener">
-        알리익스프레스에서 보기
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-    </div>
-  </article>
-
-  <!-- 6 -->
-  <article class="card">
-    <a class="thumb" href="https://s.click.aliexpress.com/e/_c3m4srQC" target="_blank" rel="nofollow sponsored noopener" aria-label="6번 상품 보러가기">
-      <img src="img/06.jpg" alt="인조퍼 버킷 숄더백" loading="lazy" width="700" height="700">
-      <span class="num">6</span>
-    </a>
-    <div class="body">
-      <h3 class="title">인조퍼 드로스트링 버킷 숄더백</h3>
-      <div class="meta">
-        <span class="chip free">무료배송</span>
-        <span class="chip rate">★ 5.0 · 9 판매</span>
-      </div>
-      <div class="price">
-        <span class="now">25,991<small>원</small></span>
-      </div>
-      <p class="desc">인조퍼 버킷 스타일 드로스트링 체인 숄더백. 16×22×11cm·0.4kg, 베이지·노랑·핑크 3컬러.</p>
-      <a class="cta" href="https://s.click.aliexpress.com/e/_c3m4srQC" target="_blank" rel="nofollow sponsored noopener">
-        알리익스프레스에서 보기
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-    </div>
-  </article>
-
-  <div class="intro">
-    <b>이 페이지는 어떻게 쓰나요?</b><br>
-    영상에 나온 순서대로 번호를 붙여 두었습니다. 영상에서 본 상품 번호를 눌러 알리익스프레스 상품 페이지로 바로 이동하면 됩니다. 가격은 2026-12-28에 확인한 표시가(신규회원 혜택가 등)이고, 조회 시점·옵션·쿠폰에 따라 달라질 수 있습니다. 1·2·3·4·6번은 무료배송, 5번 앵클부츠는 배송비 8,047원 별도로 표시됐습니다. 2번·4번 상품은 제휴 링크 미지원 상품으로 일반 상품 링크로 연결됩니다.
+  <div class="empty" id="empty">
+    <b>검색 결과가 없어요</b>
+    다른 상품명·번호·회차로 검색해 보세요.
+    <br><button type="button" id="resetBtn">전체 상품 보기</button>
   </div>
 
   <footer>
-    <p class="fine">이 포스팅은 알리익스프레스 어필리에이트 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 구매 가격에는 영향이 없습니다.</p>
-    <p class="fine">가격·배송비는 2026-12-28 확인 기준이며, 판매처의 쿠폰·기간에 따라 변동될 수 있습니다. 상품 정보와 거래 조건은 판매처(알리익스프레스) 페이지를 기준으로 확인해 주세요.</p>
-    <p class="mark">핏노트 · 문의: gyeu01311101@gmail.com</p>
-    <a class="top-link" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">맨 위로</a>
+    <p class="how">영상에 나온 순서대로 번호를 붙여 두었습니다. 영상에서 본 상품 번호를 눌러 판매처 페이지로 바로 이동하세요. 카드의 <b>01~06</b> 번호는 각 회차 영상의 상품 번호입니다.</p>
+    <p>가격·배송비는 회차별 고지에 적힌 확인일 기준이며, 판매처의 쿠폰·기간에 따라 변동될 수 있습니다. 상품 정보와 거래 조건은 판매처 페이지를 기준으로 확인해 주세요.</p>
+    <p class="mark">핏노트 @fitnotekr · 문의: gyeu01311101@gmail.com</p>
+    <a class="top" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ 맨 위로</a>
   </footer>
 
 </div>
+<script>
+(function(){
+  var latest = document.body.getAttribute('data-latest');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var rounds = Array.prototype.slice.call(document.querySelectorAll('.round'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.fchip'));
+  var searchWrap = document.getElementById('searchWrap');
+  var input = document.getElementById('searchInput');
+  var clearBtn = document.getElementById('searchClear');
+  var resultText = document.getElementById('resultText');
+  var empty = document.getElementById('empty');
+  var resetBtn = document.getElementById('resetBtn');
+  var toolbar = document.getElementById('toolbar');
+  var activeFilter = 'all';
+
+  function matchFilter(card, f){
+    if(f === 'all') return true;
+    if(f === 'round:' + latest) return card.getAttribute('data-round') === latest;
+    if(f.indexOf('round:') === 0) return card.getAttribute('data-round') === f.slice(6);
+    if(f.indexOf('mall:') === 0) return card.getAttribute('data-mall') === f.slice(5);
+    return true;
+  }
+
+  function apply(){
+    var q = (input.value || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    var tokens = q ? q.split(' ') : [];
+    var total = 0;
+    for(var r = 0; r < rounds.length; r++){
+      var sec = rounds[r];
+      var secCards = sec.querySelectorAll('.card');
+      var shown = 0;
+      for(var i = 0; i < secCards.length; i++){
+        var card = secCards[i];
+        var ok = matchFilter(card, activeFilter);
+        if(ok && tokens.length){
+          var hay = card.getAttribute('data-search') || '';
+          for(var t = 0; t < tokens.length; t++){
+            if(hay.indexOf(tokens[t]) === -1){ ok = false; break; }
+          }
+        }
+        card.hidden = !ok;
+        if(ok){ shown++; total++; }
+      }
+      sec.hidden = shown === 0;
+    }
+    searchWrap.classList.toggle('has-value', input.value.length > 0);
+    var label = '전체';
+    for(var c = 0; c < chips.length; c++){
+      var on = chips[c].getAttribute('data-filter') === activeFilter;
+      chips[c].setAttribute('aria-pressed', on ? 'true' : 'false');
+      if(on) label = chips[c].getAttribute('data-label');
+    }
+    resultText.textContent = (q || activeFilter !== 'all')
+      ? label + ' · ' + total + '개 상품'
+      : '전체 ' + total + '개 상품';
+    empty.classList.toggle('show', total === 0);
+  }
+
+  function setFilter(f){
+    activeFilter = f;
+    apply();
+  }
+
+  for(var c = 0; c < chips.length; c++){
+    (function(ch){
+      ch.addEventListener('click', function(){ setFilter(ch.getAttribute('data-filter')); });
+    })(chips[c]);
+  }
+  input.addEventListener('input', apply);
+  input.addEventListener('search', apply);
+  input.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){ input.value = ''; apply(); }
+  });
+  clearBtn.addEventListener('click', function(){ input.value = ''; apply(); input.focus(); });
+  resetBtn.addEventListener('click', function(){
+    input.value = '';
+    setFilter('all');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  });
+
+  function onScroll(){
+    var top = toolbar.getBoundingClientRect().top;
+    toolbar.classList.toggle('stuck', top <= 0.5);
+  }
+  window.addEventListener('scroll', onScroll, {passive: true});
+  onScroll();
+  apply();
+})();
+</script>
 </body>
 </html>
