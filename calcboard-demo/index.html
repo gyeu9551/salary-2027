@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CalcBoard — 4-in-1 Finance Calculator Widgets (HTML/CSS/JS)</title>
+  <meta name="description" content="CalcBoard is a 4-in-1 finance calculator widget pack built with pure HTML, CSS and JavaScript: take-home pay, freelance tax set-aside, loan amortization, and savings &amp; cash runway. Zero dependencies, responsive, light and dark themes, easy to rebrand.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta property="og:title" content="CalcBoard — 4-in-1 Finance Calculator Widgets">
+  <meta property="og:description" content="Four interactive finance calculators in pure HTML, CSS and JavaScript. Live results, SVG charts, light &amp; dark themes — zero dependencies.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232563eb'/%3E%3Cstop offset='1' stop-color='%234f46e5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Crect x='7' y='7' width='7.5' height='7.5' rx='2' fill='%23fff'/%3E%3Crect x='17.5' y='7' width='7.5' height='7.5' rx='2' fill='%23fff' fill-opacity='.55'/%3E%3Crect x='7' y='17.5' width='7.5' height='7.5' rx='2' fill='%23fff' fill-opacity='.55'/%3E%3Crect x='17.5' y='17.5' width='7.5' height='7.5' rx='2' fill='%23fff'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var t = window.localStorage.getItem('calcboard-theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============================== HEADER ============================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="CalcBoard — back to top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="30" height="30" fill="none">
+            <defs>
+              <linearGradient id="bm-grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#2563eb"/>
+                <stop offset="1" stop-color="#4f46e5"/>
+              </linearGradient>
+            </defs>
+            <rect width="32" height="32" rx="9" fill="url(#bm-grad)"/>
+            <rect x="7" y="7" width="7.5" height="7.5" rx="2" fill="#fff"/>
+            <rect x="17.5" y="7" width="7.5" height="7.5" rx="2" fill="#fff" fill-opacity=".55"/>
+            <rect x="7" y="17.5" width="7.5" height="7.5" rx="2" fill="#fff" fill-opacity=".55"/>
+            <rect x="17.5" y="17.5" width="7.5" height="7.5" rx="2" fill="#fff"/>
+          </svg>
+        </span>
+        <span class="brand-name">CalcBoard</span>
+        <span class="brand-by">by SpecNote Lab</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#demo">Live demo</a>
+        <a href="#features">Features</a>
+        <a href="#included">What's included</a>
+        <a href="#specs">Specs</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" title="Toggle light / dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+        </button>
+        <a class="btn btn-primary btn-sm header-cta" href="#demo">Try live demo</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============================== HERO ============================== -->
+    <section class="hero" id="top">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <p class="eyebrow-pill">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          Coded Template · HTML / CSS / JS · Zero dependencies
+        </p>
+        <h1>
+          <span class="h1-brand">CalcBoard</span>
+          <span class="h1-dash" aria-hidden="true">—</span>
+          <span class="grad">4-in-1 Finance Calculator Widgets</span>
+        </h1>
+        <p class="hero-sub">
+          Four polished, production-ready finance calculators in pure HTML, CSS and JavaScript —
+          live results, built-in SVG charts, light &amp; dark themes. Drop them into any site with a single iframe.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="#demo">
+            Try the live widgets
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn-ghost btn-lg" href="#included">See what's included</a>
+        </div>
+
+        <div class="stats" role="list" aria-label="Pack highlights">
+          <div class="stat" role="listitem">
+            <strong>4</strong>
+            <span>calculators in one pack</span>
+          </div>
+          <div class="stat" role="listitem">
+            <strong>0</strong>
+            <span>dependencies &amp; build steps</span>
+          </div>
+          <div class="stat" role="listitem">
+            <strong>24</strong>
+            <span>unit tests passing</span>
+          </div>
+          <div class="stat" role="listitem">
+            <strong>100%</strong>
+            <span>client-side · no tracking</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== LIVE DEMO ============================== -->
+    <section class="section" id="demo">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Live demo</p>
+          <h2>The real widgets, running right here</h2>
+          <p class="section-sub">
+            This is the actual code from the package, embedded with a single iframe — not a mockup.
+            Pick a calculator, change any number, and watch the results, charts and schedules update instantly.
+          </p>
+        </div>
+
+        <div class="demo-shell">
+          <div class="demo-tabs" role="tablist" aria-label="Choose a calculator">
+            <button class="demo-tab is-active" type="button" role="tab" id="tab-salary" aria-selected="true" aria-controls="demoFrame" data-calc="salary">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/></svg>
+              <span class="demo-tab-text">
+                <span class="demo-tab-title">Take-Home Pay</span>
+                <span class="demo-tab-sub">Salary &amp; deductions</span>
+              </span>
+            </button>
+            <button class="demo-tab" type="button" role="tab" id="tab-freelance" aria-selected="false" aria-controls="demoFrame" data-calc="freelance" tabindex="-1">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8 7V5.5A2.5 2.5 0 0 1 10.5 3h3A2.5 2.5 0 0 1 16 5.5V7M3 13h18"/></svg>
+              <span class="demo-tab-text">
+                <span class="demo-tab-title">Freelance Tax</span>
+                <span class="demo-tab-sub">Tax set-aside</span>
+              </span>
+            </button>
+            <button class="demo-tab" type="button" role="tab" id="tab-loan" aria-selected="false" aria-controls="demoFrame" data-calc="loan" tabindex="-1">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v8.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 19.5V11z"/><path d="M9.5 21v-6.5h5V21"/></svg>
+              <span class="demo-tab-text">
+                <span class="demo-tab-title">Loan &amp; Mortgage</span>
+                <span class="demo-tab-sub">Amortization</span>
+              </span>
+            </button>
+            <button class="demo-tab" type="button" role="tab" id="tab-savings" aria-selected="false" aria-controls="demoFrame" data-calc="savings" tabindex="-1">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+              <span class="demo-tab-text">
+                <span class="demo-tab-title">Savings &amp; Runway</span>
+                <span class="demo-tab-sub">Growth &amp; cash flow</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="demo-meta">
+            <p class="demo-desc" id="demoDesc">Estimate net pay from gross salary, retirement contributions, income tax and social contributions — with a full breakdown.</p>
+            <a class="demo-open" id="demoOpen" href="widget/index.html?calc=salary&amp;embed=1" target="_blank" rel="noopener">
+              Open full screen
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v4.5A1.5 1.5 0 0 1 16.5 20h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+
+          <div class="browser">
+            <div class="browser-bar" aria-hidden="true">
+              <span class="browser-dots"><i></i><i></i><i></i></span>
+              <span class="browser-url" id="browserUrl">calcboard-demo/widget/index.html?calc=salary&amp;embed=1</span>
+              <span class="browser-live"><span class="live-dot"></span>Live</span>
+            </div>
+            <div class="frame-wrap is-loading" id="frameWrap">
+              <iframe id="demoFrame" src="widget/index.html?calc=salary&amp;embed=1&amp;theme=light" title="Take-Home Pay calculator — live demo" loading="eager"></iframe>
+            </div>
+          </div>
+
+          <p class="demo-note">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.4-2.9 7.9-7 9.5-4.1-1.6-7-5.1-7-9.5V6l7-3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2.2 2.2L15.2 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            All calculations run in your browser. No data leaves the page.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== FEATURES ============================== -->
+    <section class="section section-alt" id="features">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Features</p>
+          <h2>Everything a finance page needs — with no dependencies</h2>
+          <p class="section-sub">Thoughtful details in every state: empty, typed, reset, light, dark, desktop and mobile.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M13 2L4.5 13.5H11L10 22l8.5-11.5H12L13 2z"/></svg>
+            </span>
+            <h3>Live results as you type</h3>
+            <p>Every keystroke recalculates instantly — no “Calculate” button, no page reloads, with a Reset that restores your defaults.</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3 20h18"/><path d="M3 16l5-6 4 3.5L20 5"/><path d="M16 5h4v4"/></svg>
+            </span>
+            <h3>Charts without libraries</h3>
+            <p>Donut breakdowns, savings projections, runway depletion and a loan balance curve — all drawn in inline SVG.</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/></svg>
+            </span>
+            <h3>Light &amp; dark themes</h3>
+            <p>Follows the visitor’s system preference by default, with a manual toggle and CSS custom properties for every colour.</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="14" height="11" rx="2"/><rect x="16.5" y="9" width="5" height="11" rx="1.6"/><path d="M6.5 19h6"/></svg>
+            </span>
+            <h3>Responsive from 320px up</h3>
+            <p>Two-column desktop layout, stacked mobile cards, touch-friendly inputs and a compact tab bar on small screens.</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M9 9v11M3 14.5h18"/></svg>
+            </span>
+            <h3>Full amortization schedule</h3>
+            <p>Yearly principal, interest and remaining balance in a scrollable table, plus a callout showing interest saved by extra payments.</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg>
+            </span>
+            <h3>One-file rebranding</h3>
+            <p>Brand name, currency, locale, accent colour, default inputs and which calculators appear all live in a single config.js.</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M8.5 8L4 12l4.5 4M15.5 8L20 12l-4.5 4M13.5 5l-3 14"/></svg>
+            </span>
+            <h3>Embed in one iframe</h3>
+            <p>Add <code>?calc=loan&amp;embed=1</code> to show a single calculator. A tiny postMessage snippet auto-resizes the frame to fit.</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.4-2.9 7.9-7 9.5-4.1-1.6-7-5.1-7-9.5V6l7-3z"/><path d="M9 12l2.2 2.2L15.2 10"/></svg>
+            </span>
+            <h3>Zero dependencies, zero tracking</h3>
+            <p>No framework, no build step, no CDN and no analytics. Plain ES5-friendly JavaScript that runs from any static host.</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="2"/><path d="M4.5 10.5c2.2 1.2 4.8 1.8 7.5 1.8s5.3-.6 7.5-1.8"/><path d="M7 21l2.2-6.5M17 21l-2.2-6.5M12 12.3V15"/></svg>
+            </span>
+            <h3>Semantic &amp; accessible</h3>
+            <p>Landmarks, labelled inputs, aria-live results, keyboard focus rings and reduced-motion support come built in.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== WHAT'S INCLUDED ============================== -->
+    <section class="section" id="included">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">What's included</p>
+          <h2>A small, tidy package you can read in an afternoon</h2>
+          <p class="section-sub">No minified bundles and no hidden magic — every file is commented and easy to change.</p>
+        </div>
+
+        <div class="included-grid">
+          <div class="file-card">
+            <div class="file-card-head">
+              <span class="file-card-title">Package structure</span>
+              <span class="file-card-pill">5 runtime files</span>
+            </div>
+            <pre class="code-block code-tree"><code>calcboard/
+├── <span class="c-file">index.html</span>              <span class="c-note">← the full 4-in-1 app</span>
+├── <span class="c-file">config.js</span>               <span class="c-note">← brand, currency, defaults</span>
+└── assets/
+    ├── css/
+    │   └── <span class="c-file">style.css</span>        <span class="c-note">← styles + theme tokens</span>
+    └── js/
+        ├── <span class="c-file">calculators.js</span>   <span class="c-note">← pure calculation engine</span>
+        └── <span class="c-file">app.js</span>           <span class="c-note">← UI, charts, theming, embed</span></code></pre>
+            <ul class="file-notes">
+              <li><strong>calculators.js</strong> — plain financial math, runs in the browser or in Node, covered by 24 unit tests.</li>
+              <li><strong>app.js</strong> — vanilla ES5-friendly UI wiring, SVG chart rendering, theme switching and iframe auto-height.</li>
+              <li><strong>style.css</strong> — one stylesheet, design tokens in <code>:root</code>, responsive breakpoints included.</li>
+            </ul>
+          </div>
+
+          <div class="code-stack">
+            <div class="code-card">
+              <div class="file-card-head">
+                <span class="file-card-title">Embed a single calculator</span>
+                <span class="file-card-pill">HTML</span>
+              </div>
+              <pre class="code-block"><code>&lt;iframe id="calcboard-loan"
+  src="https://your-site.com/calcboard/?calc=loan&amp;embed=1"
+  style="width:100%;border:0;min-height:560px"
+  loading="lazy" title="Loan calculator"&gt;&lt;/iframe&gt;
+
+&lt;script&gt;
+  window.addEventListener("message", function (e) {
+    var f = document.getElementById("calcboard-loan");
+    if (e.source === f.contentWindow &amp;&amp;
+        e.data &amp;&amp; e.data.type === "fincalc:resize") {
+      f.style.height = e.data.height + "px";
+    }
+  });
+&lt;/script&gt;</code></pre>
+            </div>
+
+            <div class="code-card">
+              <div class="file-card-head">
+                <span class="file-card-title">Rebrand in config.js</span>
+                <span class="file-card-pill">JS</span>
+              </div>
+              <pre class="code-block"><code>window.FINCALC_CONFIG = {
+  brandName: 'FinCalc',
+  accent: '#2563eb',
+  currency: 'USD',   <span class="c-note">// EUR, GBP, INR, JPY…</span>
+  locale: 'en-US',
+  theme: 'auto',     <span class="c-note">// light | dark | auto</span>
+  defaultCalc: 'salary',
+  calculators: {
+    salary: true, freelance: true,
+    loan: true, savings: true
+  }
+};</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== SPEC SUMMARY ============================== -->
+    <section class="section section-alt" id="specs">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Specification</p>
+          <h2>Template specification</h2>
+          <p class="section-sub">Prepared as a coded template for the UI8 marketplace — HTML / CSS / JS.</p>
+        </div>
+
+        <dl class="spec-sheet">
+          <div class="spec-row">
+            <dt>
+              <span class="spec-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.4-2.9 7.9-7 9.5-4.1-1.6-7-5.1-7-9.5V6l7-3z"/><path d="M9 12l2.2 2.2L15.2 10"/></svg></span>
+              Zero dependencies
+            </dt>
+            <dd>Pure HTML, CSS and vanilla JavaScript. No frameworks, libraries, CDNs, web fonts or build step.</dd>
+          </div>
+          <div class="spec-row">
+            <dt>
+              <span class="spec-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="14" height="11" rx="2"/><rect x="16.5" y="9" width="5" height="11" rx="1.6"/><path d="M6.5 19h6"/></svg></span>
+              Responsive
+            </dt>
+            <dd>Fluid layout from 320px phones to wide desktops — sidebar navigation on desktop, a compact tab bar on mobile.</dd>
+          </div>
+          <div class="spec-row">
+            <dt>
+              <span class="spec-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.5 8L4 12l4.5 4M15.5 8L20 12l-4.5 4M13.5 5l-3 14"/></svg></span>
+              Clean semantic code
+            </dt>
+            <dd>Labelled inputs, landmarks, aria-live results, commented ES5-friendly JavaScript and a separate pure calculation engine.</dd>
+          </div>
+          <div class="spec-row">
+            <dt>
+              <span class="spec-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg></span>
+              Easy to rebrand
+            </dt>
+            <dd>One config file controls brand name, tagline, currency, locale, accent colour, default theme, default inputs and which calculators are shown.</dd>
+          </div>
+          <div class="spec-row">
+            <dt>
+              <span class="spec-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6.5A1.5 1.5 0 0 1 5.5 5h4l2 2.5h7A1.5 1.5 0 0 1 20 9v8.5A1.5 1.5 0 0 1 18.5 19h-13A1.5 1.5 0 0 1 4 17.5v-11z"/></svg></span>
+              Included files
+            </dt>
+            <dd>index.html · config.js · assets/css/style.css · assets/js/calculators.js · assets/js/app.js — plus README, embed demo and 24 unit tests in the full package.</dd>
+          </div>
+          <div class="spec-row">
+            <dt>
+              <span class="spec-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.3l6.1-.7L12 3z"/></svg></span>
+              Intended for UI8 Coded Templates
+            </dt>
+            <dd>Ready to sell as an HTML / CSS / JS coded template. Commercial license — unlimited personal and client projects, one end product per license.</dd>
+          </div>
+        </dl>
+
+        <div class="closing-cta">
+          <div>
+            <h3>See all four calculators in action</h3>
+            <p>Jump back up and try the live demo — every widget is the production build.</p>
+          </div>
+          <a class="btn btn-primary btn-lg" href="#demo">Back to live demo</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================== FOOTER ============================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="CalcBoard — back to top">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="26" height="26" fill="none">
+              <rect width="32" height="32" rx="9" fill="#2563eb"/>
+              <rect x="7" y="7" width="7.5" height="7.5" rx="2" fill="#fff"/>
+              <rect x="17.5" y="7" width="7.5" height="7.5" rx="2" fill="#fff" fill-opacity=".55"/>
+              <rect x="7" y="17.5" width="7.5" height="7.5" rx="2" fill="#fff" fill-opacity=".55"/>
+              <rect x="17.5" y="17.5" width="7.5" height="7.5" rx="2" fill="#fff"/>
+            </svg>
+          </span>
+          <span class="brand-name">CalcBoard</span>
+        </a>
+        <p>4-in-1 finance calculator widgets — a SpecNote Lab coded template built with plain HTML, CSS &amp; JavaScript.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="#demo">Live demo</a>
+        <a href="#features">Features</a>
+        <a href="#included">What's included</a>
+        <a href="#specs">Specs</a>
+      </nav>
+      <p class="footer-copy">© 2026 SpecNote Lab · CalcBoard v1.0</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

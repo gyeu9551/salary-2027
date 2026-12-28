@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FinCalc — Financial Calculator Pack</title>
+  <meta name="description" content="Four clean, embeddable finance calculators in pure HTML, CSS and JavaScript: take-home pay, freelance tax set-aside, loan amortization, and savings & runway.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f3f5fa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#070d1a" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Cpath d='M8 21l5-5 4 4 7-8' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M19 12h5v5' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to calculator</a>
+
+  <div class="app" id="app">
+
+    <!-- ============================ SIDEBAR ============================ -->
+    <aside class="sidebar" id="sidebar" aria-label="Calculator navigation">
+      <div class="sidebar-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="32" height="32" fill="none">
+            <rect width="32" height="32" rx="9" fill="currentColor"/>
+            <path d="M8 21l5-5 4 4 7-8" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M19 12h5v5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name" data-brand>FinCalc</span>
+          <span class="brand-tag" data-tagline>Financial Calculator Pack</span>
+        </span>
+      </div>
+
+      <nav class="nav" aria-label="Calculators">
+        <button class="nav-item is-active" type="button" data-calc="salary">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/></svg>
+          <span class="nav-text">
+            <span class="nav-title">Take-Home Pay</span>
+            <span class="nav-sub">Salary &amp; deductions</span>
+          </span>
+        </button>
+        <button class="nav-item" type="button" data-calc="freelance">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8 7V5.5A2.5 2.5 0 0 1 10.5 3h3A2.5 2.5 0 0 1 16 5.5V7M3 13h18"/></svg>
+          <span class="nav-text">
+            <span class="nav-title">Freelance Tax</span>
+            <span class="nav-sub">Tax set-aside</span>
+          </span>
+        </button>
+        <button class="nav-item" type="button" data-calc="loan">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v8.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 19.5V11z"/><path d="M9.5 21v-6.5h5V21"/></svg>
+          <span class="nav-text">
+            <span class="nav-title">Loan &amp; Mortgage</span>
+            <span class="nav-sub">Amortization</span>
+          </span>
+        </button>
+        <button class="nav-item" type="button" data-calc="savings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+          <span class="nav-text">
+            <span class="nav-title">Savings &amp; Runway</span>
+            <span class="nav-sub">Growth &amp; cash flow</span>
+          </span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="sidebar-badge"><span class="dot" aria-hidden="true"></span>100% client-side</div>
+        <p class="sidebar-version">Zero dependencies · v1.0</p>
+      </div>
+    </aside>
+
+    <!-- ============================ MAIN ============================ -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <span class="topbar-brand" data-brand>FinCalc</span>
+          <span class="topbar-chip">4-in-1 widget pack</span>
+        </div>
+        <div class="topbar-right">
+          <span class="topbar-note">No data leaves your browser</span>
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="content" id="main">
+        <header class="page-head">
+          <p class="eyebrow" id="pageEyebrow">Salary calculator</p>
+          <h1 id="pageTitle">Take-Home Pay Calculator</h1>
+          <p class="page-sub" id="pageSub">Estimate your net pay from gross salary, taxes, and retirement contributions.</p>
+        </header>
+
+        <!-- ============================================================ -->
+        <!--  1 · SALARY / TAKE-HOME PAY                                   -->
+        <!-- ============================================================ -->
+        <section class="calc-view" data-view="salary" id="view-salary">
+          <div class="calc-grid">
+            <div class="card input-card">
+              <div class="card-head">
+                <h2>Your details</h2>
+                <button class="link-btn" type="button" data-reset="salary">Reset</button>
+              </div>
+
+              <div class="field">
+                <label for="salary-annual">Gross annual salary</label>
+                <div class="input-group">
+                  <span class="input-affix" data-currency>$</span>
+                  <input id="salary-annual" type="number" min="0" step="1000" inputmode="decimal" value="75000"
+                         data-calc-input="salary" data-field="annualSalary">
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="salary-bonus">Annual bonus <span class="opt">optional</span></label>
+                <div class="input-group">
+                  <span class="input-affix" data-currency>$</span>
+                  <input id="salary-bonus" type="number" min="0" step="500" inputmode="decimal" value="5000"
+                         data-calc-input="salary" data-field="bonus">
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="salary-retirement">Retirement contribution</label>
+                  <div class="input-group">
+                    <input id="salary-retirement" type="number" min="0" max="100" step="0.5" inputmode="decimal" value="6"
+                           data-calc-input="salary" data-field="retirementPct">
+                    <span class="input-suffix">% pre-tax</span>
+                  </div>
+                  <p class="hint">401(k), pension, or similar</p>
+                </div>
+                <div class="field">
+                  <label for="salary-tax">Income tax rate</label>
+                  <div class="input-group">
+                    <input id="salary-tax" type="number" min="0" max="100" step="0.5" inputmode="decimal" value="18"
+                           data-calc-input="salary" data-field="taxRate">
+                    <span class="input-suffix">% effective</span>
+                  </div>
+                  <p class="hint">Average tax on taxable pay</p>
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="salary-social">Social contributions</label>
+                  <div class="input-group">
+                    <input id="salary-social" type="number" min="0" max="100" step="0.05" inputmode="decimal" value="7.65"
+                           data-calc-input="salary" data-field="socialRate">
+                    <span class="input-suffix">%</span>
+                  </div>
+                  <p class="hint">Insurance, Medicare, etc.</p>
+                </div>
+                <div class="field">
+                  <label for="salary-freq">Pay frequency</label>
+                  <div class="select-wrap">
+                    <select id="salary-freq" data-calc-input="salary" data-field="payFrequency">
+                      <option value="monthly">Monthly</option>
+                      <option value="semimonthly">Semi-monthly (24)</option>
+                      <option value="biweekly">Bi-weekly (26)</option>
+                      <option value="weekly">Weekly (52)</option>
+                      <option value="annual">Annual</option>
+                    </select>
+                  </div>
+                  <p class="hint">Used for per-paycheck pay</p>
+                </div>
+              </div>
+
+              <p class="form-note">Rates are yours to adjust. The calculator uses the effective rates you enter, so it works for any currency or country.</p>
+            </div>
+
+            <div class="result-card" aria-live="polite">
+              <div class="result-head">
+                <span class="result-label">Estimated monthly take-home</span>
+                <span class="live-pill"><span class="live-dot"></span>Live</span>
+              </div>
+              <div class="result-big" id="salary-net-monthly">$0</div>
+              <div class="result-sub" id="salary-net-annual">$0 per year</div>
+
+              <div class="donut-wrap">
+                <div class="donut" id="salary-donut"></div>
+                <ul class="legend" id="salary-legend"></ul>
+              </div>
+
+              <dl class="rows" id="salary-rows"></dl>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!--  2 · FREELANCE TAX SET-ASIDE                                  -->
+        <!-- ============================================================ -->
+        <section class="calc-view" data-view="freelance" id="view-freelance" hidden>
+          <div class="calc-grid">
+            <div class="card input-card">
+              <div class="card-head">
+                <h2>Your freelance numbers</h2>
+                <button class="link-btn" type="button" data-reset="freelance">Reset</button>
+              </div>
+
+              <div class="field">
+                <label for="freelance-income">Monthly freelance income</label>
+                <div class="input-group">
+                  <span class="input-affix" data-currency>$</span>
+                  <input id="freelance-income" type="number" min="0" step="100" inputmode="decimal" value="8000"
+                         data-calc-input="freelance" data-field="monthlyIncome">
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="freelance-expense-pct">Business expenses</label>
+                  <div class="input-group">
+                    <input id="freelance-expense-pct" type="number" min="0" max="100" step="1" inputmode="decimal" value="15"
+                           data-calc-input="freelance" data-field="expensePct">
+                    <span class="input-suffix">% of income</span>
+                  </div>
+                  <p class="hint">Software, contractors, etc.</p>
+                </div>
+                <div class="field">
+                  <label for="freelance-fixed">Fixed monthly costs</label>
+                  <div class="input-group">
+                    <span class="input-affix" data-currency>$</span>
+                    <input id="freelance-fixed" type="number" min="0" step="50" inputmode="decimal" value="300"
+                           data-calc-input="freelance" data-field="fixedExpenses">
+                  </div>
+                  <p class="hint">Tools, hosting, insurance</p>
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="freelance-tax">Estimated tax rate</label>
+                  <div class="input-group">
+                    <input id="freelance-tax" type="number" min="0" max="100" step="1" inputmode="decimal" value="25"
+                           data-calc-input="freelance" data-field="taxRate">
+                    <span class="input-suffix">%</span>
+                  </div>
+                  <p class="hint">Income + self-employment tax</p>
+                </div>
+                <div class="field">
+                  <label for="freelance-buffer">Safety buffer</label>
+                  <div class="input-group">
+                    <input id="freelance-buffer" type="number" min="0" max="100" step="1" inputmode="decimal" value="10"
+                           data-calc-input="freelance" data-field="bufferRate">
+                    <span class="input-suffix">% of net</span>
+                  </div>
+                  <p class="hint">For slow months &amp; retirement</p>
+                </div>
+              </div>
+
+              <p class="form-note">The set-aside is calculated on net business income after expenses. Put it in a separate account every time you get paid.</p>
+            </div>
+
+            <div class="result-card" aria-live="polite">
+              <div class="result-head">
+                <span class="result-label">Safe to take home each month</span>
+                <span class="live-pill"><span class="live-dot"></span>Live</span>
+              </div>
+              <div class="result-big" id="freelance-takehome">$0</div>
+              <div class="result-sub" id="freelance-takehome-annual">$0 per year</div>
+
+              <div class="callout" id="freelance-callout">Set aside <strong>$0</strong> per $1,000 invoiced</div>
+
+              <div class="donut-wrap">
+                <div class="donut" id="freelance-donut"></div>
+                <ul class="legend" id="freelance-legend"></ul>
+              </div>
+
+              <dl class="rows" id="freelance-rows"></dl>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!--  3 · LOAN / MORTGAGE AMORTIZATION                             -->
+        <!-- ============================================================ -->
+        <section class="calc-view" data-view="loan" id="view-loan" hidden>
+          <div class="calc-grid">
+            <div class="card input-card">
+              <div class="card-head">
+                <h2>Loan details</h2>
+                <button class="link-btn" type="button" data-reset="loan">Reset</button>
+              </div>
+
+              <div class="field">
+                <label for="loan-amount">Loan amount</label>
+                <div class="input-group">
+                  <span class="input-affix" data-currency>$</span>
+                  <input id="loan-amount" type="number" min="0" step="1000" inputmode="decimal" value="320000"
+                         data-calc-input="loan" data-field="amount">
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="loan-rate">Annual interest rate</label>
+                  <div class="input-group">
+                    <input id="loan-rate" type="number" min="0" max="100" step="0.05" inputmode="decimal" value="6.5"
+                           data-calc-input="loan" data-field="annualRate">
+                    <span class="input-suffix">%</span>
+                  </div>
+                  <p class="hint">Fixed annual rate (APR)</p>
+                </div>
+                <div class="field">
+                  <label for="loan-years">Loan term</label>
+                  <div class="input-group">
+                    <input id="loan-years" type="number" min="1" max="50" step="1" inputmode="decimal" value="30"
+                           data-calc-input="loan" data-field="years">
+                    <span class="input-suffix">years</span>
+                  </div>
+                  <p class="hint">1–50 years</p>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="loan-extra">Extra monthly payment <span class="opt">optional</span></label>
+                <div class="input-group">
+                  <span class="input-affix" data-currency>$</span>
+                  <input id="loan-extra" type="number" min="0" step="50" inputmode="decimal" value="0"
+                         data-calc-input="loan" data-field="extraMonthly">
+                </div>
+                <p class="hint">Extra principal paid every month — see how much interest it saves.</p>
+              </div>
+
+              <p class="form-note">Uses the standard fixed-rate monthly amortization formula with monthly compounding.</p>
+            </div>
+
+            <div class="result-card" aria-live="polite">
+              <div class="result-head">
+                <span class="result-label">Monthly payment</span>
+                <span class="live-pill"><span class="live-dot"></span>Live</span>
+              </div>
+              <div class="result-big" id="loan-payment">$0</div>
+              <div class="result-sub" id="loan-payment-sub">Principal &amp; interest</div>
+
+              <div class="callout callout-good" id="loan-saved-note" hidden></div>
+
+              <div class="donut-wrap">
+                <div class="donut" id="loan-donut"></div>
+                <ul class="legend" id="loan-legend"></ul>
+              </div>
+
+              <dl class="rows" id="loan-rows"></dl>
+            </div>
+          </div>
+
+          <div class="card wide-card">
+            <div class="wide-grid">
+              <div>
+                <div class="wide-head">
+                  <div>
+                    <h2>Balance over time</h2>
+                    <p class="wide-sub">Remaining principal after each payment</p>
+                  </div>
+                </div>
+                <div class="chart-box" id="loan-chart"></div>
+              </div>
+              <div>
+                <div class="wide-head">
+                  <div>
+                    <h2>Amortization schedule</h2>
+                    <p class="wide-sub">Yearly summary — scroll for all years</p>
+                  </div>
+                </div>
+                <div class="table-wrap">
+                  <table class="schedule-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Year</th>
+                        <th scope="col" class="num">Principal</th>
+                        <th scope="col" class="num">Interest</th>
+                        <th scope="col" class="num">Balance</th>
+                      </tr>
+                    </thead>
+                    <tbody id="loan-schedule-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!--  4 · SAVINGS / RUNWAY                                         -->
+        <!-- ============================================================ -->
+        <section class="calc-view" data-view="savings" id="view-savings" hidden>
+          <div class="calc-grid">
+            <div class="card input-card">
+              <div class="seg" role="tablist" aria-label="Savings calculator mode">
+                <button class="seg-btn is-active" type="button" role="tab" aria-selected="true" data-savings-mode="savings">Grow savings</button>
+                <button class="seg-btn" type="button" role="tab" aria-selected="false" data-savings-mode="runway">Cash runway</button>
+              </div>
+
+              <div class="card-head">
+                <h2 id="savings-form-title">Projection inputs</h2>
+                <button class="link-btn" type="button" data-reset="savings">Reset</button>
+              </div>
+
+              <div data-savings-panel="savings">
+                <div class="field">
+                  <label for="savings-start">Starting balance</label>
+                  <div class="input-group">
+                    <span class="input-affix" data-currency>$</span>
+                    <input id="savings-start" type="number" min="0" step="500" inputmode="decimal" value="10000"
+                           data-calc-input="savings" data-field="startingBalance">
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="savings-monthly">Monthly contribution</label>
+                  <div class="input-group">
+                    <span class="input-affix" data-currency>$</span>
+                    <input id="savings-monthly" type="number" min="0" step="50" inputmode="decimal" value="600"
+                           data-calc-input="savings" data-field="monthlyContribution">
+                  </div>
+                </div>
+
+                <div class="field-row">
+                  <div class="field">
+                    <label for="savings-return">Annual return</label>
+                    <div class="input-group">
+                      <input id="savings-return" type="number" min="-50" max="100" step="0.1" inputmode="decimal" value="7"
+                             data-calc-input="savings" data-field="annualReturn">
+                      <span class="input-suffix">% / yr</span>
+                    </div>
+                    <p class="hint">After fees, compounded monthly</p>
+                  </div>
+                  <div class="field">
+                    <label for="savings-years">Time horizon</label>
+                    <div class="input-group">
+                      <input id="savings-years" type="number" min="0" max="60" step="1" inputmode="decimal" value="10"
+                             data-calc-input="savings" data-field="years">
+                      <span class="input-suffix">years</span>
+                    </div>
+                    <p class="hint">0–60 years</p>
+                  </div>
+                </div>
+
+                <p class="form-note">Projection assumes contributions at the end of each month and a constant return. Actual returns vary.</p>
+              </div>
+
+              <div data-savings-panel="runway" hidden>
+                <div class="field">
+                  <label for="runway-cash">Cash on hand</label>
+                  <div class="input-group">
+                    <span class="input-affix" data-currency>$</span>
+                    <input id="runway-cash" type="number" min="0" step="500" inputmode="decimal" value="25000"
+                           data-calc-input="runway" data-field="cashOnHand">
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="runway-expenses">Monthly expenses</label>
+                  <div class="input-group">
+                    <span class="input-affix" data-currency>$</span>
+                    <input id="runway-expenses" type="number" min="0" step="100" inputmode="decimal" value="4200"
+                           data-calc-input="runway" data-field="monthlyExpenses">
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="runway-income">Monthly income <span class="opt">optional</span></label>
+                  <div class="input-group">
+                    <span class="input-affix" data-currency>$</span>
+                    <input id="runway-income" type="number" min="0" step="100" inputmode="decimal" value="1500"
+                           data-calc-input="runway" data-field="monthlyIncome">
+                  </div>
+                  <p class="hint">Any recurring income reduces your burn rate</p>
+                </div>
+
+                <p class="form-note">Runway = cash on hand ÷ (monthly expenses − monthly income). If income covers expenses, your runway is unlimited.</p>
+              </div>
+            </div>
+
+            <!-- Savings result -->
+            <div class="result-card" data-savings-result="savings" aria-live="polite">
+              <div class="result-head">
+                <span class="result-label">Projected balance</span>
+                <span class="live-pill"><span class="live-dot"></span>Live</span>
+              </div>
+              <div class="result-big" id="savings-final">$0</div>
+              <div class="result-sub" id="savings-final-sub">After 10 years</div>
+
+              <div class="chart-box chart-box-inline" id="savings-chart"></div>
+
+              <dl class="rows" id="savings-rows"></dl>
+            </div>
+
+            <!-- Runway result -->
+            <div class="result-card" data-savings-result="runway" aria-live="polite" hidden>
+              <div class="result-head">
+                <span class="result-label">Cash runway</span>
+                <span class="live-pill"><span class="live-dot"></span>Live</span>
+              </div>
+              <div class="result-big" id="runway-big">0 months</div>
+              <div class="result-sub" id="runway-sub">Cash lasts until —</div>
+
+              <div class="callout" id="runway-callout" hidden></div>
+
+              <div class="chart-box chart-box-inline" id="runway-chart"></div>
+
+              <dl class="rows" id="runway-rows"></dl>
+            </div>
+          </div>
+        </section>
+
+        <footer class="disclaimer" id="disclaimer">
+          <p><strong>Disclaimer:</strong> FinCalc provides estimates based on the figures and rates you enter. It is for general information only and is not tax, financial, investment, or legal advice. Tax rules, interest rates, and investment returns vary by country and change over time — consult a qualified professional before making decisions.</p>
+          <div class="footer-meta">
+            <span><span data-brand>FinCalc</span> · <span data-tagline>Financial Calculator Pack</span> v1.0</span>
+            <span>Pure HTML · CSS · JS · No tracking</span>
+          </div>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="assets/js/calculators.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
