@@ -124,7 +124,7 @@ editorial grid (found by route QA, fixed with wrapper spans / `grid-cols-1` / `b
   4 cards · mixed-calculator comparison shows the "Different calculators" note · delete+undo 3→4 ·
   journal search "loan" → 1 article · scenario detail edit amount 500000 → `$3,160.34` stored ·
   **0 console errors · 0 page errors**. Test data cleared from localStorage afterwards.
-- **Source mirror:** `finboard` local `main` pushed to `salary-2027` branch `finboard-source`.
+- **Source mirror:** `finboard` local `main` commit **`ba6e753`** pushed to `salary-2027` branch `finboard-source` (fast-forward from `45fe03d`).
 
 ---
 
