@@ -1,8 +1,8 @@
-:HL["/salary-2027/finboard/_next/static/chunks/2y8zzo97qtoty.css","style"]
+:HL["/salary-2027/finboard/_next/static/chunks/1cqldij1tpngz.css","style"]
 :HL["/salary-2027/finboard/_next/static/media/InstrumentSerif_Italic-s.p.0ujh2vjvx3ucu.ttf","font",{"crossOrigin":"","type":"font/ttf"}]
 :HL["/salary-2027/finboard/_next/static/media/InstrumentSerif_Regular-s.p.3uox2wk93mn7l.ttf","font",{"crossOrigin":"","type":"font/ttf"}]
 :HL["/salary-2027/finboard/_next/static/media/Inter_Variable-s.p.2la4dbfrngu72.ttf","font",{"crossOrigin":"","type":"font/ttf"}]
 3:[["children",{"s":"__PAGE__","h":160}]]
-2:[["children",{"s":"settings","h":96,"c":"$Q3"}]]
-1:[["children",{"s":"(app)","h":64,"c":"$Q2"}]]
-0:{"b":"GVnIv9k9JpNoYU3He6fpj","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+2:[["children",{"s":"settings","h":64,"c":"$Q3"}]]
+1:[["children",{"s":"(app)","h":4,"c":"$Q2"}]]
+0:{"b":"MeDZ0j4bZMFSdXj7SU1Xu","t":{"t":{"s":"","h":24,"c":"$Q1"}}}
