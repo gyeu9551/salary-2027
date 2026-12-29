@@ -1,0 +1,30 @@
+3:"$Sreact.fragment"
+4:"/salary-2027/finboard/_next/static/chunks/1lisstoi-mlzd.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+b:"/salary-2027/finboard/_next/static/chunks/00wv18nid884e.js"
+c:"/salary-2027/finboard/_next/static/chunks/0y5j0gutz-wwc.js"
+d:"/salary-2027/finboard/_next/static/chunks/13uczzrziax98.js"
+e:I[22016,["$4","$b","$c","$d"],""]
+f:I[89018,["$4","$b","$c","$d"],"CalculatorHub"]
+10:I[97367,["$4"],"OutletBoundary"]
+11:"$Sreact.suspense"
+14:"ViewportBoundary"
+15:I[97367,["$4"],"$14"]
+16:"MetadataBoundary"
+17:I[97367,["$4"],"$16"]
+18:I[27201,["$4"],"IconMark"]
+8:X
+8:C
+9:X
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","div",null,{"className":"container-page py-12 lg:py-16","children":[["$","div",null,{"className":"border-b border-line pb-8","children":[["$","p",null,{"className":"eyebrow mb-3","children":"Calculator hub"}],["$","div",null,{"className":"flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between","children":[["$","div",null,{"className":"max-w-2xl","children":[["$","h1",null,{"className":"display-lg text-ink","children":"Ten calculators. One place to start."}],["$","p",null,{"className":"mt-4 max-w-xl text-base text-muted","children":"Search by name or filter by category. Every calculator runs in your browser and can be saved to your scenario board in one click."}]]}],["$","div",null,{"className":"flex flex-wrap items-center gap-2","children":["$","$Le",null,{"href":"/dashboard","className":"inline-flex items-center justify-center font-medium whitespace-nowrap transition-colors duration-150 select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:opacity-45 disabled:pointer-events-none h-10 px-4 text-sm gap-2 rounded-md bg-card text-ink border border-line-strong hover:border-ink-2 hover:bg-surface shadow-xs","children":[["$","svg",null,{"width":15,"height":15,"viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","strokeWidth":1.6,"strokeLinecap":"round","strokeLinejoin":"round","aria-hidden":"true","focusable":"false","children":[["$","rect",null,{"x":"4","y":"4","width":"6.5","height":"6.5","rx":"1.2"}],["$","rect",null,{"x":"13.5","y":"4","width":"6.5","height":"6.5","rx":"1.2"}],["$","rect",null,{"x":"4","y":"13.5","width":"6.5","height":"6.5","rx":"1.2"}],["$","rect",null,{"x":"13.5","y":"13.5","width":"6.5","height":"6.5","rx":"1.2"}]]}],"Open dashboard"]}]}]]}]]}],["$","$Lf",null,{}]]}],[["$","script","script-0",{"src":"/salary-2027/finboard/_next/static/chunks/0y5j0gutz-wwc.js","async":true}],["$","script","script-1",{"src":"/salary-2027/finboard/_next/static/chunks/13uczzrziax98.js","async":true}]],["$","$L10",null,{"children":["$","$11",null,{"name":"Next.MetadataOutlet","children":"$@12"}]}]]}],"p":"$@13","v":null,"s":"$9"}}]]
+2:[["children",{"s":"calculators","h":64,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":"(site)","c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L15",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#f6f4ef","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#0b100f","media":"(prefers-color-scheme: dark)"}]]}],["$","$L17",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$11",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Calculator hub · Finboard"}],["$","meta","1",{"name":"description","content":"Browse all ten Finboard calculators — take-home pay, freelance tax, loan & mortgage, savings & runway, income tax brackets, VAT, retirement, invoice, currency and compound interest."}],["$","meta","2",{"name":"application-name","content":"Finboard"}],["$","meta","3",{"name":"keywords","content":"finance template,calculator template,Next.js template,Tailwind CSS,React,financial calculator,dashboard template"}],["$","link","4",{"rel":"icon","href":"/salary-2027/finboard/icon.svg?icon.0pizsuh7mbgxf.svg","sizes":"any","type":"image/svg+xml"}],["$","$L18","5",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@19","v":null,"s":"$9"}},"u":"$@1a","b":"GVnIv9k9JpNoYU3He6fpj"}
+12:null
+1a:true
+9:300
+9:C
+7:"$undefined"
+19:"$undefined"
+13:"$undefined"
