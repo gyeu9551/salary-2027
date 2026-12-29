@@ -7,6 +7,7 @@
  */
 
 import type { CalculatorInputs } from "@/lib/calculators/registry";
+import { formatDisplayDate } from "@/lib/prefs";
 
 export interface Scenario {
   id: string;
@@ -135,6 +136,27 @@ export function deleteScenario(id: string): Scenario[] {
   return next;
 }
 
+/** Pure helper: insert a scenario at its previous index (used by Undo). */
+export function insertScenarioAt(list: Scenario[], scenario: Scenario, index: number): Scenario[] {
+  const without = list.filter((s) => s.id !== scenario.id);
+  const at = Math.max(0, Math.min(Number.isFinite(index) ? index : without.length, without.length));
+  return [...without.slice(0, at), scenario, ...without.slice(at)];
+}
+
+/** Restore a deleted scenario to its old position on the board (Undo). */
+export function restoreScenario(scenario: Scenario, index: number): Scenario[] {
+  const next = insertScenarioAt(readScenarios(), scenario, index);
+  writeScenarios(next);
+  return next;
+}
+
+/** Replace the whole board (used to undo a reset). */
+export function replaceScenarios(list: Scenario[]): Scenario[] {
+  const clean = list.filter(isScenario);
+  writeScenarios(clean);
+  return clean;
+}
+
 export function getScenario(id: string): Scenario | undefined {
   return readScenarios().find((s) => s.id === id);
 }
@@ -162,5 +184,5 @@ export function relativeDate(iso: string): string {
   if (diff < 3600000) return `${Math.round(diff / 60000)} min ago`;
   if (diff < day) return `${Math.round(diff / 3600000)} hr ago`;
   if (diff < 7 * day) return `${Math.round(diff / day)} d ago`;
-  return new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  return formatDisplayDate(iso, { month: "short", day: "numeric", year: "numeric" });
 }

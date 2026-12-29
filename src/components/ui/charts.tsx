@@ -1,6 +1,6 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
-import { compactMoney, formatNumber } from "@/lib/engine/calculators";
+import { compactDisplayMoney, formatDisplayNumber } from "@/lib/prefs";
 
 /* ------------------------------------------------------------------ *
  *  Finboard chart engine — zero dependencies, hand-drawn SVG.
@@ -24,7 +24,7 @@ export function DonutChart({
   size = 176,
   thickness = 15,
   legend = true,
-  formatValue = (v: number) => compactMoney(v),
+  formatValue = (v: number) => compactDisplayMoney(v),
   className,
 }: {
   segments: DonutSegment[];
@@ -86,7 +86,7 @@ export function DonutChart({
               <span className="flex-1 truncate text-ink-2">{s.label}</span>
               <span className="tnum text-ink">{formatValue(s.value)}</span>
               <span className="tnum w-11 text-right text-xs text-muted">
-                {total > 0 ? `${formatNumber((s.value / total) * 100, { decimals: 1 })}%` : "—"}
+                {total > 0 ? `${formatDisplayNumber((s.value / total) * 100, { decimals: 1 })}%` : "—"}
               </span>
             </li>
           ))}
@@ -119,7 +119,7 @@ export function LineChart({
   series,
   xLabel,
   height = 240,
-  yFormat = (v: number) => compactMoney(v),
+  yFormat = (v: number) => compactDisplayMoney(v),
   showLegend = true,
   showArea = true,
   className,
@@ -225,7 +225,7 @@ export function LineChart({
 
 export function BarChart({
   bars,
-  formatValue = (v: number) => compactMoney(v),
+  formatValue = (v: number) => compactDisplayMoney(v),
   className,
 }: {
   bars: { label: string; value: number; caption?: string }[];

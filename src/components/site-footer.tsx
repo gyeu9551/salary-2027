@@ -39,7 +39,7 @@ const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
 
 export function SiteFooter() {
   return (
-    <footer className="mt-24 border-t border-line bg-surface/60">
+    <footer className="site-footer no-print mt-24 border-t border-line bg-surface/60">
       <div className="container-page grid gap-10 py-14 md:grid-cols-[1.4fr_2.6fr]">
         <div className="max-w-xs">
           <div className="flex items-center gap-2.5">
@@ -58,7 +58,7 @@ export function SiteFooter() {
         <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
           {COLUMNS.map((col) => (
             <div key={col.title}>
-              <h3 className="eyebrow mb-3">{col.title}</h3>
+              <h2 className="eyebrow mb-3">{col.title}</h2>
               <ul className="space-y-2">
                 {col.links.map((l) => (
                   <li key={l.href}>

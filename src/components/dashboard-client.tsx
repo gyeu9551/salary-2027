@@ -18,9 +18,19 @@ import {
   newScenarioId,
   readScenarios,
   relativeDate,
+  replaceScenarios,
+  restoreScenario,
   upsertScenario,
   type Scenario,
 } from "@/lib/scenarios";
+import {
+  compactDisplayMoney,
+  formatAmount,
+  formatDisplayMoney,
+  formatDisplayNumber,
+} from "@/lib/prefs";
+import { usePrefs } from "@/lib/use-prefs";
+import { computeDelta, DIRECTION_ARROW } from "@/lib/delta";
 import { cn } from "@/lib/utils";
 import { Icon } from "@/components/ui/icons";
 import { Badge } from "@/components/ui/badge";
@@ -37,13 +47,50 @@ const CATEGORIES: (CalculatorCategory | "all")[] = ["all", "income", "borrowing"
 
 function formatInputValue(type: string, value: unknown): string {
   if (Array.isArray(value)) return `${value.length} line items`;
-  if (type === "money") return `$${Number(value || 0).toLocaleString("en-US")}`;
+  if (type === "money") return formatDisplayMoney(Number(value || 0), { decimals: 0 });
   if (type === "percent") return `${value}%`;
   return String(value);
 }
 
+/** Currency-aware delta label for the comparison table (same-calculator scenarios). */
+function formatPrimaryDelta(
+  value: number,
+  baseline: number,
+  unit: string | undefined,
+  rawCurrency: string | undefined,
+): { label: string; pct: string; direction: "up" | "down" | "flat" } {
+  const d = computeDelta(value, baseline);
+  const abs = Math.abs(d.diff);
+  let amount: string;
+  if (unit === "percent") {
+    amount = `${formatDisplayNumber(abs, { decimals: 1 })} pts`;
+  } else if (unit === "months") {
+    amount = `${formatDisplayNumber(abs, { decimals: 0 })} mo`;
+  } else if (unit === "currency") {
+    amount = rawCurrency
+      ? formatAmount(abs, rawCurrency, { decimals: 0 })
+      : formatDisplayMoney(abs, { decimals: 0 });
+  } else {
+    amount = formatDisplayNumber(abs, { decimals: 1 });
+  }
+  const sign = d.direction === "up" ? "+" : d.direction === "down" ? "−" : "";
+  const pct =
+    d.pct === null
+      ? d.direction === "flat"
+        ? "0%"
+        : "n/a"
+      : `${d.pct > 0 ? "+" : d.pct < 0 ? "−" : ""}${formatDisplayNumber(Math.abs(d.pct), { decimals: 1 })}%`;
+  return {
+    label: d.direction === "flat" ? "No change" : `${sign}${amount}`,
+    pct,
+    direction: d.direction,
+  };
+}
+
 export function DashboardClient() {
   const { toast } = useToast();
+  // Re-render money strings when the display currency or locale changes in Settings.
+  usePrefs();
   const [scenarios, setScenarios] = React.useState<Scenario[] | null>(null);
   const [category, setCategory] = React.useState<string>("all");
   const [compareIds, setCompareIds] = React.useState<string[]>([]);
@@ -84,10 +131,23 @@ export function DashboardClient() {
 
   function confirmDelete() {
     if (!deleteTarget) return;
-    deleteScenario(deleteTarget.id);
-    setCompareIds((prev) => prev.filter((x) => x !== deleteTarget.id));
-    toast({ title: "Scenario deleted", description: `“${deleteTarget.name}” was removed from your board.` });
+    const removed = deleteTarget;
+    const index = list.findIndex((s) => s.id === removed.id);
+    deleteScenario(removed.id);
+    setCompareIds((prev) => prev.filter((x) => x !== removed.id));
     setDeleteTarget(null);
+    toast({
+      title: "Scenario deleted",
+      description: `“${removed.name}” was removed from your board.`,
+      tone: "danger",
+      action: {
+        label: "Undo",
+        onClick: () => {
+          restoreScenario(removed, index);
+          toast({ title: "Scenario restored", description: `“${removed.name}” is back on your board.`, tone: "positive" });
+        },
+      },
+    });
   }
 
   function duplicate(s: Scenario) {
@@ -170,6 +230,8 @@ export function DashboardClient() {
   const lastUpdated = list.reduce((latest, s) => (s.updatedAt > latest ? s.updatedAt : latest), list[0]?.updatedAt ?? "");
   const calculatorsUsed = new Set(list.map((s) => s.calculator)).size;
   const sameCalculator = compareList.length >= 2 && new Set(compareList.map((s) => s.calculator)).size === 1;
+  const baseline = compareList[0];
+  const baselinePrimary = baseline ? summarize(baseline.calculator, baseline.inputs).primary : null;
 
   return (
     <div>
@@ -259,7 +321,7 @@ export function DashboardClient() {
               </h2>
             </div>
             <Badge tone={sameCalculator ? "accent" : "neutral"}>
-              {sameCalculator ? "Same calculator — headline values charted" : "Different calculators — context compared, not headline values"}
+              {sameCalculator ? "Same calculator — headline values charted with deltas" : "Different calculators — context compared, not headline values"}
             </Badge>
           </div>
 
@@ -277,33 +339,64 @@ export function DashboardClient() {
                 </tr>
               </thead>
               <tbody>
-                {["Headline result", "Context", "Note", "Updated"].map((rowLabel) => (
-                  <tr key={rowLabel}>
-                    <td className="border-b border-line/70 py-3 pr-4 align-top text-xs tracking-wide text-muted uppercase">{rowLabel}</td>
-                    {compareList.map((s) => {
-                      const sum = summarize(s.calculator, s.inputs);
-                      const primary = sum.primary;
-                      return (
-                        <td key={s.id} className="border-b border-line/70 px-4 py-3 align-top">
-                          {rowLabel === "Headline result" && (
-                            <>
-                              <span className="tnum block text-lg font-semibold text-ink">{primary?.value ?? "—"}</span>
-                              <span className="text-2xs text-muted">{primary?.label}</span>
-                            </>
-                          )}
-                          {rowLabel === "Context" && (
-                            <>
-                              <span className="block text-sm text-ink-2">{primary?.hint ?? "—"}</span>
-                              <span className="text-2xs text-muted">{sum.metrics[1]?.label}: {sum.metrics[1]?.value ?? "—"}</span>
-                            </>
-                          )}
-                          {rowLabel === "Note" && <span className="text-sm text-ink-2">{s.note ?? "—"}</span>}
-                          {rowLabel === "Updated" && <span className="text-sm text-muted">{relativeDate(s.updatedAt)}</span>}
-                        </td>
-                      );
-                    })}
-                  </tr>
-                ))}
+                {(["Headline result", ...(sameCalculator ? ["Delta vs baseline"] : []), "Context", "Note", "Updated"] as string[]).map(
+                  (rowLabel) => (
+                    <tr key={rowLabel} className={rowLabel === "Delta vs baseline" ? "bg-accent-soft/30" : undefined}>
+                      <td className="border-b border-line/70 py-3 pr-4 align-top text-xs tracking-wide text-muted uppercase">
+                        {rowLabel === "Delta vs baseline" ? "Δ vs baseline" : rowLabel}
+                      </td>
+                      {compareList.map((s, colIndex) => {
+                        const sum = summarize(s.calculator, s.inputs);
+                        const primary = sum.primary;
+                        if (rowLabel === "Delta vs baseline") {
+                          if (colIndex === 0) {
+                            return (
+                              <td key={s.id} className="border-b border-line/70 px-4 py-3 align-top">
+                                <span className="text-sm text-muted">Baseline — first selected</span>
+                              </td>
+                            );
+                          }
+                          const d = formatPrimaryDelta(
+                            primary?.raw ?? 0,
+                            baselinePrimary?.raw ?? 0,
+                            primary?.unit,
+                            primary?.rawCurrency,
+                          );
+                          return (
+                            <td key={s.id} className="border-b border-line/70 px-4 py-3 align-top">
+                              <span className="tnum flex flex-wrap items-baseline gap-x-2 text-sm font-semibold text-ink">
+                                <span aria-hidden="true" className="text-2xs text-accent">
+                                  {DIRECTION_ARROW[d.direction]}
+                                </span>
+                                <span>{d.label}</span>
+                                <span className="tnum text-2xs font-normal text-muted">{d.pct}</span>
+                              </span>
+                              <span className="sr-only">Difference compared with {baseline?.name}</span>
+                            </td>
+                          );
+                        }
+                        return (
+                          <td key={s.id} className="border-b border-line/70 px-4 py-3 align-top">
+                            {rowLabel === "Headline result" && (
+                              <>
+                                <span className="tnum block text-lg font-semibold text-ink">{primary?.value ?? "—"}</span>
+                                <span className="text-2xs text-muted">{primary?.label}</span>
+                              </>
+                            )}
+                            {rowLabel === "Context" && (
+                              <>
+                                <span className="block text-sm text-ink-2">{primary?.hint ?? "—"}</span>
+                                <span className="text-2xs text-muted">{sum.metrics[1]?.label}: {sum.metrics[1]?.value ?? "—"}</span>
+                              </>
+                            )}
+                            {rowLabel === "Note" && <span className="text-sm text-ink-2">{s.note ?? "—"}</span>}
+                            {rowLabel === "Updated" && <span className="text-sm text-muted">{relativeDate(s.updatedAt)}</span>}
+                          </td>
+                        );
+                      })}
+                    </tr>
+                  ),
+                )}
               </tbody>
             </table>
           </div>
@@ -317,11 +410,15 @@ export function DashboardClient() {
                   const short = s.name.length > 16 ? `${s.name.slice(0, 15)}…` : s.name;
                   return { label: short, value: p?.raw ?? 0, caption: `${s.name}: ${p?.value}` };
                 })}
-                formatValue={(v) =>
-                  summarize(compareList[0].calculator, compareList[0].inputs).primary?.unit === "currency"
-                    ? `$${Math.round(v).toLocaleString("en-US")}`
-                    : v.toLocaleString("en-US", { maximumFractionDigits: 1 })
-                }
+                formatValue={(v) => {
+                  const p = baselinePrimary;
+                  if (p?.unit === "currency") {
+                    return p.rawCurrency ? formatAmount(v, p.rawCurrency, { decimals: 0 }) : compactDisplayMoney(v);
+                  }
+                  if (p?.unit === "percent") return `${formatDisplayNumber(v, { decimals: 1 })}%`;
+                  if (p?.unit === "months") return `${formatDisplayNumber(v, { decimals: 0 })} mo`;
+                  return formatDisplayNumber(v, { decimals: 1 });
+                }}
               />
             </div>
           )}
@@ -387,7 +484,7 @@ export function DashboardClient() {
                 </div>
 
                 <Link href={`/dashboard/scenario?id=${encodeURIComponent(s.id)}`} className="group mt-4 block">
-                  <h3 className="text-base leading-snug font-semibold text-ink transition-colors group-hover:text-accent">{s.name}</h3>
+                  <h2 className="text-base leading-snug font-semibold text-ink transition-colors group-hover:text-accent">{s.name}</h2>
                   {s.note && <p className="mt-1 text-xs text-muted">{s.note}</p>}
                 </Link>
 
@@ -466,11 +563,23 @@ export function DashboardClient() {
             <Button
               variant="danger"
               onClick={() => {
+                const previous = list;
                 clearScenarios();
                 setCompareIds([]);
                 setShowCompare(false);
                 setResetOpen(false);
-                toast({ title: "Board reset", description: "All scenarios were removed." });
+                toast({
+                  title: "Board reset",
+                  description: `${previous.length} scenario${previous.length === 1 ? "" : "s"} removed.`,
+                  tone: "danger",
+                  action: {
+                    label: "Undo",
+                    onClick: () => {
+                      replaceScenarios(previous);
+                      toast({ title: "Board restored", description: "Your scenarios are back.", tone: "positive" });
+                    },
+                  },
+                });
               }}
             >
               Delete all scenarios

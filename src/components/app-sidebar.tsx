@@ -9,6 +9,9 @@ import { Icon } from "@/components/ui/icons";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { buttonClasses } from "@/components/ui/button";
 import { SAMPLE_WORKSPACE } from "@/lib/scenarios";
+import { useSession } from "@/lib/use-session";
+import { initials } from "@/lib/auth";
+import { AccountMenu } from "@/components/account-menu";
 
 const PRIMARY = [
   { href: "/dashboard", label: "Overview", icon: "grid", exact: true },
@@ -23,6 +26,7 @@ const SECONDARY = [
 
 export function AppSidebar() {
   const pathname = usePathname();
+  const { session } = useSession();
   const [open, setOpen] = React.useState(false);
   React.useEffect(() => setOpen(false), [pathname]);
 
@@ -68,17 +72,24 @@ export function AppSidebar() {
       </div>
 
       <div className="mt-auto space-y-3">
-        <div className="rounded-lg border border-line bg-card p-3">
-          <div className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-accent-soft text-xs font-semibold text-accent">
-              NA
-            </span>
-            <div className="min-w-0">
-              <p className="truncate text-sm font-medium text-ink">{SAMPLE_WORKSPACE.owner}</p>
-              <p className="truncate text-2xs text-muted">{SAMPLE_WORKSPACE.business}</p>
+        {session ? (
+          <AccountMenu variant="sidebar" />
+        ) : (
+          <div className="rounded-lg border border-line bg-card p-3">
+            <div className="flex items-center gap-2.5">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full border border-dashed border-line-strong text-2xs font-semibold text-muted">
+                {initials(SAMPLE_WORKSPACE.owner)}
+              </span>
+              <div className="min-w-0">
+                <p className="truncate text-sm font-medium text-ink">Guest workspace</p>
+                <p className="truncate text-2xs text-muted">{SAMPLE_WORKSPACE.business} · not signed in</p>
+              </div>
             </div>
+            <Link href="/signin" className="mt-2.5 inline-flex items-center gap-1 text-xs font-medium text-accent hover:underline">
+              <Icon name="signin" size={13} /> Sign in (demo)
+            </Link>
           </div>
-        </div>
+        )}
         <Link href="/dashboard/new" className={buttonClasses({ variant: "primary", size: "md", className: "w-full" })}>
           <Icon name="plus" size={16} />
           New scenario
@@ -90,7 +101,7 @@ export function AppSidebar() {
   return (
     <>
       {/* Mobile top bar */}
-      <div className="sticky top-0 z-40 flex h-14 items-center justify-between border-b border-line bg-bg/90 px-4 backdrop-blur md:hidden">
+      <div className="no-print sticky top-0 z-40 flex h-14 items-center justify-between border-b border-line bg-bg/90 px-4 backdrop-blur md:hidden">
         <Link href="/dashboard" className="flex items-center gap-2">
           <LogoMark size={24} />
           <span className="text-sm font-semibold">Dashboard</span>
@@ -110,16 +121,16 @@ export function AppSidebar() {
       </div>
 
       {open && (
-        <div className="fixed inset-0 z-30 md:hidden" role="presentation">
+        <div className="no-print fixed inset-0 z-30 md:hidden" role="presentation">
           <div className="absolute inset-0 bg-overlay" onClick={() => setOpen(false)} aria-hidden="true" />
-          <aside className="absolute top-14 bottom-0 left-0 flex w-[264px] flex-col border-r border-line bg-surface p-4 shadow-lg animate-fade-in">
+          <aside aria-label="Dashboard navigation" className="absolute top-14 bottom-0 left-0 flex w-[264px] flex-col border-r border-line bg-surface p-4 shadow-lg animate-fade-in">
             {nav}
           </aside>
         </div>
       )}
 
       {/* Desktop sidebar */}
-      <aside className="sticky top-0 hidden h-screen flex-col border-r border-line bg-surface/70 p-4 md:flex">
+      <aside aria-label="Dashboard sidebar" className="app-sidebar sticky top-0 hidden h-screen flex-col border-r border-line bg-surface/70 p-4 md:flex">
         <div className="mb-6 flex items-center justify-between px-1">
           <Logo href="/" />
           <ThemeToggle />
@@ -132,9 +143,9 @@ export function AppSidebar() {
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen md:grid md:grid-cols-[248px_minmax(0,1fr)]">
+    <div className="app-shell app-layout min-h-screen md:grid md:grid-cols-[248px_minmax(0,1fr)]">
       <AppSidebar />
-      <main id="main" className="min-w-0 px-4 py-6 sm:px-6 lg:px-10 lg:py-8">
+      <main id="main" className="app-main min-w-0 px-4 py-6 sm:px-6 lg:px-10 lg:py-8">
         {children}
       </main>
     </div>

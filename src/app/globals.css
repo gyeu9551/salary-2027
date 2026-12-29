@@ -25,8 +25,9 @@
   /* Ink */
   --ink: #101917;
   --ink-2: #3d4a46;
-  --muted: #6b7772;
-  --faint: #96a09c;
+  /* WCAG AA (4.5:1) on --bg / --surface / --card / --accent-soft — checked in scratch/finboard-verify/a11y.js */
+  --muted: #5a6560;
+  --faint: #66716c;
 
   /* Lines */
   --line: #e3dfd4;
@@ -43,8 +44,9 @@
   --positive: #17795a;
   --positive-soft: #e2f1ea;
   --danger: #b23f2e;
+  --danger-ink: #ffffff;
   --danger-soft: #f7e6e2;
-  --warn: #a7641a;
+  --warn: #8e5213;
   --warn-soft: #f8ecd9;
 
   /* Data visualisation (5-tone, colour-blind aware ordering) */
@@ -84,8 +86,8 @@
 
   --ink: #eaf0ec;
   --ink-2: #b7c3bf;
-  --muted: #7f8d88;
-  --faint: #5c6965;
+  --muted: #8e9b97;
+  --faint: #7a8783;
 
   --line: #212d2a;
   --line-strong: #2f3f3b;
@@ -99,6 +101,7 @@
   --positive: #5bc79b;
   --positive-soft: #12261f;
   --danger: #e0715c;
+  --danger-ink: #1a0805;
   --danger-soft: #2c1713;
   --warn: #d9a44c;
   --warn-soft: #2a2011;
@@ -139,6 +142,7 @@
   --color-positive: var(--positive);
   --color-positive-soft: var(--positive-soft);
   --color-danger: var(--danger);
+  --color-danger-ink: var(--danger-ink);
   --color-danger-soft: var(--danger-soft);
   --color-warn: var(--warn);
   --color-warn-soft: var(--warn-soft);
@@ -217,6 +221,11 @@
   ::selection {
     background: var(--accent);
     color: var(--accent-ink);
+  }
+
+  /* Numeric inputs show a text caret and select-on-focus for quick re-typing */
+  input[type="number"] {
+    caret-color: var(--accent);
   }
 
   :focus-visible {
@@ -324,6 +333,123 @@
   scrollbar-width: none;
   &::-webkit-scrollbar {
     display: none;
+  }
+}
+
+/* Print — clean light document regardless of the on-screen theme */
+.print-only {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  /* Force the light palette on paper even when dark mode is active */
+  :root,
+  .dark {
+    color-scheme: light;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --card: #ffffff;
+    --overlay: rgba(0, 0, 0, 0.4);
+    --ink: #101917;
+    --ink-2: #22302d;
+    --muted: #4b5854;
+    --faint: #5b6762;
+    --line: #cfcabd;
+    --line-strong: #b5ae9e;
+    --accent: #0e6a4e;
+    --accent-hover: #0b5a42;
+    --accent-ink: #ffffff;
+    --accent-soft: #eef5f1;
+    --accent-line: #bcd8cb;
+    --positive: #17795a;
+    --positive-soft: #eef5f1;
+    --danger: #b23f2e;
+    --danger-ink: #ffffff;
+    --danger-soft: #f7e6e2;
+    --warn: #8e5213;
+    --warn-soft: #f8ecd9;
+    --chart-1: #0e6a4e;
+    --chart-2: #4f6d8f;
+    --chart-3: #c58a2b;
+    --chart-4: #b56a52;
+    --chart-5: #7d6b9e;
+    --chart-grid: #e0dcd2;
+    --chart-track: #eeeae1;
+    --shadow-xs: none;
+    --shadow-sm: none;
+    --shadow-md: none;
+    --shadow-lg: none;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #101917 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  /* App shell collapses to one column, sidebar gone */
+  .app-shell,
+  .app-layout {
+    display: block !important;
+  }
+
+  .app-sidebar,
+  .site-header,
+  .site-footer,
+  .skip-link {
+    display: none !important;
+  }
+
+  .app-main,
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+  }
+
+  .print-reset {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .print-reset table {
+    font-size: 9.5pt;
+  }
+
+  .surface-card,
+  .rounded-lg,
+  .rounded-xl {
+    box-shadow: none !important;
+  }
+
+  table {
+    width: 100% !important;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tr,
+  li,
+  section {
+    break-inside: avoid;
+  }
+
+  a[href] {
+    text-decoration: none !important;
   }
 }
 

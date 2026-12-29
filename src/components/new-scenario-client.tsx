@@ -10,6 +10,7 @@ import {
   type CalculatorInputs,
 } from "@/lib/calculators/registry";
 import { SEED_SCENARIOS, newScenarioId, upsertScenario } from "@/lib/scenarios";
+import { usePrefs } from "@/lib/use-prefs";
 import { Icon } from "@/components/ui/icons";
 import { Button, buttonClasses } from "@/components/ui/button";
 import { Input, Field } from "@/components/ui/input";
@@ -21,6 +22,7 @@ import { type InvoiceItem } from "@/lib/engine/calculators";
 export function NewScenarioClient() {
   const router = useRouter();
   const { toast } = useToast();
+  const { prefs } = usePrefs();
   const [slug, setSlug] = React.useState<string>(CALCULATORS[0].slug);
   const def = getCalculator(slug)!;
   const [name, setName] = React.useState("");
@@ -51,7 +53,9 @@ export function NewScenarioClient() {
     } catch {
       return null;
     }
-  }, [def, inputs]);
+    // prefs is a dependency because compute() formats money in the active currency/locale.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [def, inputs, prefs.currency, prefs.locale]);
 
   const fields = visibleFields(def, inputs);
   const [primary, second] = view?.metrics ?? [];
@@ -109,7 +113,7 @@ export function NewScenarioClient() {
         ))}
       </div>
 
-      <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)]">
+      <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)]">
         {/* Form */}
         <div className="rounded-lg border border-line bg-card p-5 lg:sticky lg:top-6 lg:self-start">
           <div className="space-y-4">
@@ -151,6 +155,7 @@ export function NewScenarioClient() {
                       field={f}
                       value={inputs[f.key]}
                       onChange={(v) => setInputs((prev) => ({ ...prev, [f.key]: v }))}
+                      inputs={inputs}
                     />
                   ),
                 )}

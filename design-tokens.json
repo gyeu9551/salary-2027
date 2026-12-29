@@ -1,0 +1,178 @@
+{
+  "$schema": "https://design-tokens.org/schema.json",
+  "name": "Finboard Design Tokens",
+  "version": "2.1.0",
+  "description": "Machine-readable mirror of the CSS custom properties in src/app/globals.css. Light + dark modes share one structure; edit both together.",
+  "source": "src/app/globals.css",
+  "theme": {
+    "default": "light",
+    "selector": { "light": ":root", "dark": ".dark" }
+  },
+  "color": {
+    "light": {
+      "bg": "#f6f4ef",
+      "surface": "#fcfbf8",
+      "card": "#ffffff",
+      "overlay": "rgba(16, 25, 23, 0.42)",
+      "ink": "#101917",
+      "ink-2": "#3d4a46",
+      "muted": "#5a6560",
+      "faint": "#66716c",
+      "line": "#e3dfd4",
+      "line-strong": "#cbc5b5",
+      "accent": "#0e6a4e",
+      "accent-hover": "#0b5a42",
+      "accent-ink": "#ffffff",
+      "accent-soft": "#e2efe9",
+      "accent-line": "#bcd8cb",
+      "positive": "#17795a",
+      "positive-soft": "#e2f1ea",
+      "danger": "#b23f2e",
+      "danger-ink": "#ffffff",
+      "danger-soft": "#f7e6e2",
+      "warn": "#8e5213",
+      "warn-soft": "#f8ecd9",
+      "chart-1": "#0e6a4e",
+      "chart-2": "#4f6d8f",
+      "chart-3": "#c58a2b",
+      "chart-4": "#b56a52",
+      "chart-5": "#7d6b9e",
+      "chart-grid": "#e7e3d9",
+      "chart-track": "#edeae1",
+      "focus-ring": "rgba(14, 106, 78, 0.35)"
+    },
+    "dark": {
+      "bg": "#0b100f",
+      "surface": "#101715",
+      "card": "#131c1a",
+      "overlay": "rgba(0, 0, 0, 0.62)",
+      "ink": "#eaf0ec",
+      "ink-2": "#b7c3bf",
+      "muted": "#8e9b97",
+      "faint": "#7a8783",
+      "line": "#212d2a",
+      "line-strong": "#2f3f3b",
+      "accent": "#5bc79b",
+      "accent-hover": "#74d3ac",
+      "accent-ink": "#06150f",
+      "accent-soft": "#12261f",
+      "accent-line": "#1f4638",
+      "positive": "#5bc79b",
+      "positive-soft": "#12261f",
+      "danger": "#e0715c",
+      "danger-ink": "#1a0805",
+      "danger-soft": "#2c1713",
+      "warn": "#d9a44c",
+      "warn-soft": "#2a2011",
+      "chart-1": "#5bc79b",
+      "chart-2": "#7f9ab0",
+      "chart-3": "#d9a44c",
+      "chart-4": "#c98064",
+      "chart-5": "#9c8bc2",
+      "chart-grid": "#1d2926",
+      "chart-track": "#1a2422",
+      "focus-ring": "rgba(91, 199, 155, 0.38)"
+    },
+    "print": {
+      "bg": "#ffffff",
+      "surface": "#ffffff",
+      "card": "#ffffff",
+      "ink": "#101917",
+      "ink-2": "#22302d",
+      "muted": "#4b5854",
+      "faint": "#5b6762",
+      "line": "#cfcabd",
+      "line-strong": "#b5ae9e",
+      "accent": "#0e6a4e",
+      "accent-ink": "#ffffff",
+      "accent-soft": "#eef5f1",
+      "accent-line": "#bcd8cb",
+      "danger-ink": "#ffffff",
+      "chart-1": "#0e6a4e",
+      "chart-2": "#4f6d8f",
+      "chart-3": "#c58a2b",
+      "chart-4": "#b56a52",
+      "chart-5": "#7d6b9e",
+      "chart-grid": "#e0dcd2",
+      "chart-track": "#eeeae1"
+    }
+  },
+  "typography": {
+    "fontFamily": {
+      "sans": "var(--font-inter), ui-sans-serif, system-ui, sans-serif",
+      "serif": "var(--font-display), Georgia, \"Times New Roman\", serif",
+      "mono": "ui-monospace, \"SF Mono\", Menlo, Consolas, monospace"
+    },
+    "fontSource": "Self-hosted in src/fonts/ — Inter (variable) and Instrument Serif, SIL OFL 1.1",
+    "fontSize": {
+      "2xs": "0.6875rem",
+      "xs": "0.75rem",
+      "sm": "0.8125rem",
+      "base": "0.9375rem",
+      "lg": "1.0625rem",
+      "xl": "1.25rem",
+      "2xl": "1.5rem",
+      "3xl": "1.875rem",
+      "4xl": "2.375rem",
+      "5xl": "3.125rem",
+      "6xl": "3.75rem",
+      "7xl": "4.75rem"
+    },
+    "fontWeight": { "regular": 400, "medium": 500, "semibold": 600, "bold": 700 },
+    "display": {
+      "xl": { "family": "serif", "size": "clamp(2.75rem, 6.4vw, 5rem)", "lineHeight": 0.98, "letterSpacing": "-0.02em" },
+      "lg": { "family": "serif", "size": "clamp(2.125rem, 4.2vw, 3.375rem)", "lineHeight": 1.02, "letterSpacing": "-0.018em" },
+      "md": { "family": "serif", "size": "clamp(1.625rem, 2.8vw, 2.375rem)", "lineHeight": 1.08, "letterSpacing": "-0.012em" }
+    },
+    "eyebrow": { "size": "2xs", "weight": 600, "letterSpacing": "0.14em", "textTransform": "uppercase", "color": "muted" },
+    "numeric": { "feature": "tabular-nums lining-nums", "utility": "tnum" },
+    "lineHeight": { "body": 1.6 }
+  },
+  "radius": {
+    "xs": "3px",
+    "sm": "5px",
+    "md": "8px",
+    "lg": "12px",
+    "xl": "16px",
+    "pill": "999px"
+  },
+  "shadow": {
+    "light": {
+      "xs": "0 1px 1px rgba(16, 25, 23, 0.04)",
+      "sm": "0 1px 2px rgba(16, 25, 23, 0.05), 0 1px 1px rgba(16, 25, 23, 0.03)",
+      "md": "0 6px 20px -8px rgba(16, 25, 23, 0.14), 0 1px 2px rgba(16, 25, 23, 0.05)",
+      "lg": "0 24px 60px -24px rgba(16, 25, 23, 0.28), 0 2px 6px rgba(16, 25, 23, 0.06)"
+    },
+    "dark": {
+      "xs": "0 1px 1px rgba(0, 0, 0, 0.4)",
+      "sm": "0 1px 2px rgba(0, 0, 0, 0.45)",
+      "md": "0 8px 24px -10px rgba(0, 0, 0, 0.6), 0 1px 2px rgba(0, 0, 0, 0.4)",
+      "lg": "0 28px 64px -24px rgba(0, 0, 0, 0.75), 0 2px 8px rgba(0, 0, 0, 0.5)"
+    }
+  },
+  "layout": {
+    "containerPage": "1200px",
+    "containerProse": "720px",
+    "pagePadding": { "mobile": "1.25rem", "md": "2rem", "xl": "2.5rem" },
+    "headerHeight": "64px",
+    "sidebarWidth": "248px",
+    "focusOutline": "2px solid var(--accent), offset 2px"
+  },
+  "motion": {
+    "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "duration": { "fast": "150ms", "base": "250ms", "slow": "450ms" },
+    "animations": ["fade-up", "fade-in", "scale-in", "toast-in", "shimmer", "draw"],
+    "reducedMotion": "all animations/transitions reduced to 0.01ms"
+  },
+  "components": {
+    "button": {
+      "variants": ["primary", "secondary", "outline", "ghost", "danger", "link"],
+      "sizes": { "sm": "h-8 px-3 text-xs", "md": "h-10 px-4 text-sm", "lg": "h-12 px-6 text-base", "icon": "h-9 w-9" }
+    },
+    "input": { "height": "40px", "radius": "md", "border": "line", "focus": "accent + 2px focus-ring" },
+    "badge": { "tones": ["neutral", "accent", "positive", "warn", "danger", "outline"], "radius": "pill", "size": "2xs" },
+    "card": { "background": "card", "border": "line", "radius": "lg" },
+    "modal": { "width": "440px", "radius": "xl", "scrim": "overlay", "shadow": "lg" },
+    "toast": { "width": "max-w-sm", "radius": "lg", "liveRegion": "polite", "defaultDuration": 4200, "actionDuration": 8000 }
+  }
+}

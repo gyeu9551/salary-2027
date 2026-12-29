@@ -1,5 +1,7 @@
 # Finboard — Sprint 1 log & evidence
 
+> Sprint 2 evidence lives in [`SPRINT-2-LOG.md`](SPRINT-2-LOG.md) (v2.1: account menu, CSV/print, edit-in-place, compare deltas, journal filters, undo, currency/locale, error/loading states, a11y audit, PDF quick start, AGENTS.md, design-tokens.json).
+
 - **Date:** 2026-12-29
 - **Scope:** UI8 re-application rebuild, Sprint 1 (see `downloads/ui8-reapply-analysis-2026-12-29.md`)
 - **Outcome:** Sprint 1 complete — build, tests and live deployment verified; UI8 re-application **not** submitted (per brief; only after Sprint 3).

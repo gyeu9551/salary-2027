@@ -6,10 +6,12 @@ import { AuthLayout } from "@/components/auth-layout";
 import { Button, buttonClasses } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/input";
 import { Icon } from "@/components/ui/icons";
+import { useSession } from "@/lib/use-session";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function SignUpPage() {
+  const { signIn } = useSession();
   const [name, setName] = React.useState("");
   const [email, setEmail] = React.useState("");
   const [password, setPassword] = React.useState("");
@@ -27,18 +29,22 @@ export default function SignUpPage() {
     setErrors(next);
     if (Object.keys(next).length > 0) return;
     setStatus("loading");
-    window.setTimeout(() => setStatus("done"), 700);
+    window.setTimeout(() => {
+      // Demo only: store a local profile so the header shows the account menu.
+      signIn({ name: name.trim(), email: email.trim(), source: "form" });
+      setStatus("done");
+    }, 700);
   }
 
   if (status === "done") {
     return (
-      <AuthLayout title="Account created" subtitle="Demo sign-up complete — nothing was sent or stored on a server.">
+      <AuthLayout title="Account created" subtitle="Demo sign-up complete — your profile is stored in this browser only.">
         <div className="rounded-lg border border-accent-line bg-accent-soft/60 p-4">
           <span className="flex h-8 w-8 items-center justify-center rounded-full bg-accent text-accent-ink">
             <Icon name="check" size={16} strokeWidth={2} />
           </span>
           <p className="mt-3 text-sm font-medium text-ink">Welcome, {name.trim() || "there"}</p>
-          <p className="mt-1 text-sm text-muted">Your board starts empty. Save your first scenario from any calculator.</p>
+          <p className="mt-1 text-sm text-muted">You are signed in with a demo session. Save your first scenario from any calculator — it stays in this browser.</p>
         </div>
         <div className="mt-5 space-y-2">
           <Link href="/dashboard" className={buttonClasses({ variant: "primary", size: "md", className: "w-full" })}>

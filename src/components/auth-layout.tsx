@@ -39,7 +39,7 @@ export function AuthLayout({
         <div className="container-page grid gap-12 py-12 lg:grid-cols-[1fr_1fr] lg:items-center lg:py-20">
           <div className="order-2 hidden lg:order-1 lg:block">
             <p className="eyebrow mb-4">Finboard accounts</p>
-            <h2 className="display-lg max-w-md text-ink">One board for every number that matters.</h2>
+            <p className="display-lg max-w-md text-ink">One board for every number that matters.</p>
             <ul className="mt-10 space-y-5">
               {POINTS.map((p) => (
                 <li key={p.title} className="flex gap-4 border-t border-line pt-4">

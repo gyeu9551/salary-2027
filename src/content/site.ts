@@ -12,6 +12,8 @@ export interface BlogPost {
   title: string;
   excerpt: string;
   category: string;
+  /** Topic tags used by the Journal search / filter. */
+  tags: string[];
   date: string;
   readingTime: string;
   author: string;
@@ -28,6 +30,7 @@ export const BLOG_POSTS: BlogPost[] = [
     excerpt:
       "Gross pay, pre-tax retirement, income tax, social contributions — a paycheck shrinks in four predictable places. Learn to read each line before you sign an offer.",
     category: "Income",
+    tags: ["paycheck", "salary", "tax", "retirement"],
     date: "2026-12-18",
     readingTime: "5 min read",
     author: "Nora Alvarez",
@@ -74,6 +77,7 @@ export const BLOG_POSTS: BlogPost[] = [
     excerpt:
       "Cash on hand divided by monthly burn tells you how many months of freedom you have. A simple routine to keep that number visible — and safe.",
     category: "Planning",
+    tags: ["runway", "freelance", "cash-flow"],
     date: "2026-12-09",
     readingTime: "4 min read",
     author: "Nora Alvarez",
@@ -119,6 +123,7 @@ export const BLOG_POSTS: BlogPost[] = [
     excerpt:
       "Setting aside a percentage of every invoice beats a scramble in April. Here is how to pick the rate, run the quarterly reserve, and keep a buffer for slow months.",
     category: "Tax",
+    tags: ["freelance", "tax", "quarterly"],
     date: "2026-11-27",
     readingTime: "5 min read",
     author: "Nora Alvarez",
@@ -158,6 +163,53 @@ export const BLOG_POSTS: BlogPost[] = [
       "Move the set-aside on invoice day and review the rate quarterly.",
     ],
     relatedCalculator: "freelance-tax",
+  },
+  {
+    slug: "extra-loan-payments",
+    title: "One extra payment: how amortization actually bends",
+    excerpt:
+      "An extra $200 a month on a $300,000 mortgage pays it off 83 months early and saves more than $103,000 in interest. Here is why a small top-up moves a 30-year loan so far.",
+    category: "Borrowing",
+    tags: ["loan", "mortgage", "amortization", "interest"],
+    date: "2026-12-27",
+    readingTime: "6 min read",
+    author: "Nora Alvarez",
+    intro:
+      "A mortgage payment looks fixed: the same amount leaves your account every month for 30 years. But inside that payment, interest and principal are on a see-saw — and an extra payment tips it early, when the interest share is at its highest.",
+    sections: [
+      {
+        heading: "Interest is charged on the balance, not the calendar",
+        paragraphs: [
+          "Each month the lender charges interest on whatever balance is left. On a $300,000 loan at 6.5% for 30 years, the first payment of $1,896.20 is about $1,625 of interest and only $271 of principal. Every dollar paid ahead of schedule removes a dollar that would have been charged interest for the rest of the term.",
+          "That is why extra payments made in the first years are worth more than the same amount added near the end. The Loan & Mortgage calculator runs the schedule month by month so you can see the balance curve steepen as soon as the extra payment starts.",
+        ],
+      },
+      {
+        heading: "What $200 a month actually does",
+        paragraphs: [
+          "At the same 6.5% rate, adding $200 to the monthly payment shortens the loan from 360 months to 277 — 23 years and 1 month instead of 30. Total interest falls from $382,633 to $279,185, a saving of $103,449.",
+          "Raise the extra to $500 and the loan closes in 210 months (17 years 6 months): $179,759 of interest never gets paid. The payment itself does not change — only the small top-up does.",
+        ],
+      },
+      {
+        heading: "The same trick on a shorter loan",
+        paragraphs: [
+          "Shorter terms have less interest to save. A $250,000 loan at 7% over 15 years costs $2,247.07 a month; adding $100 a month finishes it 13 months early and saves about $12,598. Smaller in absolute terms, but still a guaranteed return equal to the interest rate — which is why extra payments are often compared with bond returns.",
+        ],
+      },
+      {
+        heading: "Keep the schedule on your board",
+        paragraphs: [
+          "Save the scenario with and without the extra payment, then compare the two on the dashboard: the delta row shows the change in total interest and the payoff time at a glance. Export the yearly schedule as CSV, or print it to keep beside your budget.",
+        ],
+      },
+    ],
+    keyTakeaways: [
+      "Interest is charged on the remaining balance, so early extra payments save the most.",
+      "$200 extra on a $300,000 30-year loan at 6.5% saves $103,449 and 83 months.",
+      "Extra payments are a guaranteed return equal to the loan's interest rate.",
+    ],
+    relatedCalculator: "loan-mortgage",
   },
 ];
 
@@ -316,8 +368,8 @@ export const FAQS: { q: string; a: string }[] = [
     a: "Both are first-class themes. The site follows the system preference by default, the toggle persists the choice, and a tiny inline script applies the theme before first paint so there is no flash.",
   },
   {
-    q: "Is the number of pages really 34?",
-    a: "Yes — 34 routes plus a 404 page: marketing, three journal articles, ten calculator pages, the dashboard, scenario builder and detail, settings, three auth pages and two legal pages. See docs/IA.md for the full route map.",
+    q: "Is the number of pages really 35?",
+    a: "Yes — 35 routes plus a 404 page: marketing, four journal articles, ten calculator pages, the dashboard, scenario builder and detail, settings, three auth pages and two legal pages. See docs/IA.md for the full route map.",
   },
   {
     q: "Is Finboard financial advice?",
@@ -361,6 +413,12 @@ export const PRICING_TIERS = [
 ];
 
 export const CHANGELOG: { version: string; date: string; title: string; body: string }[] = [
+  {
+    version: "2.1.0",
+    date: "2026-12-29",
+    title: "Sprint 2 — depth, states and accessibility",
+    body: "Demo account menu, CSV export and print views, edit-in-place scenarios, comparison deltas, Journal search and tags, undo toasts, currency and locale switching, error/loading states.",
+  },
   { version: "2.0.0", date: "2026-12-29", title: "Finboard v2 — calculator suite", body: "Ten calculators, scenario board with comparison, redesign with design tokens and 15 components." },
   { version: "1.1.0", date: "2026-12-20", title: "Retirement and compound interest", body: "Added inflation-adjusted projections and compounding frequencies." },
   { version: "1.0.0", date: "2026-12-17", title: "First release", body: "Take-home pay, freelance tax, loan and savings calculators with SVG charts." },

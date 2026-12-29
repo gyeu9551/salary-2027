@@ -10,6 +10,7 @@ import {
   type CalculatorDef,
 } from "@/lib/calculators/registry";
 import { cn } from "@/lib/utils";
+import { usePrefs } from "@/lib/use-prefs";
 import { Icon } from "@/components/ui/icons";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -28,6 +29,8 @@ function matches(def: CalculatorDef, query: string): boolean {
 }
 
 export function CalculatorHub() {
+  // Subscribe: "At defaults" money strings are formatted with the active currency + locale.
+  usePrefs();
   const [query, setQuery] = React.useState("");
   const [category, setCategory] = React.useState<string>("all");
 
@@ -108,7 +111,7 @@ export function CalculatorHub() {
                     </span>
                     <Badge tone="outline">{CATEGORY_META[calc.category].label}</Badge>
                   </div>
-                  <h3 className="mt-4 text-base font-semibold text-ink transition-colors group-hover:text-accent">{calc.name}</h3>
+                  <h2 className="mt-4 text-base font-semibold text-ink transition-colors group-hover:text-accent">{calc.name}</h2>
                   <p className="mt-1.5 flex-1 text-sm leading-relaxed text-muted">{calc.tagline}</p>
                   <div className="mt-5 flex items-end justify-between gap-3 border-t border-line pt-3.5">
                     <span className="min-w-0">

@@ -222,6 +222,20 @@ const paths: Record<string, React.ReactNode> = {
     </>
   ),
   spark: <path d="M12 3.5 14 9.5 20 12l-6 2.5L12 20.5 10 14.5 4 12l6-2.5L12 3.5Z" />,
+  printer: (
+    <>
+      <path d="M7 8V4.5h10V8" />
+      <rect x="4" y="8" width="16" height="8.5" rx="1.5" />
+      <path d="M7 13.5h10v6H7z" />
+      <path d="M16.5 11h.01" />
+    </>
+  ),
+  undo: (
+    <>
+      <path d="M9 7 4.5 11.5 9 16" />
+      <path d="M4.5 11.5H14a5 5 0 0 1 0 10h-3" />
+    </>
+  ),
 };
 
 export type IconName = keyof typeof paths;
@@ -233,6 +247,7 @@ export interface IconProps extends Omit<SVGProps<SVGSVGElement>, "name"> {
 }
 
 export function Icon({ name, size = 18, strokeWidth = 1.6, ...rest }: IconProps) {
+  // Catalogue of available icons: see keys of `paths` (41 → 43 with printer/undo).
   const content = paths[name] ?? paths.info;
   return (
     <svg

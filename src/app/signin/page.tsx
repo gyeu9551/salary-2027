@@ -6,14 +6,21 @@ import { AuthLayout } from "@/components/auth-layout";
 import { Button, buttonClasses } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/input";
 import { Icon } from "@/components/ui/icons";
+import { useSession } from "@/lib/use-session";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function SignInPage() {
+  const { session, signIn, signInDemo, signOut } = useSession();
   const [email, setEmail] = React.useState("");
   const [password, setPassword] = React.useState("");
   const [errors, setErrors] = React.useState<{ email?: string; password?: string }>({});
   const [status, setStatus] = React.useState<"idle" | "loading" | "done">("idle");
+
+  // Already signed in (e.g. arriving from the account menu).
+  React.useEffect(() => {
+    if (session && status === "idle") setStatus("done");
+  }, [session, status]);
 
   function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -23,26 +30,40 @@ export default function SignInPage() {
     setErrors(next);
     if (Object.keys(next).length > 0) return;
     setStatus("loading");
-    window.setTimeout(() => setStatus("done"), 700);
+    window.setTimeout(() => {
+      // Demo only: the profile is stored in localStorage; no credentials are kept or sent.
+      signIn({ name: "Nora Alvarez", email: email.trim(), source: "form" });
+      setStatus("done");
+    }, 700);
   }
 
   if (status === "done") {
     return (
-      <AuthLayout title="You're signed in" subtitle="Demo sign-in complete — no credentials were sent anywhere.">
+      <AuthLayout title="You're signed in" subtitle="Demo sign-in complete — your session is stored in this browser only.">
         <div className="rounded-lg border border-accent-line bg-accent-soft/60 p-4">
           <span className="flex h-8 w-8 items-center justify-center rounded-full bg-accent text-accent-ink">
             <Icon name="check" size={16} strokeWidth={2} />
           </span>
-          <p className="mt-3 text-sm font-medium text-ink">Welcome back, Nora</p>
-          <p className="mt-1 text-sm text-muted">Your scenario board is stored in this browser and is ready when you are.</p>
+          <p className="mt-3 text-sm font-medium text-ink">Welcome back, {session?.name ?? "Nora"}</p>
+          <p className="mt-1 text-sm text-muted">
+            Your board and scenarios stay in this browser. The header now shows your account menu.
+          </p>
         </div>
         <div className="mt-5 space-y-2">
           <Link href="/dashboard" className={buttonClasses({ variant: "primary", size: "md", className: "w-full" })}>
             Open dashboard
             <Icon name="arrowRight" size={15} />
           </Link>
-          <Button variant="ghost" className="w-full" onClick={() => setStatus("idle")}>
-            Back to sign in
+          <Button
+            variant="ghost"
+            className="w-full"
+            onClick={() => {
+              signOut();
+              setStatus("idle");
+            }}
+          >
+            <Icon name="signout" size={15} />
+            Sign out (demo)
           </Button>
         </div>
       </AuthLayout>
@@ -95,6 +116,17 @@ export default function SignInPage() {
         </div>
         <Button type="submit" variant="primary" className="w-full" disabled={status === "loading"}>
           {status === "loading" ? "Signing in…" : "Sign in"}
+        </Button>
+        <Button
+          variant="secondary"
+          className="w-full"
+          onClick={() => {
+            signInDemo();
+            setStatus("done");
+          }}
+        >
+          <Icon name="spark" size={15} />
+          Use the demo account — Nora Alvarez
         </Button>
         <Link href="/dashboard" className={buttonClasses({ variant: "outline", size: "md", className: "w-full" })}>
           Continue without an account

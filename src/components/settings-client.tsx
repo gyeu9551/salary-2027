@@ -2,7 +2,14 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { SAMPLE_WORKSPACE, STORAGE_EVENT, clearScenarios, readScenarios } from "@/lib/scenarios";
+import { SAMPLE_WORKSPACE, STORAGE_EVENT, clearScenarios, readScenarios, replaceScenarios, type Scenario } from "@/lib/scenarios";
+import {
+  CURRENCY_MAP,
+  DEFAULT_PREFS,
+  LOCALES,
+  prefsPreview,
+} from "@/lib/prefs";
+import { usePrefs } from "@/lib/use-prefs";
 import { THEME_KEY } from "@/components/ui/theme-toggle";
 import { cn } from "@/lib/utils";
 import { Icon } from "@/components/ui/icons";
@@ -12,8 +19,11 @@ import { Select } from "@/components/ui/select";
 import { Modal } from "@/components/ui/modal";
 import { useToast } from "@/components/ui/toast";
 
+const WHOLESALE_CURRENCIES = ["USD", "EUR", "GBP", "JPY", "KRW", "CAD", "AUD", "CHF", "SGD", "INR", "CNY"];
+
 export function SettingsClient() {
   const { toast } = useToast();
+  const { prefs, updatePrefs, resetPreferences } = usePrefs();
   const [theme, setTheme] = React.useState<"light" | "dark">("light");
   const [count, setCount] = React.useState(0);
   const [resetOpen, setResetOpen] = React.useState(false);
@@ -39,6 +49,24 @@ export function SettingsClient() {
       /* ignore */
     }
   }
+
+  function applyCurrency(next: string) {
+    updatePrefs({ currency: next });
+    const def = CURRENCY_MAP[next];
+    toast({ title: `Display currency: ${next}`, description: def ? `${def.label} — 1 USD = ${def.rate} ${next} (sample rate)` : next });
+  }
+
+  function applyLocale(next: string) {
+    updatePrefs({ locale: next });
+    toast({ title: `Locale: ${next}`, description: "Number, currency and date formatting updated across the app." });
+  }
+
+  const preview = prefsPreview(prefs);
+  const currencyOptions = WHOLESALE_CURRENCIES.map((code) => {
+    const c = CURRENCY_MAP[code];
+    return { value: code, label: `${c.code} — ${c.label} (${c.symbol})` };
+  });
+  const isDefault = prefs.currency === DEFAULT_PREFS.currency && prefs.locale === DEFAULT_PREFS.locale;
 
   return (
     <div className="max-w-3xl space-y-10">
@@ -86,6 +114,72 @@ export function SettingsClient() {
         </div>
       </section>
 
+      {/* Currency & locale */}
+      <section className="rounded-lg border border-line bg-card p-5 sm:p-6" aria-labelledby="regional-heading">
+        <div className="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <h2 id="regional-heading" className="text-base font-semibold text-ink">
+              Currency &amp; locale
+            </h2>
+            <p className="mt-1 text-sm text-muted">
+              Changes the display currency and number/date formatting in every calculator, chart, scenario and export.
+            </p>
+          </div>
+          <Button variant="ghost" size="sm" onClick={resetPreferences} disabled={isDefault}>
+            <Icon name="refresh" size={13} />
+            Reset to USD · en-US
+          </Button>
+        </div>
+
+        <div className="mt-5 grid gap-4 sm:grid-cols-2">
+          <Field
+            label="Display currency"
+            htmlFor="pref-currency"
+            hint={`Sample rate: 1 USD = ${CURRENCY_MAP[prefs.currency].rate} ${prefs.currency}`}
+          >
+            <Select
+              id="pref-currency"
+              value={prefs.currency}
+              options={currencyOptions}
+              onChange={(e) => applyCurrency(e.target.value)}
+            />
+          </Field>
+          <Field label="Locale" htmlFor="pref-locale" hint="Separators, symbol placement and dates.">
+            <Select
+              id="pref-locale"
+              value={prefs.locale}
+              options={LOCALES}
+              onChange={(e) => applyLocale(e.target.value)}
+            />
+          </Field>
+        </div>
+
+        <div className="mt-5 rounded-lg border border-line bg-surface p-4" aria-live="polite">
+          <p className="eyebrow mb-3">Formatting preview</p>
+          <dl className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <div>
+              <dt className="text-2xs tracking-wide text-muted uppercase">Money</dt>
+              <dd className="tnum mt-0.5 text-base font-semibold text-ink">{preview.money}</dd>
+            </div>
+            <div>
+              <dt className="text-2xs tracking-wide text-muted uppercase">Number</dt>
+              <dd className="tnum mt-0.5 text-base font-semibold text-ink">{preview.number}</dd>
+            </div>
+            <div>
+              <dt className="text-2xs tracking-wide text-muted uppercase">Date</dt>
+              <dd className="mt-0.5 text-base font-semibold text-ink">{preview.date}</dd>
+            </div>
+          </dl>
+        </div>
+
+        <p className="mt-4 text-xs leading-relaxed text-muted">
+          Saved scenarios always keep their amounts in USD base units; the display currency is applied when they are shown
+          (including the input fields, so values you type are converted back to the base). Rates are a fixed, editable
+          sample table in <code className="rounded bg-surface px-1 py-0.5 font-mono text-2xs">src/lib/prefs.ts</code> —
+          not a live feed. The Currency Converter calculator always works in its own From/To pair.
+        </p>
+      </section>
+
       {/* Workspace (sample) */}
       <section className="rounded-lg border border-line bg-card p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -104,12 +198,6 @@ export function SettingsClient() {
           <Field label="Business" htmlFor="ws-business">
             <Input id="ws-business" value={SAMPLE_WORKSPACE.business} readOnly />
           </Field>
-          <Field label="Reporting currency" htmlFor="ws-currency">
-            <Select id="ws-currency" value="USD" disabled options={[{ value: "USD", label: "USD — US Dollar" }]} />
-          </Field>
-          <Field label="Locale" htmlFor="ws-locale">
-            <Select id="ws-locale" value="en-US" disabled options={[{ value: "en-US", label: "English (United States)" }]} />
-          </Field>
         </div>
         <p className="mt-4 text-xs text-muted">
           Finboard has no backend. Connect your auth and database to make these fields editable — the sample profile lives in{" "}
@@ -122,7 +210,8 @@ export function SettingsClient() {
         <h2 className="text-base font-semibold text-ink">Data &amp; storage</h2>
         <p className="mt-1 text-sm text-muted">
           Scenarios are saved in this browser under <code className="rounded bg-surface px-1 py-0.5 font-mono text-2xs">finboard.scenarios.v1</code>.
-          Nothing is sent anywhere.
+          Preferences use <code className="rounded bg-surface px-1 py-0.5 font-mono text-2xs">finboard.prefs.v1</code>; the demo session uses{" "}
+          <code className="rounded bg-surface px-1 py-0.5 font-mono text-2xs">finboard.session.v1</code>. Nothing is sent anywhere.
         </p>
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <span className="tnum rounded-md border border-line bg-surface px-3 py-1.5 text-sm text-ink">
@@ -144,7 +233,7 @@ export function SettingsClient() {
         <p className="mt-1 text-sm text-muted">
           The income tax calculator uses 2025 US federal brackets and standard deduction. Currency conversion uses a sample rate
           table (units per 1 USD). Both live as plain data in{" "}
-          <code className="rounded bg-card px-1 py-0.5 font-mono text-2xs">src/lib/calculators/registry.ts</code> and{" "}
+          <code className="rounded bg-card px-1 py-0.5 font-mono text-2xs">src/lib/prefs.ts</code> and{" "}
           <code className="rounded bg-card px-1 py-0.5 font-mono text-2xs">src/lib/engine/calculators.ts</code>.
         </p>
       </section>
@@ -153,7 +242,7 @@ export function SettingsClient() {
         open={resetOpen}
         onClose={() => setResetOpen(false)}
         title="Reset the board?"
-        description="All saved scenarios will be deleted from this browser. This cannot be undone."
+        description="All saved scenarios will be deleted from this browser. You can undo right after."
         footer={
           <>
             <Button variant="ghost" onClick={() => setResetOpen(false)}>
@@ -162,9 +251,21 @@ export function SettingsClient() {
             <Button
               variant="danger"
               onClick={() => {
+                const previous: Scenario[] = readScenarios();
                 clearScenarios();
                 setResetOpen(false);
-                toast({ title: "Board reset", description: "All scenarios were removed." });
+                toast({
+                  title: "Board reset",
+                  description: `${previous.length} scenario${previous.length === 1 ? "" : "s"} removed.`,
+                  tone: "danger",
+                  action: {
+                    label: "Undo",
+                    onClick: () => {
+                      replaceScenarios(previous);
+                      toast({ title: "Board restored", description: "Your scenarios are back.", tone: "positive" });
+                    },
+                  },
+                });
               }}
             >
               Delete all scenarios

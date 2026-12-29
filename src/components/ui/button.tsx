@@ -9,7 +9,7 @@ const variants: Record<ButtonVariant, string> = {
   secondary: "bg-card text-ink border border-line-strong hover:border-ink-2 hover:bg-surface shadow-xs",
   outline: "bg-transparent text-ink border border-line hover:border-line-strong hover:bg-card",
   ghost: "bg-transparent text-ink-2 hover:text-ink hover:bg-accent-soft border border-transparent",
-  danger: "bg-danger text-white hover:opacity-90 border border-transparent",
+  danger: "bg-danger text-[var(--danger-ink)] hover:opacity-90 border border-transparent",
   link: "bg-transparent text-accent underline-offset-4 hover:underline px-0 h-auto",
 };
 

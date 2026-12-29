@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SOLUTIONS, getSolution } from "@/content/site";
-import { CALCULATOR_MAP, summarize } from "@/lib/calculators/registry";
+import { CALCULATOR_MAP } from "@/lib/calculators/registry";
 import { SEED_SCENARIOS } from "@/lib/scenarios";
+import { SampleScenarioValue } from "@/components/sample-scenario-value";
 import { Icon } from "@/components/ui/icons";
 import { Badge } from "@/components/ui/badge";
 import { buttonClasses } from "@/components/ui/button";
@@ -24,7 +25,6 @@ export default async function SolutionPage({ params }: { params: Promise<{ audie
   if (!s) notFound();
 
   const sample = SEED_SCENARIOS.find((x) => x.id === s.scenarioSlug) ?? SEED_SCENARIOS[0];
-  const samplePrimary = summarize(sample.calculator, sample.inputs).primary;
   const others = SOLUTIONS.filter((x) => x.slug !== s.slug);
 
   return (
@@ -89,8 +89,7 @@ export default async function SolutionPage({ params }: { params: Promise<{ audie
               Sample scenario
             </Badge>
             <p className="text-sm font-medium text-ink">{sample.name}</p>
-            <p className="tnum mt-1 text-2xl font-semibold text-ink">{samplePrimary?.value}</p>
-            <p className="text-xs text-muted">{samplePrimary?.label}</p>
+            <SampleScenarioValue calculator={sample.calculator} inputs={sample.inputs} />
             <Link href={`/dashboard/scenario?id=${encodeURIComponent(sample.id)}`} className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-accent hover:underline">
               Open in the sample board <Icon name="arrowRight" size={13} />
             </Link>

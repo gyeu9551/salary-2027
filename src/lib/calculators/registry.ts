@@ -21,11 +21,18 @@ import {
   calcInvoice,
   calcCurrency,
   calcCompound,
-  formatMoney,
-  formatPercent,
-  formatNumber,
   type InvoiceItem,
 } from "@/lib/engine/calculators";
+import {
+  CURRENCIES,
+  formatAmount,
+  formatDisplayDate,
+  formatDisplayMoney,
+  formatDisplayNumber,
+  formatDisplayPercent,
+} from "@/lib/prefs";
+
+export { CURRENCIES };
 
 /* ------------------------------------------------------------------ */
 /*  Shared types                                                        */
@@ -51,6 +58,14 @@ export interface FieldDef {
   options?: FieldOption[];
   /** Only render when another field equals this value. */
   when?: { key: string; equals: string };
+  /**
+   * For money fields: "display" (default) values are stored in USD base and shown in
+   * the active display currency; "literal" leaves the value in its own currency
+   * (the currency converter's source amount).
+   */
+  moneyMode?: "display" | "literal";
+  /** For literal money fields: key of a select field holding the ISO currency code. */
+  currencyKey?: string;
 }
 
 export type InputValue = number | string | InvoiceItem[];
@@ -64,6 +79,8 @@ export interface Metric {
   raw?: number;
   /** Unit used when rendering comparison deltas. */
   unit?: "currency" | "percent" | "number" | "months";
+  /** Set when `raw` is already in a specific currency (currency converter output) — not USD base. */
+  rawCurrency?: string;
 }
 
 export interface DonutSegment {
@@ -84,7 +101,8 @@ export interface LineSeries {
 }
 
 export interface ChartView {
-  donut?: { segments: DonutSegment[]; centerLabel?: string; centerValue?: string };
+  /** `currency` marks donut values as already denominated in that currency (no USD conversion). */
+  donut?: { segments: DonutSegment[]; centerLabel?: string; centerValue?: string; currency?: string };
   line?: { series: LineSeries[]; xLabel: (x: number) => string; title: string };
   bars?: { label: string; value: number; caption?: string }[];
 }
@@ -131,9 +149,11 @@ const num = (v: InputValue | undefined, fallback = 0): number => {
 };
 const str = (v: InputValue | undefined, fallback = ""): string => (typeof v === "string" ? v : fallback);
 
-const money = (v: number) => formatMoney(v, { currency: "USD", locale: "en-US", decimals: 0 });
-const money2 = (v: number) => formatMoney(v, { currency: "USD", locale: "en-US", decimals: 2 });
-const pct1 = (v: number) => formatPercent(v, { decimals: 1 });
+/* All money helpers format USD-base values in the active currency + locale (see src/lib/prefs.ts). */
+const money = (v: number) => formatDisplayMoney(v, { decimals: 0 });
+const money2 = (v: number) => formatDisplayMoney(v, { decimals: 2 });
+const pct1 = (v: number) => formatDisplayPercent(v, { decimals: 1 });
+const nfmt = (v: number, decimals = 0) => formatDisplayNumber(v, { decimals });
 
 export const CATEGORY_META: Record<CalculatorCategory, { label: string; description: string }> = {
   income: { label: "Income", description: "Paychecks, take-home pay and income tax." },
@@ -141,20 +161,6 @@ export const CATEGORY_META: Record<CalculatorCategory, { label: string; descript
   saving: { label: "Saving & planning", description: "Growth, runway, retirement and compounding." },
   business: { label: "Business", description: "Freelance tax, invoices and sales tax." },
 };
-
-export const CURRENCIES: { code: string; label: string; symbol: string; rate: number }[] = [
-  { code: "USD", label: "US Dollar", symbol: "$", rate: 1 },
-  { code: "EUR", label: "Euro", symbol: "€", rate: 0.92 },
-  { code: "GBP", label: "British Pound", symbol: "£", rate: 0.79 },
-  { code: "JPY", label: "Japanese Yen", symbol: "¥", rate: 156.0 },
-  { code: "KRW", label: "Korean Won", symbol: "₩", rate: 1380 },
-  { code: "CAD", label: "Canadian Dollar", symbol: "C$", rate: 1.38 },
-  { code: "AUD", label: "Australian Dollar", symbol: "A$", rate: 1.53 },
-  { code: "CHF", label: "Swiss Franc", symbol: "Fr", rate: 0.89 },
-  { code: "SGD", label: "Singapore Dollar", symbol: "S$", rate: 1.34 },
-  { code: "INR", label: "Indian Rupee", symbol: "₹", rate: 84.5 },
-  { code: "CNY", label: "Chinese Yuan", symbol: "¥", rate: 7.25 },
-];
 
 /** Sample rates — units of currency per 1 USD. Swap for your own feed. */
 export const CURRENCY_SAMPLE_RATES: Record<string, number> = Object.fromEntries(
@@ -299,7 +305,7 @@ const freelanceTax: CalculatorDef = {
     return {
       metrics: [
         { label: "Monthly take-home", value: money(r.takeHome), raw: r.takeHome, unit: "currency", hint: `${pct1(100 - r.effectiveSetAsidePct - r.breakdown.expenses)} of revenue` },
-        { label: "Set aside each month", value: money(r.setAside), raw: r.setAside, unit: "currency", hint: `${money(r.setAsidePer1000)} per $1,000` },
+        { label: "Set aside each month", value: money(r.setAside), raw: r.setAside, unit: "currency", hint: `${money(r.setAsidePer1000)} per 1,000 billed` },
         { label: "Quarterly tax reserve", value: money(r.quarterlyTaxReserve), raw: r.quarterlyTaxReserve, unit: "currency" },
         { label: "Annual take-home", value: money(r.annualTakeHome), raw: r.annualTakeHome, unit: "currency" },
       ],
@@ -486,11 +492,11 @@ const savingsRunway: CalculatorDef = {
         monthlyIncome: num(i.monthlyIncome),
         now: new Date(2026, 11, 29),
       });
-      const runwayValue = r.sustainable ? "Sustainable" : `${formatNumber(r.months, { decimals: 1 })} mo`;
+      const runwayValue = r.sustainable ? "Sustainable" : `${nfmt(r.months, 1)} mo`;
       const runwayHint = r.sustainable
         ? `Surplus of ${money(r.monthlySurplus)} a month`
         : r.runwayDate
-          ? `Cash runs out around ${r.runwayDate.toLocaleDateString("en-US", { month: "short", year: "numeric" })}`
+          ? `Cash runs out around ${formatDisplayDate(r.runwayDate, { month: "short", year: "numeric" })}`
           : "No cash on hand";
       return {
         metrics: [
@@ -708,7 +714,7 @@ const vatSalesTax: CalculatorDef = {
         { label: "Gross total", value: money2(r.gross), raw: r.gross, unit: "currency" },
         { label: "Tax amount", value: money2(r.tax), raw: r.tax, unit: "currency", hint: `${pct1(r.taxShareOfGross)} of the gross` },
         { label: "Net price", value: money2(r.net), raw: r.net, unit: "currency" },
-        { label: "Tax rate", value: `${formatNumber(r.rate, { decimals: 1 })}%`, raw: r.rate, unit: "percent" },
+        { label: "Tax rate", value: `${nfmt(r.rate, 1)}%`, raw: r.rate, unit: "percent" },
       ],
       chart: {
         donut: {
@@ -725,7 +731,7 @@ const vatSalesTax: CalculatorDef = {
         right: [1],
         rows: [
           ["Net price", money2(r.net)],
-          [`VAT / sales tax (${formatNumber(r.rate, { decimals: 1 })}%)`, money2(r.tax)],
+          [`VAT / sales tax (${nfmt(r.rate, 1)}%)`, money2(r.tax)],
           ["Gross total", money2(r.gross)],
         ],
       },
@@ -877,9 +883,9 @@ const invoiceQuote: CalculatorDef = {
     return {
       metrics: [
         { label: "Invoice total", value: money2(r.total), raw: r.total, unit: "currency", hint: `${r.itemCount} line items` },
-        { label: "Deposit due now", value: money2(r.depositDue), raw: r.depositDue, unit: "currency", hint: `${formatNumber(r.depositPct, { decimals: 0 })}% deposit` },
+        { label: "Deposit due now", value: money2(r.depositDue), raw: r.depositDue, unit: "currency", hint: `${nfmt(r.depositPct, 0)}% deposit` },
         { label: "Balance on delivery", value: money2(r.balanceDue), raw: r.balanceDue, unit: "currency" },
-        { label: "Tax", value: money2(r.tax), raw: r.tax, unit: "currency", hint: `${formatNumber(r.taxRate, { decimals: 1 })}%` },
+        { label: "Tax", value: money2(r.tax), raw: r.tax, unit: "currency", hint: `${nfmt(r.taxRate, 1)}%` },
       ],
       chart: {
         donut: {
@@ -894,12 +900,12 @@ const invoiceQuote: CalculatorDef = {
       table: {
         columns: ["Description", "Qty", "Unit price", "Amount"],
         right: [1, 2, 3],
-        rows: r.lines.map((l) => [l.description || "—", formatNumber(l.quantity, { decimals: 2 }), money2(l.unitPrice), money2(l.amount)]),
+        rows: r.lines.map((l) => [l.description || "—", nfmt(l.quantity, 2), money2(l.unitPrice), money2(l.amount)]),
       },
       footnote:
         r.discount > 0
-          ? `Subtotal ${money2(r.subtotal)} − discount ${money2(r.discount)} = ${money2(r.discountedSubtotal)}, then ${formatNumber(r.taxRate, { decimals: 1 })}% tax.`
-          : `Subtotal ${money2(r.subtotal)}, then ${formatNumber(r.taxRate, { decimals: 1 })}% tax.`,
+          ? `Subtotal ${money2(r.subtotal)} − discount ${money2(r.discount)} = ${money2(r.discountedSubtotal)}, then ${nfmt(r.taxRate, 1)}% tax.`
+          : `Subtotal ${money2(r.subtotal)}, then ${nfmt(r.taxRate, 1)}% tax.`,
     };
   },
   formula: "Total = (Σ quantity × unit price − discount) × (1 + tax rate)",
@@ -938,7 +944,7 @@ const currencyConverter: CalculatorDef = {
   category: "business",
   icon: "globe",
   fields: [
-    { key: "amount", label: "Amount", type: "money", min: 0, step: 50 },
+    { key: "amount", label: "Amount", type: "money", min: 0, step: 50, moneyMode: "literal", currencyKey: "from" },
     { key: "from", label: "From", type: "select", options: currencyOptions },
     { key: "to", label: "To", type: "select", options: currencyOptions },
     { key: "feePct", label: "Conversion fee", type: "percent", min: 0, max: 100, step: 0.1, hint: "Bank or card markup" },
@@ -952,16 +958,15 @@ const currencyConverter: CalculatorDef = {
       rates: CURRENCY_SAMPLE_RATES,
       feePct: num(i.feePct),
     });
-    const toSym = CURRENCIES.find((c) => c.code === r.to)?.symbol ?? "";
-    const fromSym = CURRENCIES.find((c) => c.code === r.from)?.symbol ?? "";
-    const fmtTo = (v: number) => formatMoney(v, { symbol: toSym, locale: "en-US", decimals: 2 });
-    const fmtFrom = (v: number) => formatMoney(v, { symbol: fromSym, locale: "en-US", decimals: 2 });
+    // Results stay in the pair's own currencies (no display-currency conversion).
+    const fmtTo = (v: number) => formatAmount(v, r.to, { decimals: 2 });
+    const fmtFrom = (v: number) => formatAmount(v, r.from, { decimals: 2 });
     return {
       metrics: [
-        { label: `Converted to ${r.to}`, value: r.valid ? fmtTo(r.convertedAfterFee) : "—", raw: r.convertedAfterFee, unit: "currency", hint: r.feePct > 0 ? `After ${formatNumber(r.feePct, { decimals: 1 })}% fee` : "No fee" },
-        { label: "Exchange rate", value: r.valid ? `1 ${r.from} = ${formatNumber(r.rate, { decimals: 4 })} ${r.to}` : "—", raw: r.rate, unit: "number" },
-        { label: "Conversion fee", value: r.valid ? fmtFrom(r.fee) : "—", raw: r.fee, unit: "currency" },
-        { label: "Effective rate", value: r.valid ? formatNumber(r.effectiveRate, { decimals: 4 }) : "—", raw: r.effectiveRate, unit: "number", hint: `Mid-market ${formatNumber(r.rate, { decimals: 4 })}` },
+        { label: `Converted to ${r.to}`, value: r.valid ? fmtTo(r.convertedAfterFee) : "—", raw: r.convertedAfterFee, unit: "currency", rawCurrency: r.to, hint: r.feePct > 0 ? `After ${nfmt(r.feePct, 1)}% fee` : "No fee" },
+        { label: "Exchange rate", value: r.valid ? `1 ${r.from} = ${nfmt(r.rate, 4)} ${r.to}` : "—", raw: r.rate, unit: "number" },
+        { label: "Conversion fee", value: r.valid ? fmtFrom(r.fee) : "—", raw: r.fee, unit: "currency", rawCurrency: r.from },
+        { label: "Effective rate", value: r.valid ? nfmt(r.effectiveRate, 4) : "—", raw: r.effectiveRate, unit: "number", hint: `Mid-market ${nfmt(r.rate, 4)}` },
       ],
       chart: {
         donut: {
@@ -971,6 +976,7 @@ const currencyConverter: CalculatorDef = {
           ],
           centerLabel: "Received",
           centerValue: r.valid ? fmtTo(r.convertedAfterFee) : "—",
+          currency: r.to,
         },
       },
       table: {
@@ -978,9 +984,9 @@ const currencyConverter: CalculatorDef = {
         right: [1, 2, 3],
         rows: CURRENCIES.filter((c) => c.code !== "USD").map((c) => [
           `${c.code} · ${c.label}`,
-          formatNumber(c.rate, { decimals: 2 }),
-          `${formatNumber(c.rate, { decimals: 2 })} ${c.code}`,
-          formatNumber(1 / c.rate, { decimals: 4 }),
+          nfmt(c.rate, 2),
+          `${nfmt(c.rate, 2)} ${c.code}`,
+          nfmt(1 / c.rate, 4),
         ]),
       },
       footnote: "Sample rates: units of currency per 1 USD, fixed as editable data. Replace CURRENCY_SAMPLE_RATES with a live feed for production.",
@@ -1051,8 +1057,8 @@ const compoundInterest: CalculatorDef = {
       metrics: [
         { label: "Final value", value: money(r.finalValue), raw: r.finalValue, unit: "currency", hint: `After ${r.years} years` },
         { label: "Total interest", value: money(r.totalInterest), raw: r.totalInterest, unit: "currency", hint: `${pct1(r.apy)} APY` },
-        { label: "Effective APY", value: pct1(r.apy), raw: r.apy, unit: "percent", hint: `${formatNumber(r.annualRate, { decimals: 2 })}% nominal` },
-        { label: "Total invested", value: money(r.totalInvested), raw: r.totalInvested, unit: "currency", hint: r.doublingYears ? `Doubles in ~${formatNumber(r.doublingYears, { decimals: 1 })} yrs (rule of 72)` : undefined },
+        { label: "Effective APY", value: pct1(r.apy), raw: r.apy, unit: "percent", hint: `${nfmt(r.annualRate, 2)}% nominal` },
+        { label: "Total invested", value: money(r.totalInvested), raw: r.totalInvested, unit: "currency", hint: r.doublingYears ? `Doubles in ~${nfmt(r.doublingYears, 1)} yrs (rule of 72)` : undefined },
       ],
       chart: {
         donut: {

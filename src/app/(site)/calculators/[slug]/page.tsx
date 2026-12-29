@@ -57,10 +57,10 @@ export default async function CalculatorPage({ params }: { params: Promise<{ slu
       </section>
 
       {/* Editorial: formula, assumptions, FAQ */}
-      <section className="mt-16 grid gap-12 border-t border-line pt-12 lg:grid-cols-[1.1fr_0.9fr]">
+      <section className="mt-16 grid grid-cols-1 gap-12 border-t border-line pt-12 lg:grid-cols-[1.1fr_0.9fr]">
         <div>
           <p className="eyebrow mb-3">How it works</p>
-          <p className="rounded-lg border border-line bg-surface px-4 py-3.5 font-mono text-sm leading-relaxed text-ink">{def.formula}</p>
+          <p className="rounded-lg border border-line bg-surface px-4 py-3.5 font-mono text-sm leading-relaxed break-words text-ink">{def.formula}</p>
           <h2 className="mt-8 text-base font-semibold text-ink">Assumptions</h2>
           <ul className="mt-3 space-y-2.5">
             {def.assumptions.map((a) => (

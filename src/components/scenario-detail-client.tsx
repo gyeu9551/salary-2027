@@ -3,39 +3,43 @@
 import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { getCalculator, computeView, visibleFields } from "@/lib/calculators/registry";
+import {
+  getCalculator,
+  computeView,
+  visibleFields,
+  type CalculatorInputs,
+} from "@/lib/calculators/registry";
 import {
   STORAGE_EVENT,
   deleteScenario,
   newScenarioId,
   readScenarios,
   relativeDate,
+  restoreScenario,
   upsertScenario,
   type Scenario,
 } from "@/lib/scenarios";
+import { usePrefs } from "@/lib/use-prefs";
 import { Icon } from "@/components/ui/icons";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonClasses } from "@/components/ui/button";
+import { Field, Input } from "@/components/ui/input";
 import { Modal } from "@/components/ui/modal";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Skeleton, SkeletonText } from "@/components/ui/skeleton";
-import { ResultPanel } from "@/components/calculator-workbench";
+import { FieldControl, LineItemsEditor, ResultPanel } from "@/components/calculator-workbench";
 import { useToast } from "@/components/ui/toast";
-
-function displayValue(type: string, value: unknown): string {
-  if (Array.isArray(value)) return `${value.length} line items`;
-  if (type === "money") return `$${Number(value || 0).toLocaleString("en-US")}`;
-  if (type === "percent") return `${value}%`;
-  if (type === "select") return String(value);
-  return String(value ?? "—");
-}
+import { type InvoiceItem } from "@/lib/engine/calculators";
 
 export function ScenarioDetailClient() {
   const router = useRouter();
   const { toast } = useToast();
+  // Re-render money strings when the display currency or locale changes.
+  usePrefs();
   const [state, setState] = React.useState<"loading" | "missing" | "ready">("loading");
   const [scenario, setScenario] = React.useState<Scenario | null>(null);
   const [deleteOpen, setDeleteOpen] = React.useState(false);
+  const [lastSaved, setLastSaved] = React.useState<string | null>(null);
 
   React.useEffect(() => {
     const sync = () => {
@@ -106,8 +110,29 @@ export function ScenarioDetailClient() {
   }
 
   const def = getCalculator(scenario.calculator);
-  const view = computeView(scenario.calculator, scenario.inputs);
-  const fields = def ? visibleFields(def, { ...def.defaults, ...scenario.inputs }) : [];
+  const mergedInputs: CalculatorInputs = def ? { ...def.defaults, ...scenario.inputs } : { ...scenario.inputs };
+  const view = computeView(scenario.calculator, mergedInputs);
+  const fields = def ? visibleFields(def, mergedInputs) : [];
+
+  /** Every edit recomputes live, writes to localStorage and updates the timestamp. */
+  function patchScenario(patch: Partial<Scenario>) {
+    if (!scenario) return;
+    const next: Scenario = { ...scenario, ...patch, updatedAt: new Date().toISOString() };
+    setScenario(next);
+    upsertScenario(next);
+    setLastSaved(next.updatedAt);
+  }
+
+  function setInput(key: string, value: CalculatorInputs[string]) {
+    if (!scenario) return;
+    patchScenario({ inputs: { ...scenario.inputs, [key]: value } });
+  }
+
+  function resetInputs() {
+    if (!def) return;
+    patchScenario({ inputs: { ...def.defaults } });
+    toast({ title: "Inputs reset", description: "Back to the calculator's sample values." });
+  }
 
   function duplicate() {
     if (!scenario) return;
@@ -120,19 +145,34 @@ export function ScenarioDetailClient() {
 
   function confirmDelete() {
     if (!scenario) return;
-    deleteScenario(scenario.id);
-    toast({ title: "Scenario deleted", description: `“${scenario.name}” was removed from your board.` });
+    const removed = scenario;
+    const index = readScenarios().findIndex((s) => s.id === removed.id);
+    deleteScenario(removed.id);
+    setDeleteOpen(false);
     router.push("/dashboard");
+    toast({
+      title: "Scenario deleted",
+      description: `“${removed.name}” was removed from your board.`,
+      tone: "danger",
+      action: {
+        label: "Undo",
+        onClick: () => {
+          restoreScenario(removed, index);
+          router.push(`/dashboard/scenario?id=${encodeURIComponent(removed.id)}`);
+          toast({ title: "Scenario restored", description: `“${removed.name}” is back on your board.`, tone: "positive" });
+        },
+      },
+    });
   }
 
   return (
     <div>
-      <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-muted">
+      <nav aria-label="Breadcrumb" className="no-print flex items-center gap-2 text-xs text-muted">
         <Link href="/dashboard" className="hover:text-accent">
           Dashboard
         </Link>
         <Icon name="chevronRight" size={13} className="text-faint" />
-        <span className="truncate text-ink-2">{scenario.name}</span>
+        <span className="truncate text-ink-2">{scenario.name || "Untitled scenario"}</span>
       </nav>
 
       <header className="mt-4 flex flex-col gap-5 border-b border-line pb-6 lg:flex-row lg:items-end lg:justify-between">
@@ -142,12 +182,16 @@ export function ScenarioDetailClient() {
               <Icon name={def?.icon ?? "calculator"} size={16} />
             </span>
             <Badge tone="accent">{def?.shortName ?? scenario.calculator}</Badge>
-            <Badge tone="outline">Updated {relativeDate(scenario.updatedAt)}</Badge>
+            <Badge tone="outline">Updated {relativeDate(lastSaved ?? scenario.updatedAt)}</Badge>
+            <span className="inline-flex items-center gap-1 text-2xs text-muted" aria-live="polite">
+              <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+              Auto-saved
+            </span>
           </div>
-          <h1 className="display-md text-ink">{scenario.name}</h1>
+          <h1 className="display-md text-ink">{scenario.name || "Untitled scenario"}</h1>
           {scenario.note && <p className="mt-2 text-sm text-muted">{scenario.note}</p>}
         </div>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="no-print flex flex-wrap items-center gap-2">
           <Link href={`/calculators/${scenario.calculator}`} className={buttonClasses({ variant: "primary", size: "sm" })}>
             <Icon name="calculator" size={15} />
             Open calculator
@@ -163,37 +207,98 @@ export function ScenarioDetailClient() {
         </div>
       </header>
 
-      <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)]">
-        <aside className="lg:sticky lg:top-6 lg:self-start">
+      <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)]">
+        <aside className="no-print lg:sticky lg:top-6 lg:self-start">
           <div className="rounded-lg border border-line bg-card p-5">
-            <p className="eyebrow mb-4">Inputs used</p>
-            <dl className="space-y-3">
-              {fields.map((f) => (
-                <div key={f.key} className="flex items-baseline justify-between gap-4 border-b border-line/70 pb-2.5 last:border-0 last:pb-0">
-                  <dt className="text-xs text-muted">{f.label}</dt>
-                  <dd className="tnum text-right text-sm font-medium text-ink">
-                    {displayValue(f.type, scenario.inputs[f.key] ?? def?.defaults[f.key])}
-                  </dd>
-                </div>
-              ))}
-            </dl>
+            <div className="mb-4 flex items-center justify-between">
+              <p className="eyebrow">Edit scenario</p>
+              {def && (
+                <button
+                  type="button"
+                  onClick={resetInputs}
+                  className="inline-flex items-center gap-1 text-xs text-muted transition-colors hover:text-accent"
+                >
+                  <Icon name="refresh" size={13} /> Reset
+                </button>
+              )}
+            </div>
+
+            <div className="space-y-4">
+              <Field label="Scenario name" htmlFor="detail-name">
+                <Input
+                  id="detail-name"
+                  value={scenario.name}
+                  maxLength={64}
+                  placeholder="Untitled scenario"
+                  onChange={(e) => patchScenario({ name: e.target.value })}
+                />
+              </Field>
+              <Field label="Note" htmlFor="detail-note" optional>
+                <Input
+                  id="detail-note"
+                  value={scenario.note ?? ""}
+                  maxLength={120}
+                  placeholder="Assumptions, context…"
+                  onChange={(e) => patchScenario({ note: e.target.value })}
+                />
+              </Field>
+            </div>
+
+            {def && (
+              <div className="mt-5 space-y-4 border-t border-line pt-4">
+                <p className="eyebrow">Inputs</p>
+                {fields.map((f) =>
+                  f.type === "items" ? (
+                    <LineItemsEditor
+                      key={f.key}
+                      items={Array.isArray(mergedInputs[f.key]) ? (mergedInputs[f.key] as InvoiceItem[]) : []}
+                      onChange={(items) => setInput(f.key, items)}
+                    />
+                  ) : (
+                    <FieldControl
+                      key={f.key}
+                      field={f}
+                      value={mergedInputs[f.key]}
+                      onChange={(v) => setInput(f.key, v)}
+                      inputs={mergedInputs}
+                    />
+                  ),
+                )}
+                <p className="flex items-start gap-2 text-2xs leading-relaxed text-muted">
+                  <Icon name="info" size={13} className="mt-0.5 shrink-0 text-accent" />
+                  Changes recalculate the result immediately and are saved to this browser.
+                </p>
+              </div>
+            )}
+
             <Link
               href={`/calculators/${scenario.calculator}`}
               className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-accent hover:underline"
             >
-              Adjust these inputs <Icon name="arrowRight" size={13} />
+              Open in full calculator <Icon name="arrowRight" size={13} />
             </Link>
           </div>
         </aside>
 
-        <div>{view ? <ResultPanel view={view} /> : <EmptyState title="This scenario could not be calculated" description="Its calculator may have changed." />}</div>
+        <div>
+          {view ? (
+            <ResultPanel
+              view={view}
+              title={scenario.name || "Untitled scenario"}
+              subtitle={scenario.note}
+              exportName={scenario.name || "finboard-scenario"}
+            />
+          ) : (
+            <EmptyState title="This scenario could not be calculated" description="Its calculator may have changed." />
+          )}
+        </div>
       </div>
 
       <Modal
         open={deleteOpen}
         onClose={() => setDeleteOpen(false)}
         title="Delete this scenario?"
-        description={`“${scenario.name}” will be removed from your board. This cannot be undone.`}
+        description={`“${scenario.name}” will be removed from your board. You can undo this right after.`}
         footer={
           <>
             <Button variant="ghost" onClick={() => setDeleteOpen(false)}>
