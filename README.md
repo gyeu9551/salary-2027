@@ -6,7 +6,7 @@ A complete, production-ready finance template: **10 working calculators**, a **s
 your results in the browser, an editorial marketing site and a tokenised design system.
 Built with **Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4**, exported as a fully static site.
 
-- Live preview: https://gyeu9551.github.io/finboard/
+- Live preview: https://gyeu9551.github.io/salary-2027/finboard/
 - 34 routes (+ 404) · 15 reusable components · 53 engine unit tests · 0 chart dependencies
 - Light + dark themes · responsive from 360px · accessibility built in
 
@@ -23,7 +23,7 @@ Built with **Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4
 npm install        # install dependencies
 npm run dev        # http://localhost:3000
 npm run build      # static export → ./out
-npm run build:pages # static export with basePath /finboard (GitHub Pages project site)
+npm run build:pages # static export with basePath /salary-2027/finboard (current GitHub Pages project site)
 npm run typecheck  # tsc --noEmit
 npm test           # 53 engine unit tests (Vitest)
 ```
@@ -125,9 +125,8 @@ The serif is used only through the `--font-display` variable (`font-serif`, `dis
 
 The build output is static (`output: "export"`), so any static host works.
 
-- **GitHub Pages (project site):** `npm run build:pages` → publish `out/` to the `gh-pages` branch.
-  `PAGES_BASE_PATH=/finboard` sets Next's `basePath`/`assetPrefix` and the public asset prefix.
-  The `.nojekyll` file is included by the deploy step.
+- **GitHub Pages (project site):** `npm run build:pages` → publish `out/` to the `gh-pages` branch (currently as the `/finboard/` folder of the `salary-2027` site).
+  `PAGES_BASE_PATH` sets Next's `basePath`/`assetPrefix` and the public asset prefix — change it to `/<repo-name>` (or `/<repo-name>/<folder>`) for a different project site, or leave it unset for a root domain.
 - **Root domain / Vercel / Netlify:** `npm run build`, publish directory `out`. No base path needed.
 - **Trailing slashes:** `trailingSlash: true` is enabled so directory-style hosts serve every route.
 

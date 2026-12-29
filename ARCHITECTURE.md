@@ -172,8 +172,10 @@ on demand ("Load sample board") so the dashboard can demonstrate both the **empt
 
 - **Static export.** Every route is prerendered (`generateStaticParams` for `[slug]` ×10, `[audience]` ×3,
   `/blog/[slug]` ×3). `trailingSlash: true` produces directory `index.html` files that GitHub Pages serves directly.
-- **Base path.** `PAGES_BASE_PATH=/finboard next build` sets Next's `basePath` + `assetPrefix` and exposes
+- **Base path.** `PAGES_BASE_PATH=/salary-2027/finboard next build` sets Next's `basePath` + `assetPrefix` and exposes
   `NEXT_PUBLIC_BASE_PATH` to `asset()` — so the same source deploys at a project-page URL or a root domain.
+  Live: https://gyeu9551.github.io/salary-2027/finboard/ (folder `/finboard/` on the `salary-2027` gh-pages branch;
+  the existing `/calcboard-demo/` was not touched).
 - **Client components** are used only where interactivity lives: workbench, hub, dashboard, forms, theme
   toggle, header/sidebar. Everything else is a server component rendered to static HTML.
 - **Theme.** Inline script in `<head>` sets `.dark` on `<html>` before first paint from `localStorage`
