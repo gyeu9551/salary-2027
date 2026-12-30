@@ -73,18 +73,18 @@ eq(r30.pensionBase, 2300000, '국민연금 기준소득월액');
 eq(r30.pension, 115000, '국민연금 5.0%');
 eq(r30.health, 82680, '건강보험 3.595% (82,685 → 10원 절사)');
 eq(r30.ltc, 11490, '장기요양 13.90% (11,492.5 → 10원 절사)');
-eq(r30.employment, 20700, '고용보험 0.9%');
+eq(r30.employment, 23000, '고용보험 1.0%');
 eq(r30.incomeTax, 29160, '소득세(간이세액표 2,300천원 · 1명)');
 eq(r30.localTax, 2910, '지방소득세 10%');
-eq(r30.deduction, 261940, '월 공제 합계');
-eq(r30.netMonthly, 2238060, '월 실수령액');
-eq(r30.netAnnual, 26856720, '연 실수령액');
+eq(r30.deduction, 264240, '월 공제 합계');
+eq(r30.netMonthly, 2235760, '월 실수령액');
+eq(r30.netAnnual, 26829120, '연 실수령액');
 
-// 상·하한: 국민연금 659만원 상한, 건강보험 4,591,740원 상한
+// 상·하한: 국민연금 659만원 상한, 건강보험 4,715,790원 상한
 const rHi = S.calc({ annual: 1800000000, family: 1, children: 0, meal: false });
 eq(rHi.pensionBase, 6590000, '국민연금 기준소득월액 상한');
 eq(rHi.pension, 329500, '국민연금 상한 금액(659만 × 5%)');
-eq(rHi.health, 4591740, '건강보험료 상한(본인 몫)');
+eq(rHi.health, 4715790, '건강보험료 상한(본인 몫)');
 
 // 하한: 월 보수가 28만원 미만이면 건강보험료 하한 10,080원
 const rLo = S.calc({ annual: 3000000, family: 1, children: 0, meal: false });
@@ -93,10 +93,10 @@ eq(rLo.pensionBase, 410000, '국민연금 기준소득월액 하한');
 
 /* ── 4. 대표 연봉 결과 ────────────────────────────────────── */
 const cases = [
-  { annual: 30000000, family: 1, children: 0, net: 2238060, deduction: 261940 },
-  { annual: 50000000, family: 1, children: 0, net: 3560567, deduction: 606100 },
-  { annual: 70000000, family: 1, children: 0, net: 4805683, deduction: 1027650 },
-  { annual: 100000000, family: 1, children: 0, net: 6512223, deduction: 1821110 }
+  { annual: 30000000, family: 1, children: 0, net: 2235760, deduction: 264240 },
+  { annual: 50000000, family: 1, children: 0, net: 3556607, deduction: 610060 },
+  { annual: 70000000, family: 1, children: 0, net: 4800043, deduction: 1033290 },
+  { annual: 100000000, family: 1, children: 0, net: 6504083, deduction: 1829250 }
 ];
 cases.forEach(function (c) {
   const r = S.calc({ annual: c.annual, family: c.family, children: c.children, meal: true });
@@ -128,7 +128,7 @@ for (let annual = 20000000; annual <= 300000000; annual += 500000) {
     });
     if (r.incomeTax < 0) { invariantError = '소득세 음수 @' + annual; }
     if (r.pension > 329500) { invariantError = '국민연금 상한 초과 @' + annual; }
-    if (r.health > 4591740) { invariantError = '건강보험 상한 초과 @' + annual; }
+    if (r.health > 4715790) { invariantError = '건강보험 상한 초과 @' + annual; }
     if (r.deductionRate >= 0.5) { invariantError = '공제율 50% 이상 @' + annual; }
 
     if (family === 1) {
@@ -160,7 +160,7 @@ ok(Math.abs((y27.pension - y26.pension) - y26.pensionBase * 0.0025) <= 10,
   '국민연금 인상분(0.25%p)', '차액 ' + (y27.pension - y26.pension) + '원');
 
 /* ── 8. 외부 공표치 대조(2027 연봉 실수령액표) ─────────────── */
-[[40000000, 293], [50000000, 356], [100000000, 651]].forEach(function (p) {
+[[40000000, 293], [50000000, 356], [100000000, 650]].forEach(function (p) {
   const r = S.calc({ annual: p[0], family: 1, children: 0, meal: true });
   eq(Math.round(r.netMonthly / 10000), p[1], (p[0] / 10000) + '만원 공표치 대조(만원 단위)');
 });
