@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>대출 상환 계산기 | 무료 온라인 계산기</title>
+<meta name="description" content="원금·연이율·기간으로 원리금균등 월 상환액과 총이자를 계산합니다.">
+<link rel="canonical" href="https://gyeu9551.github.io/salary-2027/tools/loan.html">
+<meta property="og:title" content="대출 상환 계산기"><meta property="og:description" content="원금·연이율·기간으로 원리금균등 월 상환액과 총이자를 계산합니다."><meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "원리금균등 상환이란?", "acceptedAnswer": {"@type": "Answer", "text": "매달 원금과 이자를 합친 같은 금액을 갚는 방식입니다."}}, {"@type": "Question", "name": "실제 상환액과 다를 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "금융기관의 일수 계산·수수료·금리 변동에 따라 달라질 수 있는 추정치입니다."}}]}</script>
+<style>body{font-family:-apple-system,'Malgun Gothic',sans-serif;margin:0;background:#f4f6fb;color:#17202b;line-height:1.6}
+.wrap{max-width:640px;margin:0 auto;padding:20px}.card{background:#fff;border-radius:16px;padding:22px;box-shadow:0 2px 12px rgba(0,0,0,.06);margin-bottom:16px}
+h1{font-size:24px;margin:0 0 6px}h2{font-size:18px}.sub{color:#667;font-size:14px}
+label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
+input,select{width:100%;box-sizing:border-box;padding:12px;border:1px solid #d7dce5;border-radius:10px;font-size:16px}
+button{width:100%;margin-top:18px;padding:14px;border:0;border-radius:10px;background:#2563eb;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+.result{margin-top:18px;background:#eef4ff;border-radius:12px;padding:16px;display:none}.result .total{font-size:26px;font-weight:800;color:#1d4ed8}
+.note{font-size:12px;color:#778;margin-top:14px}.links a{display:block;padding:10px 0;border-bottom:1px solid #eee;color:#2563eb;text-decoration:none}
+footer{font-size:13px;color:#667}footer a{color:#2563eb}</style></head><body><div class="wrap">
+<div class="card"><p><a href="index.html">← 계산기 모음</a></p><h1>대출 상환 계산기</h1><p class="sub">원금·연이율·기간으로 원리금균등 월 상환액과 총이자를 계산합니다.</p>
+<label for="p">대출 원금 (원)</label><input id="p" type="number" inputmode="decimal" placeholder="예: 10000000"><label for="r">연이율 (%)</label><input id="r" type="number" inputmode="decimal" placeholder="예: 5"><label for="n">상환 기간 (개월)</label><input id="n" type="number" inputmode="decimal" placeholder="예: 36"><button onclick="calc()">계산하기</button><div class="result" id="result"></div>
+<p class="note">이율은 직접 입력하는 값입니다. 실제 대출 조건은 금융기관에서 확인하세요.</p></div>
+<div class="card"><h2>자주 묻는 질문</h2><h3>원리금균등 상환이란?</h3><p>매달 원금과 이자를 합친 같은 금액을 갚는 방식입니다.</p><h3>실제 상환액과 다를 수 있나요?</h3><p>금융기관의 일수 계산·수수료·금리 변동에 따라 달라질 수 있는 추정치입니다.</p></div>
+<div class="card links"><h2>다른 계산기</h2><a href="electricity.html">전기요금 계산기</a><a href="bmi.html">BMI 계산기</a><a href="compound-interest.html">복리 계산기</a><a href="discount.html">할인율 계산기</a><a href="split-bill.html">더치페이 계산기</a><a href="unit-converter.html">단위 변환 계산기</a><a href="age.html">나이 계산기</a><a href="dday.html">디데이 계산기</a><a href="pyeong.html">평수 계산기</a><a href="fuel-cost.html">유류비 계산기</a></div>
+<!-- 상품 링크 슬롯: 국내/해외 제휴 상품 링크 확정 시 이 위치에 <footer class="card"> 로 추가 -->
+</div><script>
+function v(id){return parseFloat(document.getElementById(id).value);}
+function won(n){return Math.round(n).toLocaleString('ko-KR')+'원';}
+function err(m){alert(m);return null;}
+function calc(){var out=(function(){var p=v('p'),r=v('r')/100/12,n=v('n');if(!(p>0&&n>0&&r>=0))return err('원금·이율·기간을 입력해 주세요.');
+ var m=r===0?p/n:p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+ return '월 상환액 (원리금균등)<div class="total">'+won(Math.round(m))+'</div>총 상환액 '+won(Math.round(m*n))+' · 총이자 '+won(Math.round(m*n-p));})();if(out===null)return;var el=document.getElementById('result');el.style.display='block';el.innerHTML=out;}
+</script></body></html>

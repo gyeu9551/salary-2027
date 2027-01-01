@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>유류비 계산기 | 무료 온라인 계산기</title>
+<meta name="description" content="거리·연비·유가로 예상 유류비를 계산합니다.">
+<link rel="canonical" href="https://gyeu9551.github.io/salary-2027/tools/fuel-cost.html">
+<meta property="og:title" content="유류비 계산기"><meta property="og:description" content="거리·연비·유가로 예상 유류비를 계산합니다."><meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "유류비 계산식은?", "acceptedAnswer": {"@type": "Answer", "text": "거리 ÷ 연비 × 유가 입니다."}}, {"@type": "Question", "name": "실제 비용과 다를 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "주행 조건에 따라 실제 연비가 달라질 수 있는 추정치입니다."}}]}</script>
+<style>body{font-family:-apple-system,'Malgun Gothic',sans-serif;margin:0;background:#f4f6fb;color:#17202b;line-height:1.6}
+.wrap{max-width:640px;margin:0 auto;padding:20px}.card{background:#fff;border-radius:16px;padding:22px;box-shadow:0 2px 12px rgba(0,0,0,.06);margin-bottom:16px}
+h1{font-size:24px;margin:0 0 6px}h2{font-size:18px}.sub{color:#667;font-size:14px}
+label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
+input,select{width:100%;box-sizing:border-box;padding:12px;border:1px solid #d7dce5;border-radius:10px;font-size:16px}
+button{width:100%;margin-top:18px;padding:14px;border:0;border-radius:10px;background:#2563eb;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+.result{margin-top:18px;background:#eef4ff;border-radius:12px;padding:16px;display:none}.result .total{font-size:26px;font-weight:800;color:#1d4ed8}
+.note{font-size:12px;color:#778;margin-top:14px}.links a{display:block;padding:10px 0;border-bottom:1px solid #eee;color:#2563eb;text-decoration:none}
+footer{font-size:13px;color:#667}footer a{color:#2563eb}</style></head><body><div class="wrap">
+<div class="card"><p><a href="index.html">← 계산기 모음</a></p><h1>유류비 계산기</h1><p class="sub">거리·연비·유가로 예상 유류비를 계산합니다.</p>
+<label for="dist">거리 (km)</label><input id="dist" type="number" inputmode="decimal" placeholder="예: 300"><label for="eff">연비 (km/L)</label><input id="eff" type="number" inputmode="decimal" placeholder="예: 12"><label for="price">유가 (원/L)</label><input id="price" type="number" inputmode="decimal" placeholder="예: 1650"><button onclick="calc()">계산하기</button><div class="result" id="result"></div>
+<p class="note">유가·연비는 직접 입력하는 값입니다. 통행료는 포함되지 않았습니다.</p></div>
+<div class="card"><h2>자주 묻는 질문</h2><h3>유류비 계산식은?</h3><p>거리 ÷ 연비 × 유가 입니다.</p><h3>실제 비용과 다를 수 있나요?</h3><p>주행 조건에 따라 실제 연비가 달라질 수 있는 추정치입니다.</p></div>
+<div class="card links"><h2>다른 계산기</h2><a href="electricity.html">전기요금 계산기</a><a href="bmi.html">BMI 계산기</a><a href="loan.html">대출 상환 계산기</a><a href="compound-interest.html">복리 계산기</a><a href="discount.html">할인율 계산기</a><a href="split-bill.html">더치페이 계산기</a><a href="unit-converter.html">단위 변환 계산기</a><a href="age.html">나이 계산기</a><a href="dday.html">디데이 계산기</a><a href="pyeong.html">평수 계산기</a></div>
+<!-- 상품 링크 슬롯: 국내/해외 제휴 상품 링크 확정 시 이 위치에 <footer class="card"> 로 추가 -->
+</div><script>
+function v(id){return parseFloat(document.getElementById(id).value);}
+function won(n){return Math.round(n).toLocaleString('ko-KR')+'원';}
+function err(m){alert(m);return null;}
+function calc(){var out=(function(){var d=v('dist'),e=v('eff'),p=v('price');if(!(d>=0&&e>0&&p>=0))return err('거리·연비·유가를 입력해 주세요.');
+ var liters=d/e;return '예상 유류비<div class="total">'+won(Math.round(liters*p))+'</div>필요 연료 약 '+liters.toFixed(1)+' L';})();if(out===null)return;var el=document.getElementById('result');el.style.display='block';el.innerHTML=out;}
+</script></body></html>

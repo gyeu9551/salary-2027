@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>디데이 계산기 | 무료 온라인 계산기</title>
+<meta name="description" content="목표 날짜까지 남은 날(D-day)을 계산합니다.">
+<link rel="canonical" href="https://gyeu9551.github.io/salary-2027/tools/dday.html">
+<meta property="og:title" content="디데이 계산기"><meta property="og:description" content="목표 날짜까지 남은 날(D-day)을 계산합니다."><meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "D-day 표기 방식은?", "acceptedAnswer": {"@type": "Answer", "text": "당일은 D-Day, 남은 날은 D-숫자, 지난 날은 D+숫자로 표기합니다."}}]}</script>
+<style>body{font-family:-apple-system,'Malgun Gothic',sans-serif;margin:0;background:#f4f6fb;color:#17202b;line-height:1.6}
+.wrap{max-width:640px;margin:0 auto;padding:20px}.card{background:#fff;border-radius:16px;padding:22px;box-shadow:0 2px 12px rgba(0,0,0,.06);margin-bottom:16px}
+h1{font-size:24px;margin:0 0 6px}h2{font-size:18px}.sub{color:#667;font-size:14px}
+label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
+input,select{width:100%;box-sizing:border-box;padding:12px;border:1px solid #d7dce5;border-radius:10px;font-size:16px}
+button{width:100%;margin-top:18px;padding:14px;border:0;border-radius:10px;background:#2563eb;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+.result{margin-top:18px;background:#eef4ff;border-radius:12px;padding:16px;display:none}.result .total{font-size:26px;font-weight:800;color:#1d4ed8}
+.note{font-size:12px;color:#778;margin-top:14px}.links a{display:block;padding:10px 0;border-bottom:1px solid #eee;color:#2563eb;text-decoration:none}
+footer{font-size:13px;color:#667}footer a{color:#2563eb}</style></head><body><div class="wrap">
+<div class="card"><p><a href="index.html">← 계산기 모음</a></p><h1>디데이 계산기</h1><p class="sub">목표 날짜까지 남은 날(D-day)을 계산합니다.</p>
+<label for="target">목표 날짜</label><input id="target" type="date" inputmode="decimal" placeholder=""><button onclick="calc()">계산하기</button><div class="result" id="result"></div>
+<p class="note">기기 날짜 기준입니다.</p></div>
+<div class="card"><h2>자주 묻는 질문</h2><h3>D-day 표기 방식은?</h3><p>당일은 D-Day, 남은 날은 D-숫자, 지난 날은 D+숫자로 표기합니다.</p></div>
+<div class="card links"><h2>다른 계산기</h2><a href="electricity.html">전기요금 계산기</a><a href="bmi.html">BMI 계산기</a><a href="loan.html">대출 상환 계산기</a><a href="compound-interest.html">복리 계산기</a><a href="discount.html">할인율 계산기</a><a href="split-bill.html">더치페이 계산기</a><a href="unit-converter.html">단위 변환 계산기</a><a href="age.html">나이 계산기</a><a href="pyeong.html">평수 계산기</a><a href="fuel-cost.html">유류비 계산기</a></div>
+<!-- 상품 링크 슬롯: 국내/해외 제휴 상품 링크 확정 시 이 위치에 <footer class="card"> 로 추가 -->
+</div><script>
+function v(id){return parseFloat(document.getElementById(id).value);}
+function won(n){return Math.round(n).toLocaleString('ko-KR')+'원';}
+function err(m){alert(m);return null;}
+function calc(){var out=(function(){var d=new Date(document.getElementById('target').value);if(isNaN(d))return err('날짜를 선택해 주세요.');
+ var t=new Date();t.setHours(0,0,0,0);var diff=Math.round((d-t)/86400000);
+ var label=diff===0?'D-Day':(diff>0?'D-'+diff:'D+'+Math.abs(diff));
+ return '<div class="total">'+label+'</div>'+(diff>=0?diff+'일 남았습니다.':Math.abs(diff)+'일 지났습니다.');})();if(out===null)return;var el=document.getElementById('result');el.style.display='block';el.innerHTML=out;}
+</script></body></html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gyeu9551.github.io/salary-2027/tools/sitemap.xml

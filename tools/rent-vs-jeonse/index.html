@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>월세 vs 전세 비교기 | 무료 계산기 모음</title><meta name="description" content="보증금·월세·전세금을 비교해 어느 쪽이 유리한지 봅니다.">
+<link rel="canonical" href="https://gyeu9551.github.io/salary-2027/tools/rent-vs-jeonse/"><style>body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;padding:24px;line-height:1.6;color:#17202a}input{width:100%;padding:12px;margin:4px 0 14px;font-size:17px;box-sizing:border-box}button{background:#2563eb;color:#fff;border:0;padding:14px 22px;border-radius:10px;font-size:17px;cursor:pointer}#out{background:#eff6ff;padding:18px;border-radius:12px;margin-top:18px;font-size:18px}footer{margin-top:40px;font-size:14px;color:#555}a{color:#2563eb}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "전환율은 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "보증금을 월세로 바꿀 때 쓰는 비율로, 법정 상한이 있습니다."}}, {"@type": "Question", "name": "대출이 있으면?", "acceptedAnswer": {"@type": "Answer", "text": "대출 이자를 전세 비용에 더해 비교하세요."}}]}</script></head><body>
+<p><a href="../">← 계산기 모음</a></p><h1>월세 vs 전세 비교기</h1><p>보증금·월세·전세금을 비교해 어느 쪽이 유리한지 봅니다.</p>
+<label>월세 보증금(만원)<input id="dep" type="number" value="1000"></label><label>월세(만원)<input id="rent" type="number" value="65"></label><label>전세금(만원)<input id="jeon" type="number" value="25000"></label><label>연 금리(%)<input id="rate" type="number" value="3.5"></label><button onclick="calc()">계산하기</button><div id="out">값을 입력하고 계산하기를 누르세요.</div>
+<h2>자주 묻는 질문</h2><h3>전환율은 무엇인가요?</h3><p>보증금을 월세로 바꿀 때 쓰는 비율로, 법정 상한이 있습니다.</p><h3>대출이 있으면?</h3><p>대출 이자를 전세 비용에 더해 비교하세요.</p><footer><hr><p>더 보기: <a href="https://waitwhylab.substack.com">AINOTE 뉴스레터</a> · <a href="https://bookk.co.kr/bookStore/6b2f43b82dffe809da3a4cd7">스펙노트 전자책</a></p>
+<!-- 상품 링크 슬롯: 대표 상품 링크 확정 시 이 위치에 추가 -->
+<p>본 계산기는 참고용 간이 추정이며, 실제 금액은 기관·회사 기준에 따라 달라질 수 있습니다.</p></footer>
+<script>const v=id=>parseFloat(document.getElementById(id).value)||0;
+const won=n=>Math.round(n).toLocaleString('ko-KR');
+const r=h=>document.getElementById('out').innerHTML=h;
+function calc(){
+let rentCost=v('rent')*10000+v('dep')*10000*v('rate')/100/12;
+let jeonCost=v('jeon')*10000*v('rate')/100/12;
+r(`월세 실질비용 월 약 ${won(rentCost)}원<br>전세 기회비용 월 약 ${won(jeonCost)}원<br><b>${rentCost<jeonCost?'월세가 유리해요':'전세가 유리해요'}</b>`);
+}</script></body></html>

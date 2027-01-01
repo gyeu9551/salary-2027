@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>연봉 순위·월 실수령 계산기 | 무료 계산기 모음</title><meta name="description" content="연봉을 넣으면 월 실수령액과 대략적인 연봉 구간을 바로 계산합니다.">
+<link rel="canonical" href="https://gyeu9551.github.io/salary-2027/tools/salary-rank/"><style>body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;padding:24px;line-height:1.6;color:#17202a}input{width:100%;padding:12px;margin:4px 0 14px;font-size:17px;box-sizing:border-box}button{background:#2563eb;color:#fff;border:0;padding:14px 22px;border-radius:10px;font-size:17px;cursor:pointer}#out{background:#eff6ff;padding:18px;border-radius:12px;margin-top:18px;font-size:18px}footer{margin-top:40px;font-size:14px;color:#555}a{color:#2563eb}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "실수령액은 정확한가요?", "acceptedAnswer": {"@type": "Answer", "text": "부양가족·비과세·회사 공제 항목에 따라 달라지는 간이 추정입니다."}}, {"@type": "Question", "name": "연봉 구간 기준은?", "acceptedAnswer": {"@type": "Answer", "text": "공개 임금 통계의 대략적인 구간을 단순화한 참고값입니다."}}]}</script></head><body>
+<p><a href="../">← 계산기 모음</a></p><h1>연봉 순위·월 실수령 계산기</h1><p>연봉을 넣으면 월 실수령액과 대략적인 연봉 구간을 바로 계산합니다.</p>
+<label>연봉(만원)<input id="salary" type="number" value="4200"></label><button onclick="calc()">계산하기</button><div id="out">값을 입력하고 계산하기를 누르세요.</div>
+<h2>자주 묻는 질문</h2><h3>실수령액은 정확한가요?</h3><p>부양가족·비과세·회사 공제 항목에 따라 달라지는 간이 추정입니다.</p><h3>연봉 구간 기준은?</h3><p>공개 임금 통계의 대략적인 구간을 단순화한 참고값입니다.</p><footer><hr><p>더 보기: <a href="https://waitwhylab.substack.com">AINOTE 뉴스레터</a> · <a href="https://bookk.co.kr/bookStore/6b2f43b82dffe809da3a4cd7">스펙노트 전자책</a></p>
+<!-- 상품 링크 슬롯: 대표 상품 링크 확정 시 이 위치에 추가 -->
+<p>본 계산기는 참고용 간이 추정이며, 실제 금액은 기관·회사 기준에 따라 달라질 수 있습니다.</p></footer>
+<script>const v=id=>parseFloat(document.getElementById(id).value)||0;
+const won=n=>Math.round(n).toLocaleString('ko-KR');
+const r=h=>document.getElementById('out').innerHTML=h;
+function calc(){
+let s=v('salary')*10000, m=s/12;
+let ins=m*0.094, tax=m*(s<35000000?0.02:s<70000000?0.045:s<120000000?0.075:0.11);
+let net=m-ins-tax;
+let band=s<30000000?'하위 구간':s<45000000?'중간 구간':s<70000000?'상위 30% 안팎':s<100000000?'상위 15% 안팎':'상위 5% 안팎';
+r(`월 세전 ${won(m)}원<br>4대보험·세금 추정 ${won(ins+tax)}원<br><b>월 실수령 약 ${won(net)}원</b><br>연봉 구간: ${band} (추정)`);
+}</script></body></html>

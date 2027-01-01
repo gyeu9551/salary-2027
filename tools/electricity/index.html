@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>전기요금 계산기 (주택용 저압) | 무료 계산기 모음</title><meta name="description" content="사용량(kWh)으로 누진 구간 전기요금을 계산합니다.">
+<link rel="canonical" href="https://gyeu9551.github.io/salary-2027/tools/electricity/"><style>body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;padding:24px;line-height:1.6;color:#17202a}input{width:100%;padding:12px;margin:4px 0 14px;font-size:17px;box-sizing:border-box}button{background:#2563eb;color:#fff;border:0;padding:14px 22px;border-radius:10px;font-size:17px;cursor:pointer}#out{background:#eff6ff;padding:18px;border-radius:12px;margin-top:18px;font-size:18px}footer{margin-top:40px;font-size:14px;color:#555}a{color:#2563eb}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "하계 구간은요?", "acceptedAnswer": {"@type": "Answer", "text": "7~8월은 누진 구간이 완화되어 실제 요금이 낮아질 수 있습니다."}}, {"@type": "Question", "name": "요금표 기준은?", "acceptedAnswer": {"@type": "Answer", "text": "주택용 저압 910·1,600·7,300원, 120.0·214.6·307.3원/kWh 기준입니다."}}]}</script></head><body>
+<p><a href="../">← 계산기 모음</a></p><h1>전기요금 계산기 (주택용 저압)</h1><p>사용량(kWh)으로 누진 구간 전기요금을 계산합니다.</p>
+<label>월 사용량(kWh)<input id="kwh" type="number" value="350"></label><button onclick="calc()">계산하기</button><div id="out">값을 입력하고 계산하기를 누르세요.</div>
+<h2>자주 묻는 질문</h2><h3>하계 구간은요?</h3><p>7~8월은 누진 구간이 완화되어 실제 요금이 낮아질 수 있습니다.</p><h3>요금표 기준은?</h3><p>주택용 저압 910·1,600·7,300원, 120.0·214.6·307.3원/kWh 기준입니다.</p><footer><hr><p>더 보기: <a href="https://waitwhylab.substack.com">AINOTE 뉴스레터</a> · <a href="https://bookk.co.kr/bookStore/6b2f43b82dffe809da3a4cd7">스펙노트 전자책</a></p>
+<!-- 상품 링크 슬롯: 대표 상품 링크 확정 시 이 위치에 추가 -->
+<p>본 계산기는 참고용 간이 추정이며, 실제 금액은 기관·회사 기준에 따라 달라질 수 있습니다.</p></footer>
+<script>const v=id=>parseFloat(document.getElementById(id).value)||0;
+const won=n=>Math.round(n).toLocaleString('ko-KR');
+const r=h=>document.getElementById('out').innerHTML=h;
+function calc(){
+let k=v('kwh'), base=k<=200?910:k<=400?1600:7300;
+let e=Math.min(k,200)*120+Math.max(0,Math.min(k,400)-200)*214.6+Math.max(0,k-400)*307.3;
+let total=(base+e+k*9+k*5)*1.1;
+r(`기본요금 ${won(base)}원 · 전력량요금 ${won(e)}원<br>기후환경·연료비조정 포함<br><b>부가세 포함 약 ${won(total)}원</b>`);
+}</script></body></html>

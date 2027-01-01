@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BMI 계산기 | 무료 온라인 계산기</title>
+<meta name="description" content="키와 몸무게로 체질량지수(BMI)를 바로 계산합니다.">
+<link rel="canonical" href="https://gyeu9551.github.io/salary-2027/tools/bmi.html">
+<meta property="og:title" content="BMI 계산기"><meta property="og:description" content="키와 몸무게로 체질량지수(BMI)를 바로 계산합니다."><meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "BMI 계산식은 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "몸무게(kg)를 키(m)의 제곱으로 나눈 값입니다."}}, {"@type": "Question", "name": "BMI만으로 건강을 판단할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 근육량·체지방 분포를 반영하지 못하므로 참고 지표로만 사용하세요."}}]}</script>
+<style>body{font-family:-apple-system,'Malgun Gothic',sans-serif;margin:0;background:#f4f6fb;color:#17202b;line-height:1.6}
+.wrap{max-width:640px;margin:0 auto;padding:20px}.card{background:#fff;border-radius:16px;padding:22px;box-shadow:0 2px 12px rgba(0,0,0,.06);margin-bottom:16px}
+h1{font-size:24px;margin:0 0 6px}h2{font-size:18px}.sub{color:#667;font-size:14px}
+label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
+input,select{width:100%;box-sizing:border-box;padding:12px;border:1px solid #d7dce5;border-radius:10px;font-size:16px}
+button{width:100%;margin-top:18px;padding:14px;border:0;border-radius:10px;background:#2563eb;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+.result{margin-top:18px;background:#eef4ff;border-radius:12px;padding:16px;display:none}.result .total{font-size:26px;font-weight:800;color:#1d4ed8}
+.note{font-size:12px;color:#778;margin-top:14px}.links a{display:block;padding:10px 0;border-bottom:1px solid #eee;color:#2563eb;text-decoration:none}
+footer{font-size:13px;color:#667}footer a{color:#2563eb}</style></head><body><div class="wrap">
+<div class="card"><p><a href="index.html">← 계산기 모음</a></p><h1>BMI 계산기</h1><p class="sub">키와 몸무게로 체질량지수(BMI)를 바로 계산합니다.</p>
+<label for="h">키 (cm)</label><input id="h" type="number" inputmode="decimal" placeholder="예: 170"><label for="w">몸무게 (kg)</label><input id="w" type="number" inputmode="decimal" placeholder="예: 65"><button onclick="calc()">계산하기</button><div class="result" id="result"></div>
+<p class="note">BMI는 참고 지표입니다. 건강 판단은 의료 전문가와 상담하세요.</p></div>
+<div class="card"><h2>자주 묻는 질문</h2><h3>BMI 계산식은 무엇인가요?</h3><p>몸무게(kg)를 키(m)의 제곱으로 나눈 값입니다.</p><h3>BMI만으로 건강을 판단할 수 있나요?</h3><p>아니요. 근육량·체지방 분포를 반영하지 못하므로 참고 지표로만 사용하세요.</p></div>
+<div class="card links"><h2>다른 계산기</h2><a href="electricity.html">전기요금 계산기</a><a href="loan.html">대출 상환 계산기</a><a href="compound-interest.html">복리 계산기</a><a href="discount.html">할인율 계산기</a><a href="split-bill.html">더치페이 계산기</a><a href="unit-converter.html">단위 변환 계산기</a><a href="age.html">나이 계산기</a><a href="dday.html">디데이 계산기</a><a href="pyeong.html">평수 계산기</a><a href="fuel-cost.html">유류비 계산기</a></div>
+<!-- 상품 링크 슬롯: 국내/해외 제휴 상품 링크 확정 시 이 위치에 <footer class="card"> 로 추가 -->
+</div><script>
+function v(id){return parseFloat(document.getElementById(id).value);}
+function won(n){return Math.round(n).toLocaleString('ko-KR')+'원';}
+function err(m){alert(m);return null;}
+function calc(){var out=(function(){var h=v('h')/100,w=v('w');if(!(h>0&&w>0))return err('키와 몸무게를 입력해 주세요.');var bmi=w/(h*h);
+ return 'BMI<div class="total">'+bmi.toFixed(1)+'</div>계산식: 몸무게(kg) ÷ 키(m)²';})();if(out===null)return;var el=document.getElementById('result');el.style.display='block';el.innerHTML=out;}
+</script></body></html>

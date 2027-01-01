@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>전기요금 계산기 | 무료 온라인 계산기</title>
+<meta name="description" content="한 달 사용량(kWh)으로 주택용 저압 예상 전기요금을 누진 구간별로 계산합니다.">
+<link rel="canonical" href="https://gyeu9551.github.io/salary-2027/tools/electricity.html">
+<meta property="og:title" content="전기요금 계산기"><meta property="og:description" content="한 달 사용량(kWh)으로 주택용 저압 예상 전기요금을 누진 구간별로 계산합니다."><meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "전기요금은 어떻게 계산되나요?", "acceptedAnswer": {"@type": "Answer", "text": "기본요금과 구간별 전력량요금에 기후환경요금·연료비조정액을 더한 뒤 부가가치세 10%와 전력산업기반기금 2.7%를 적용해 추정합니다."}}, {"@type": "Question", "name": "하계에는 무엇이 달라지나요?", "acceptedAnswer": {"@type": "Answer", "text": "7~8월은 누진 구간이 300·450kWh로 완화되어 같은 사용량이라도 요금이 낮아질 수 있습니다."}}]}</script>
+<style>body{font-family:-apple-system,'Malgun Gothic',sans-serif;margin:0;background:#f4f6fb;color:#17202b;line-height:1.6}
+.wrap{max-width:640px;margin:0 auto;padding:20px}.card{background:#fff;border-radius:16px;padding:22px;box-shadow:0 2px 12px rgba(0,0,0,.06);margin-bottom:16px}
+h1{font-size:24px;margin:0 0 6px}h2{font-size:18px}.sub{color:#667;font-size:14px}
+label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
+input,select{width:100%;box-sizing:border-box;padding:12px;border:1px solid #d7dce5;border-radius:10px;font-size:16px}
+button{width:100%;margin-top:18px;padding:14px;border:0;border-radius:10px;background:#2563eb;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+.result{margin-top:18px;background:#eef4ff;border-radius:12px;padding:16px;display:none}.result .total{font-size:26px;font-weight:800;color:#1d4ed8}
+.note{font-size:12px;color:#778;margin-top:14px}.links a{display:block;padding:10px 0;border-bottom:1px solid #eee;color:#2563eb;text-decoration:none}
+footer{font-size:13px;color:#667}footer a{color:#2563eb}</style></head><body><div class="wrap">
+<div class="card"><p><a href="index.html">← 계산기 모음</a></p><h1>전기요금 계산기</h1><p class="sub">한 달 사용량(kWh)으로 주택용 저압 예상 전기요금을 누진 구간별로 계산합니다.</p>
+<label for="kwh">한 달 사용량 (kWh)</label><input id="kwh" type="number" inputmode="decimal" placeholder="예: 350"><label for="season">계절</label><select id="season"><option value="other">기타 계절 (1~6월, 9~12월)</option><option value="summer">하계 (7~8월, 구간 완화)</option></select><button onclick="calc()">계산하기</button><div class="result" id="result"></div>
+<p class="note">기준: 한국전력 주택용 저압 요금표(기본요금 910·1,600·7,300원, 전력량요금 120.0·214.6·307.3원/kWh, 기후환경요금 9원/kWh, 연료비조정 +5원/kWh). 앱인토스 5호와 동일 기준(2027-01-02 확인). 실제 청구액은 검침일·할인·계약 조건에 따라 달라지는 추정치입니다.</p></div>
+<div class="card"><h2>자주 묻는 질문</h2><h3>전기요금은 어떻게 계산되나요?</h3><p>기본요금과 구간별 전력량요금에 기후환경요금·연료비조정액을 더한 뒤 부가가치세 10%와 전력산업기반기금 2.7%를 적용해 추정합니다.</p><h3>하계에는 무엇이 달라지나요?</h3><p>7~8월은 누진 구간이 300·450kWh로 완화되어 같은 사용량이라도 요금이 낮아질 수 있습니다.</p></div>
+<div class="card links"><h2>다른 계산기</h2><a href="bmi.html">BMI 계산기</a><a href="loan.html">대출 상환 계산기</a><a href="compound-interest.html">복리 계산기</a><a href="discount.html">할인율 계산기</a><a href="split-bill.html">더치페이 계산기</a><a href="unit-converter.html">단위 변환 계산기</a><a href="age.html">나이 계산기</a><a href="dday.html">디데이 계산기</a><a href="pyeong.html">평수 계산기</a><a href="fuel-cost.html">유류비 계산기</a></div>
+<!-- 상품 링크 슬롯: 국내/해외 제휴 상품 링크 확정 시 이 위치에 <footer class="card"> 로 추가 -->
+</div><script>
+function v(id){return parseFloat(document.getElementById(id).value);}
+function won(n){return Math.round(n).toLocaleString('ko-KR')+'원';}
+function err(m){alert(m);return null;}
+function calc(){var out=(function(){var kwh=v('kwh'),summer=document.getElementById('season').value==='summer';if(!(kwh>0))return err('사용량을 입력해 주세요.');
+ var tiers=summer?[[300,910,120.0],[450,1600,214.6],[Infinity,7300,307.3]]:[[200,910,120.0],[400,1600,214.6],[Infinity,7300,307.3]];
+ var base=0,energy=0,prev=0;for(var i=0;i<tiers.length;i++){if(kwh>prev){energy+=(Math.min(kwh,tiers[i][0])-prev)*tiers[i][2];base=tiers[i][1];prev=tiers[i][0];}}
+ var sub=base+energy+kwh*9+kwh*5,vat=Math.floor(sub*.10),fund=Math.floor(sub*.027),total=Math.floor((sub+vat+fund)/10)*10;
+ return '예상 전기요금<div class="total">'+won(total)+'</div>기본요금 '+won(base)+' · 전력량요금 '+won(Math.round(energy))+' · 기후환경 '+won(Math.round(kwh*9))+' · 연료비조정 '+won(Math.round(kwh*5))+' · 부가세 '+won(vat)+' · 기금 '+won(fund);})();if(out===null)return;var el=document.getElementById('result');el.style.display='block';el.innerHTML=out;}
+</script></body></html>
