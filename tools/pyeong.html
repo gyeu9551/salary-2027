@@ -14,14 +14,14 @@ input,select{width:100%;box-sizing:border-box;padding:12px;border:1px solid #d7d
 button{width:100%;margin-top:18px;padding:14px;border:0;border-radius:10px;background:#2563eb;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
 .result{margin-top:18px;background:#eef4ff;border-radius:12px;padding:16px;display:none}.result .total{font-size:26px;font-weight:800;color:#1d4ed8}
 .note{font-size:12px;color:#778;margin-top:14px}.links a{display:block;padding:10px 0;border-bottom:1px solid #eee;color:#2563eb;text-decoration:none}
-footer{font-size:13px;color:#667}footer a{color:#2563eb}</style></head><body><div class="wrap">
+footer{font-size:13px;color:#667}footer a{color:#2563eb}</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "평수 계산기", "url": "https://gyeu9551.github.io/salary-2027/tools/pyeong.html", "description": "제곱미터(㎡)와 평을 서로 변환합니다.", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "ko-KR", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}</script></head><body><div class="wrap">
 <div class="card"><p><a href="index.html">← 계산기 모음</a></p><h1>평수 계산기</h1><p class="sub">제곱미터(㎡)와 평을 서로 변환합니다.</p>
 <label for="val">값</label><input id="val" type="number" inputmode="decimal" placeholder="예: 84"><label for="kind">변환 방향</label><select id="kind"><option value="m2_p">㎡ → 평,p_m2=평 → ㎡</option></select><button onclick="calc()">계산하기</button><div class="result" id="result"></div>
 <p class="note">전용면적·공급면적 구분은 반영되지 않았습니다.</p></div>
 <div class="card"><h2>자주 묻는 질문</h2><h3>1평은 몇 제곱미터인가요?</h3><p>1평 = 약 3.305785㎡ 입니다.</p><h3>84㎡는 몇 평인가요?</h3><p>약 25.41평입니다.</p></div>
 <div class="card links"><h2>다른 계산기</h2><a href="electricity.html">전기요금 계산기</a><a href="bmi.html">BMI 계산기</a><a href="loan.html">대출 상환 계산기</a><a href="compound-interest.html">복리 계산기</a><a href="discount.html">할인율 계산기</a><a href="split-bill.html">더치페이 계산기</a><a href="unit-converter.html">단위 변환 계산기</a><a href="age.html">나이 계산기</a><a href="dday.html">디데이 계산기</a><a href="fuel-cost.html">유류비 계산기</a></div>
 <!-- 상품 링크 슬롯: 국내/해외 제휴 상품 링크 확정 시 이 위치에 <footer class="card"> 로 추가 -->
-</div><script>
+</div><section class="guide-v2"><h2>평수 계산기 사용 가이드</h2><p>제곱미터와 평을 서로 바꿔 주는 도구입니다. 부동산 매물은 제곱미터로 표기되지만 일상에서는 평 단위가 익숙해서, 집 크기를 가늠할 때 두 단위를 오가며 확인하는 일이 자주 필요합니다.</p><p>1평은 약 3.3058제곱미터이므로, 제곱미터를 이 값으로 나누면 평수가 되고 평수에 곱하면 제곱미터가 됩니다. 전용면적과 공급면적을 구분해 넣으면 실제 생활 공간의 크기를 더 정확히 비교할 수 있습니다.</p><p>사용할 때는 먼저 본인 상황에 맞는 값을 정확히 넣는 것이 중요합니다. 단위를 확인하고, 세전 금액인지 실수령액인지처럼 기준이 헷갈리는 항목은 설명을 읽고 선택하세요. 결과를 한 번만 보지 말고 조건을 조금씩 바꿔 가며 비교하면, 어떤 선택이 본인에게 유리한지 판단 근거가 훨씬 단단해집니다. 계산 결과를 캡처하거나 메모해 두면 가족이나 동료와 상의할 때도 같은 숫자를 놓고 이야기할 수 있습니다.</p><p>계약 면적 기준에 따라 체감 크기가 달라집니다. 매물 정보의 전용률과 실제 구조를 함께 확인하세요.</p><h2>자주 묻는 질문</h2><h3>무료로 사용할 수 있나요?</h3><p>네. 설치나 회원가입 없이 브라우저에서 바로 사용할 수 있으며, 입력한 값은 서버로 전송되지 않고 사용 중인 기기 안에서만 계산됩니다.</p><h3>결과가 실제 금액과 다를 수 있나요?</h3><p>네. 이 계산기는 일반적인 기준을 적용한 간이 추정입니다. 개인 조건과 기관 기준에 따라 실제 금액이 달라질 수 있으니 중요한 결정 전에는 공식 자료로 다시 확인하세요.</p><h3>입력값을 바꾸면 바로 다시 계산되나요?</h3><p>네. 값을 수정하고 계산하기를 다시 누르면 새 조건으로 결과가 갱신됩니다. 조건을 조금씩 바꿔 비교하면 어떤 요소가 결과에 가장 큰 영향을 주는지 확인할 수 있습니다.</p></section><script>
 function v(id){return parseFloat(document.getElementById(id).value);}
 function won(n){return Math.round(n).toLocaleString('ko-KR')+'원';}
 function err(m){alert(m);return null;}
